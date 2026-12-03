@@ -103,11 +103,43 @@ footer{background:#090e16aa}
 @media(max-width:650px){.bottom-clock{min-height:570px}.bottom-clock-art{width:105vw;opacity:.78}.bottom-clock-numerals span{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.bottom-clock-art,.bottom-clock-hands:before,.bottom-clock-hands:after,.bottom-clock:before,.bottom-clock:after{animation:none}}
 
+
+/* Ambiance vivante : poussières stellaires, éclairs et lueurs */
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.22;background-image:radial-gradient(2px 2px at 12% 18%,#e8e0cb 45%,transparent 55%),radial-gradient(1px 1px at 73% 31%,#b9d8ff 45%,transparent 55%),radial-gradient(2px 2px at 88% 76%,#e8d2a4 45%,transparent 55%),radial-gradient(1px 1px at 36% 82%,#dceaff 45%,transparent 55%);background-size:260px 230px,310px 280px,370px 330px,220px 300px;animation:star-drift 65s linear infinite}
+body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 0% 50%,#6b8eb21a,transparent 35%),radial-gradient(ellipse at 100% 20%,#b69b6b12,transparent 32%);mix-blend-mode:screen}
+header,main,footer,.hero,.bottom-clock{position:relative}
+header,main,footer{z-index:1}
+.hero:before{animation:halo-turn 38s linear infinite}
+.hero:after{animation:halo-turn 58s linear infinite reverse}
+.hero-inner{animation:hero-arrive 1.3s ease both}
+.hero-inner:after{content:"";display:block;width:110px;height:2px;margin:27px auto 0;background:linear-gradient(90deg,transparent,#e6d2a5,transparent);box-shadow:0 0 18px #c7dfff;animation:line-pulse 3s ease-in-out infinite}
+.power{position:relative;isolation:isolate;box-shadow:0 8px 30px #0005}
+.power:before{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;background:linear-gradient(115deg,transparent 20%,#d9c18a33 48%,transparent 72%);background-size:220% 100%;opacity:0;transition:opacity .3s}
+.power:hover:before{opacity:1;animation:card-shine 2s linear infinite}
+.power summary{position:relative;overflow:hidden}
+.power summary:after{content:"";position:absolute;top:-80%;bottom:-80%;left:-35%;width:18%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,#ffffff16,transparent);transition:left .7s}
+.power:hover summary:after{left:120%}
+.power-icon{filter:drop-shadow(0 0 7px #c7dfff66);transition:filter .25s,transform .25s}
+.power:hover .power-icon{filter:drop-shadow(0 0 13px #d9c18a);transform:scale(1.13) rotate(-5deg)}
+.hero-lightning,.bottom-lightning{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hero-lightning:before,.bottom-lightning:before{content:"";position:absolute;top:0;left:67%;width:3px;height:65%;opacity:0;background:linear-gradient(transparent,#d9e8ff,#fff,transparent);filter:drop-shadow(0 0 9px #b8d7ff);clip-path:polygon(45% 0,100% 0,48% 42%,100% 42%,0 100%,34% 51%,0 51%);animation:lightning-flash 8s infinite}
+.hero-lightning:after,.bottom-lightning:after{content:"";position:absolute;inset:0;background:rgba(190,216,255,.12);opacity:0;animation:sky-flash 8s infinite}
+.bottom-lightning:before{left:25%;height:75%;animation-delay:3.7s}
+.bottom-lightning:after{animation-delay:3.7s}
+@keyframes star-drift{to{background-position:0 460px,0 -380px,0 520px,0 -420px}}
+@keyframes halo-turn{to{transform:rotate(360deg)}}
+@keyframes hero-arrive{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes line-pulse{50%{opacity:.35;box-shadow:0 0 28px #d6e8ff}}
+@keyframes card-shine{to{background-position:-220% 0}}
+@keyframes lightning-flash{0%,91%,94%,100%{opacity:0}92%,93%{opacity:.9}}
+@keyframes sky-flash{0%,91%,94%,100%{opacity:0}92%,93%{opacity:.32}}
+@media(prefers-reduced-motion:reduce){body:before,.hero:before,.hero:after,.hero-inner,.hero-inner:after,.hero-lightning:before,.hero-lightning:after,.bottom-lightning:before,.bottom-lightning:after{animation:none}}
+
 </style>
 </head>
 <body>
 <header><div class="nav"><a class="brand" href="#accueil">LE CODEX · ORDRE DÉMONIAQUE</a><nav aria-label="Navigation principale"><a href="#presentation">Présentation</a><a href="#pouvoirs">Les pouvoirs</a></nav></div></header>
-<section class="hero" id="accueil"><div class="clock-scene" aria-hidden="true">
+<section class="hero" id="accueil"><div class="hero-lightning"></div><div class="clock-scene" aria-hidden="true">
 <div class="cloud-bank top"></div><div class="cloud-bank"></div>
 <div class="chain one"></div><div class="chain two"></div>
 <div class="clock-face"><div class="clock-roman">
@@ -125,7 +157,7 @@ footer{background:#090e16aa}
 <details class="power" open><summary><span class="power-title"><span class="power-icon"><svg viewBox="0 0 32 32" class="icon-resonance" role="img" aria-label="Résonance"><path d="M3 16h4l4-9 6 18 5-18 4 9h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 5a15 15 0 0 0 0 22M27 5a15 15 0 0 1 0 22" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".7"/></svg></span><span><span class="power-num">Fiche 05</span><br><span class="power-name">Résonance</span></span></span></summary><div class="power-body"><h4>Boost de base — à l’arrivée dans le pouvoir</h4><p>Un peu plus de résistance et de force, mais un peu moins de vitesse.</p><h4>Aura</h4><div class="bonus-list"><span class="bonus">+20 % de force</span><span class="bonus">+15 % de vitesse</span></div><p>Permet d'activer un <strong>réflect</strong> pendant 3 secondes, qui renvoie les dégâts.</p></div></details>
 <details class="power" open><summary><span class="power-title"><span class="power-icon"><svg viewBox="0 0 32 32" class="icon-flamme" role="img" aria-label="Flamme Spectrale"><path d="M17 2c2 7-4 8-2 13 1-3 4-4 5-7 6 7 8 12 4 18a10 10 0 0 1-17-1C3 18 11 13 17 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 18c3 3 3 5 1 8-3 0-5-2-4-5z" fill="currentColor" opacity=".8"/></svg></span><span><span class="power-num">Fiche 06</span><br><span class="power-name">Flamme Spectrale</span></span></span></summary><div class="power-body"><h4>Boost de base — à l’arrivée dans le pouvoir</h4><p>Plus de force, un peu plus de résistance, mais un peu moins de vitesse.</p><h4>Aura — à la moitié des tissus (50 %)</h4><div class="bonus-list"><span class="bonus">+40 % de force</span><span class="bonus">+20 % de vitesse</span></div><h4>Au quart de vie (25 %)</h4><div class="bonus-list"><span class="bonus">+65 % de force</span><span class="bonus">+25 % de vitesse</span></div></div></details>
 </div></section>
-</main><section class="bottom-clock" aria-label="Grande horloge céleste">
+</main><section class="bottom-clock"><div class="bottom-lightning"></div> aria-label="Grande horloge céleste">
 <div class="bottom-chain a"></div><div class="bottom-chain b"></div>
 <div class="bottom-clock-art"><div class="bottom-clock-numerals">
 <span style="--a:0deg">XII</span><span style="--a:30deg">I</span><span style="--a:60deg">II</span><span style="--a:90deg">III</span><span style="--a:120deg">IV</span><span style="--a:150deg">V</span><span style="--a:180deg">VI</span><span style="--a:210deg">VII</span><span style="--a:240deg">VIII</span><span style="--a:270deg">IX</span><span style="--a:300deg">X</span><span style="--a:330deg">XI</span>
