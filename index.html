@@ -61,11 +61,38 @@ nav a{transition:all .25s}nav a:hover{transform:translateY(-2px);box-shadow:0 0 
 footer{background:#090e16aa}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 
+
+/* Grande horloge céleste */
+.hero{isolation:isolate;background:radial-gradient(ellipse at 50% 48%,#273750 0,#111a2a 48%,#090e18 100%)}
+.clock-scene{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.clock-face{position:absolute;width:min(78vw,650px);aspect-ratio:1;left:50%;top:47%;transform:translate(-50%,-50%);border-radius:50%;border:10px double #c5b8a0a8;box-shadow:0 0 0 14px #090e1880,0 0 45px #a9c8ff55,inset 0 0 55px #a9c8ff35;background:radial-gradient(circle,#18283dbb 0 55%,#090f1cdd 72%);opacity:.83;animation:clock-drift 18s ease-in-out infinite}
+.clock-face:before,.clock-face:after{content:"";position:absolute;inset:5%;border:2px solid #d5c6a055;border-radius:50%}
+.clock-face:after{inset:12%;border-style:dashed;opacity:.65}
+.clock-roman{position:absolute;inset:0;color:#e8dfcb;font:700 clamp(18px,3vw,30px) Cinzel,serif;text-shadow:0 0 15px #b8d7ff; }
+.clock-roman span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(var(--a)) translateY(calc(min(78vw,650px)*-.405)) rotate(calc(var(--a)*-1))}
+.clock-hands{position:absolute;inset:0;display:grid;place-items:center}
+.clock-hands:before,.clock-hands:after{content:"";position:absolute;bottom:50%;left:calc(50% - 3px);width:6px;height:34%;border-radius:8px;background:linear-gradient(#fff4d8,#9db9e4);transform-origin:bottom;box-shadow:0 0 16px #b8d7ff;animation:hand-turn 90s linear infinite}
+.clock-hands:after{height:25%;width:4px;animation-duration:18s;background:#e8c98d}
+.clock-hub{position:absolute;width:18px;height:18px;border-radius:50%;background:#f4dfb1;box-shadow:0 0 22px #d5e6ff}
+.chain{position:absolute;width:150%;height:13px;left:-25%;top:50%;border-block:4px solid #777e8d; background:repeating-linear-gradient(90deg,transparent 0 10px,#aeb5c0 11px 15px,transparent 16px 25px);filter:drop-shadow(0 0 7px #9db9e477);opacity:.85}
+.chain.one{transform:rotate(28deg)}.chain.two{transform:rotate(-32deg);top:35%;opacity:.65}
+.cloud-bank{position:absolute;inset:auto -10% -12%;height:45%;background:radial-gradient(ellipse at 15% 70%,#b5c2d533 0 10%,transparent 34%),radial-gradient(ellipse at 40% 85%,#c2ccdd44 0 13%,transparent 36%),radial-gradient(ellipse at 72% 75%,#9eabc633 0 14%,transparent 38%),radial-gradient(ellipse at 92% 85%,#c8d2e044 0 12%,transparent 34%);filter:blur(15px);animation:cloud-drift 14s ease-in-out infinite alternate}
+.cloud-bank.top{inset:-18% -10% auto;height:34%;opacity:.8}
+@keyframes hand-turn{to{transform:rotate(360deg)}}@keyframes clock-drift{50%{transform:translate(-50%,-48%) scale(1.025)}}@keyframes cloud-drift{to{transform:translateX(3%) scale(1.04)}}
+@media(max-width:650px){.clock-face{width:105vw;opacity:.55}.hero{min-height:500px}.clock-roman span{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.clock-face,.clock-hands:before,.clock-hands:after,.cloud-bank{animation:none}}
+
 </style>
 </head>
 <body>
 <header><div class="nav"><a class="brand" href="#accueil">LE CODEX · ORDRE DÉMONIAQUE</a><nav aria-label="Navigation principale"><a href="#presentation">Présentation</a><a href="#pouvoirs">Les pouvoirs</a></nav></div></header>
-<section class="hero" id="accueil"><div class="hero-inner"><div class="eyebrow">Archives et savoirs de l'Ordre</div><h1>Le Codex des<br>Pouvoirs Sanguinaires</h1><p>Un répertoire consacré aux pouvoirs sanguinaires connus au sein de l'Ordre démoniaque.</p><span class="seal">✦ SAVOIR · PUISSANCE · HÉRITAGE ✦</span></div></section>
+<section class="hero" id="accueil"><div class="clock-scene" aria-hidden="true">
+<div class="cloud-bank top"></div><div class="cloud-bank"></div>
+<div class="chain one"></div><div class="chain two"></div>
+<div class="clock-face"><div class="clock-roman">
+<span style="--a:0deg">XII</span><span style="--a:30deg">I</span><span style="--a:60deg">II</span><span style="--a:90deg">III</span><span style="--a:120deg">IV</span><span style="--a:150deg">V</span><span style="--a:180deg">VI</span><span style="--a:210deg">VII</span><span style="--a:240deg">VIII</span><span style="--a:270deg">IX</span><span style="--a:300deg">X</span><span style="--a:330deg">XI</span>
+</div><div class="clock-hands"><i class="clock-hub"></i></div></div></div>
+<div class="hero-inner"><div class="eyebrow">Archives et savoirs de l'Ordre</div><h1>Le Codex des<br>Pouvoirs Sanguinaires</h1><p>Un répertoire consacré aux pouvoirs sanguinaires connus au sein de l'Ordre démoniaque.</p><span class="seal">✦ SAVOIR · PUISSANCE · HÉRITAGE ✦</span></div></section>
 <main>
 <section id="presentation" class="intro"><h3>À propos du Codex</h3><p>Ce codex rassemble les particularités et les effets des différents Pouvoirs Sanguinaires. Chaque fiche présente les informations communiquées sur le pouvoir et ses auras. Il sera enrichi au fur et à mesure que de nouvelles informations seront transmises.</p></section>
 <section id="pouvoirs"><div class="section-head"><div class="eyebrow">Encyclopédie</div><h2>Répertoire des pouvoirs</h2><p>Cliquez sur une fiche pour découvrir les effets connus de ses auras.</p></div>
