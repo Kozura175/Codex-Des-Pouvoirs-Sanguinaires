@@ -172,6 +172,24 @@ main{width:min(100% - 32px,1120px);margin-inline:auto}
 footer{text-align:center}
 @media(max-width:700px){main{width:min(100% - 24px,1120px)}.grid{gap:16px}.power summary{min-height:82px}.power-body{padding:10px 18px 22px}}
 
+
+/* Alignement uniforme de toutes les auras */
+.power-body .aura-heading{
+  display:flex;
+  width:100%;
+  min-height:64px;
+  margin:26px 0 16px;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:13px 18px;
+}
+.power-body .aura-heading:before,
+.power-body .aura-heading:after{flex:0 0 auto}
+.power-body .bonus-list{justify-content:center;align-items:center}
+.power-body > p{text-align:center}
+.power-body .aura-heading + p{text-align:center}
+
 </style>
 </head>
 <body>
