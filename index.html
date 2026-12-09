@@ -436,6 +436,45 @@ body[data-power="flamme"]{--power-panel:#43271d;--power-line:#f0a36d88;--power-t
  body[data-view="power"] .rubrique-direction,body[data-view="power"] .rubrique-base{grid-column:1/-1}
 }
 
+
+/* Défilement normal dans les fiches de pouvoirs */
+html:has(body[data-view="power"]),body[data-view="power"]{
+  height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-y:auto!important;
+}
+body[data-view="power"]{
+  min-height:100dvh;display:block;
+}
+body[data-view="power"] header{
+  position:sticky;top:0;z-index:50;
+  background:linear-gradient(180deg,#0b111cfa,#0b111ceF);
+  backdrop-filter:blur(14px);
+}
+body[data-view="power"] main{
+  display:block;min-height:calc(100dvh - 76px);height:auto;
+  overflow:visible;padding:22px clamp(12px,3vw,42px) 60px;
+}
+body[data-view="power"] #pouvoirs{
+  display:block;height:auto;min-height:0;overflow:visible;padding:0;
+}
+body[data-view="power"] #pouvoirs .grid{
+  display:grid;height:auto;min-height:0;overflow:visible;
+  align-content:start;justify-content:center;gap:0;
+}
+body[data-view="power"] .power.selected{
+  display:block;height:auto;max-height:none;min-height:0;overflow:visible;
+}
+body[data-view="power"] .power-body{
+  display:grid;flex:none;height:auto;max-height:none;min-height:0;
+  overflow:visible;overscroll-behavior:auto;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-content:start;padding:clamp(14px,2.4vh,25px) clamp(14px,3vw,32px);
+}
+@media(max-width:760px){
+  body[data-view="power"] main{padding:12px 10px 40px}
+  body[data-view="power"] #pouvoirs .grid{grid-template-columns:minmax(0,1fr)}
+  body[data-view="power"] .power-body{grid-template-columns:minmax(0,1fr)}
+}
+
 </style>
 </head>
 <body>
