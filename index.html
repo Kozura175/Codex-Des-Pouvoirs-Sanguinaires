@@ -340,10 +340,51 @@ main{flex:0 0 auto;padding-top:34px;padding-bottom:24px}
 footer{margin-top:auto}
 @media(max-height:760px){.hero{min-height:300px}.hero h1{font-size:clamp(32px,6vw,62px)}main{padding-top:20px;padding-bottom:14px}.intro{padding:20px 26px}}
 
+
+/* Retour des fiches : page complète et respirante */
+html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
+body{display:block;min-height:100vh}
+.hero{min-height:500px}
+main{width:min(100% - 40px,1240px);padding:62px 0 86px}
+.intro{margin:0 auto 62px}
+.codex-powers{width:100%;padding-top:8px}
+.codex-powers .section-head{margin:0 auto 38px}
+.codex-powers .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;align-items:stretch}
+.codex-powers .power{min-width:0;margin:0 0 2px;border-radius:20px}
+.codex-powers .power summary{min-height:112px;padding:24px 26px}
+.codex-powers .power-body{gap:16px;padding:20px 22px 24px}
+.codex-powers .rubrique{padding:18px 19px 20px;border-radius:15px}
+.codex-powers .rubrique-label{margin-bottom:13px}
+.codex-powers .leadership{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.codex-powers .leadership p{min-width:0;overflow-wrap:anywhere}
+.codex-powers .rubrique-aura .aura-heading{margin:0 0 12px!important}
+.codex-powers .rubrique p{max-width:100%;margin:8px auto 10px}
+.codex-powers .bonus-list{justify-content:center;gap:10px;margin:12px 0}
+.codex-powers .bonus{white-space:normal}
+#pouvoir-ronce,#pouvoir-glace,#pouvoir-eclair,#pouvoir-acide,#pouvoir-resonance,#pouvoir-flamme{scroll-margin-top:105px}
+.nav{max-width:1450px}
+.nav nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px}
+.nav nav a{white-space:nowrap;font-size:10px;padding:9px 10px}
+@media(max-width:980px){
+ .nav{align-items:flex-start;flex-direction:column}
+ .nav nav{width:100%;justify-content:flex-start}
+ .codex-powers .grid{gap:20px}
+ .codex-powers .leadership{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+ main{width:calc(100% - 28px);padding:42px 0 60px}
+ .intro{margin-bottom:42px;padding:24px 20px}
+ .codex-powers .grid{grid-template-columns:1fr;gap:20px}
+ .codex-powers .power summary{min-height:90px;padding:18px}
+ .codex-powers .power-body{padding:15px;gap:13px}
+ .codex-powers .rubrique{padding:15px 14px 17px}
+ .nav nav{flex-wrap:nowrap;overflow-x:auto;padding-bottom:5px}
+}
+
 </style>
 </head>
 <body>
-<header><div class="nav"><a class="brand" href="#accueil">LE CODEX · ORDRE DÉMONIAQUE</a><nav aria-label="Navigation principale"><a href="#presentation">Présentation</a></nav></div></header>
+<header><div class="nav"><a class="brand" href="#accueil">LE CODEX · ORDRE DÉMONIAQUE</a><nav aria-label="Navigation principale"><a href="#presentation">Présentation</a><a href="#pouvoir-ronce">Ronce</a><a href="#pouvoir-glace">Glace</a><a href="#pouvoir-eclair">Sombre Éclair</a><a href="#pouvoir-acide">Acide</a><a href="#pouvoir-resonance">Résonance</a><a href="#pouvoir-flamme">Flamme Spectrale</a></nav></div></header>
 <section class="hero" id="accueil"><div class="hero-lightning"></div><div class="clock-scene" aria-hidden="true">
 <div class="cloud-bank top"></div><div class="cloud-bank"></div>
 <div class="chain one"></div><div class="chain two"></div>
@@ -353,6 +394,69 @@ footer{margin-top:auto}
 <div class="hero-inner"><div class="eyebrow">Archives et savoirs de l'Ordre</div><h1>Le Codex des<br>Pouvoirs Sanguinaires</h1><p>Un répertoire consacré aux pouvoirs sanguinaires connus au sein de l'Ordre démoniaque.</p><span class="seal">✦ SAVOIR · PUISSANCE · HÉRITAGE ✦</span></div></section>
 <main>
 <section id="presentation" class="intro"><h3>À propos du Codex</h3><p>Ce codex rassemble les particularités et les effets des différents Pouvoirs Sanguinaires. Chaque fiche présente les informations communiquées sur le pouvoir et ses auras. Il sera enrichi au fur et à mesure que de nouvelles informations seront transmises.</p></section>
+
+<section id="pouvoirs" class="codex-powers">
+  <div class="section-head">
+    <div class="eyebrow">Encyclopédie</div>
+    <h2>Répertoire des pouvoirs</h2>
+    <p>Chaque pouvoir possède sa fiche, ses particularités et ses auras.</p>
+  </div>
+  <div class="grid">
+    <details class="power" id="pouvoir-ronce" open>
+      <summary><span class="power-title"><span class="power-icon"><svg viewBox="0 0 32 32" class="icon-ronce" aria-hidden="true"><path d="M5 27C12 21 17 14 26 5M10 22l-1-8 7 3M17 14l-1-8 7 3M13 21l8 1-3-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 14l-3-3 5-1M16 6l-1-4 5 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span><span class="power-num">Fiche 01</span><br><span class="power-name">Ronce</span></span></span></summary>
+      <div class="power-body">
+        <section class="rubrique rubrique-direction"><div class="rubrique-label">✦ Direction du pouvoir</div><div class="leadership"><p><strong>Excellence</strong>Shin.Itori</p><p><strong>Excellence suprême</strong>Aucune</p><p><strong>Co-gérant</strong>Zenkos</p></div></section>
+        <section class="rubrique rubrique-base"><div class="rubrique-label">I · Don inné</div><h4>Boost de base — à l’arrivée dans le pouvoir</h4><p>Un peu plus de résistance et de force, mais un peu moins de vitesse.</p></section>
+        <section class="rubrique rubrique-aura"><div class="rubrique-label">II · Aura sanguinaire</div><h3 class="aura-heading">Épines démoniaques</h3><p>Sacrifie 25 % des tissus actuels. Pendant 10 secondes, augmente la vitesse de 5 % et la force de 20 %, tout en régénérant 9 % de la vie.</p></section>
+        <section class="rubrique rubrique-aura"><div class="rubrique-label">III · Aura sanguinaire</div><h3 class="aura-heading">Épines corrosives</h3><p>Pendant 13 secondes : +20 % de vitesse et +30 % de force.</p></section>
+      </div>
+    </details>
+    <details class="power" id="pouvoir-glace" open>
+      <summary><span class="power-title"><span class="power-icon"><svg viewBox="0 0 32 32" class="icon-glace" aria-hidden="true"><path d="M16 3 26 9v14l-10 6L6 23V9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 3v26M6 9l20 14M26 9 6 23" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".8"/></svg></span><span><span class="power-num">Fiche 02</span><br><span class="power-name">Glace</span></span></span></summary>
+      <div class="power-body">
+        <section class="rubrique rubrique-direction"><div class="rubrique-label">✦ Direction du pouvoir</div><div class="leadership"><p><strong>Excellence</strong>Tohru Jin</p><p><strong>Excellence suprême</strong>Alpha</p><p><strong>Co-gérant</strong>Tachibana</p></div></section>
+        <section class="rubrique rubrique-base"><div class="rubrique-label">I · Don inné</div><h4>Boost de base — à l’arrivée dans le pouvoir</h4><p>Plus de tissus et de force, mais moins de vitesse.</p></section>
+        <section class="rubrique rubrique-aura"><div class="rubrique-label">II · Aura sanguinaire</div><h3 class="aura-heading">Zéro Absolue</h3><div class="bonus-list"><span class="bonus">+15 % de vitesse</span></div><p>Effet actif pendant 50 secondes.</p></section>
+        <section class="rubrique rubrique-aura"><div class="rubrique-label">III · Aura sanguinaire</div><h3 class="aura-heading">Glaciation</h3><p>À l’activation, rend les PV manquants. Plus les coups sont portés, plus le bonus de force et de vitesse augmente.</p></section>
+      </div>
+    </details>
+    <details class="power" id="pouvoir-eclair" open>
+      <summary><span class="power-title"><span class="power-icon"><svg viewBox="0 0 32 32" class="icon-eclair" aria-hidden="true"><path d="M18 2 7 18h8l-2 12 12-18h-8z" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/><path d="M4 8 2 10M27 4l2-2M27 25l3 1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span><span class="power-num">Fiche 03</span><br><span class="power-name">Sombre Éclair</span></span></span></summary>
+      <div class="power-body">
+        <section class="rubrique rubrique-direction"><div class="rubrique-label">✦ Direction du pouvoir</div><div class="leadership"><p><strong>Excellence</strong>Aucune</p><p><strong>Excellence suprême</strong>Shin.Itori</p><p><strong>Co-gérant</strong>Yumeko</p></div></section>
+        <section class="rubrique rubrique-base"><div class="rubrique-label">I · Don inné</div><h4>Boost de base — à l’arrivée dans le pouvoir</h4><p>Un bonus de vitesse.</p></section>
+        <section class="rubrique rubrique-aura"><div class="rubrique-label">II · Aura sanguinaire</div><h3 class="aura-heading">Puissance de foudre</h3><div class="bonus-list"><span class="bonus">+15 % de vitesse</span><span class="bonus">+20 % de force</span></div><p>Effet actif pendant 25 secondes.</p></section>
+        <section class="rubrique rubrique-aura"><div class="rubrique-label">III · Aura sanguinaire</div><h3 class="aura-heading">Foudre détonante</h3><p>À chaque fois que tu es touché, 7 % du temps de recharge restant de tes pouvoirs est remboursé.</p></section>
+      </div>
+    </details>
+    <details class="power" id="pouvoir-acide" open>
+      <summary><span class="power-title"><span class="power-icon"><svg viewBox="0 0 32 32" class="icon-acide" aria-hidden="true"><path d="M12 3h8M14 3v9L7 24a3 3 0 0 0 3 5h12a3 3 0 0 0 3-5l-7-12V3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 22c4-3 8 3 13-1l2 4a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2z" fill="currentColor" opacity=".65"/></svg></span><span><span class="power-num">Fiche 04</span><br><span class="power-name">Acide</span></span></span></summary>
+      <div class="power-body">
+        <section class="rubrique rubrique-direction"><div class="rubrique-label">✦ Direction du pouvoir</div><div class="leadership"><p><strong>Excellence</strong>Iroh Jin</p><p><strong>Excellence suprême</strong>Dex</p><p><strong>Co-gérant</strong>Fuji Jin</p></div></section>
+        <section class="rubrique rubrique-base"><div class="rubrique-label">I · Don inné</div><h4>Boost de base — à l’arrivée dans le pouvoir</h4><div class="bonus-list"><span class="bonus">+10 % de résistance naturelle</span></div><p>Un peu plus de force, mais un peu moins de vitesse.</p></section>
+        <section class="rubrique rubrique-aura"><div class="rubrique-label">II · Aura sanguinaire</div><h3 class="aura-heading">Sang d’acide</h3><div class="bonus-list"><span class="bonus">+20 % de force</span><span class="bonus">+40 % de régénération d’endurance</span></div></section>
+      </div>
+    </details>
+    <details class="power" id="pouvoir-resonance" open>
+      <summary><span class="power-title"><span class="power-icon"><svg viewBox="0 0 32 32" class="icon-resonance" aria-hidden="true"><path d="M3 16h4l4-9 6 18 5-18 4 9h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 5a15 15 0 0 0 0 22M27 5a15 15 0 0 1 0 22" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".7"/></svg></span><span><span class="power-num">Fiche 05</span><br><span class="power-name">Résonance</span></span></span></summary>
+      <div class="power-body">
+        <section class="rubrique rubrique-direction"><div class="rubrique-label">✦ Direction du pouvoir</div><div class="leadership"><p><strong>Excellence</strong>Kotogo Jin</p><p><strong>Excellence suprême</strong>Aucune</p><p><strong>Co-gérant</strong>Kagaki</p></div></section>
+        <section class="rubrique rubrique-base"><div class="rubrique-label">I · Don inné</div><h4>Boost de base — à l’arrivée dans le pouvoir</h4><p>Un peu plus de résistance et de force, mais un peu moins de vitesse.</p></section>
+        <section class="rubrique rubrique-aura"><div class="rubrique-label">II · Aura sanguinaire</div><h3 class="aura-heading">Glas Mortel d’Avici</h3><div class="bonus-list"><span class="bonus">+20 % de vitesse</span><span class="bonus">+15 % de force</span></div><p>Permet d’activer un <strong>réflect</strong> pendant 3 secondes, qui renvoie les dégâts.</p></section>
+        <section class="rubrique rubrique-aura"><div class="rubrique-label">III · Aura sanguinaire</div><h3 class="aura-heading">Résonance Attirante</h3><p>Pendant 6 secondes, plus un adversaire s’éloigne de toi, plus son débuff de vitesse s’intensifie, jusqu’à atteindre 50 %.</p></section>
+      </div>
+    </details>
+    <details class="power" id="pouvoir-flamme" open>
+      <summary><span class="power-title"><span class="power-icon"><svg viewBox="0 0 32 32" class="icon-flamme" aria-hidden="true"><path d="M17 2c2 7-4 8-2 13 1-3 4-4 5-7 6 7 8 12 4 18a10 10 0 0 1-17-1C3 18 11 13 17 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 18c3 3 3 5 1 8-3 0-5-2-4-5z" fill="currentColor" opacity=".8"/></svg></span><span><span class="power-num">Fiche 06</span><br><span class="power-name">Flamme Spectrale</span></span></span></summary>
+      <div class="power-body">
+        <section class="rubrique rubrique-direction"><div class="rubrique-label">✦ Direction du pouvoir</div><div class="leadership"><p><strong>Excellence</strong>Ryu Ten</p><p><strong>Excellence suprême</strong>Zero</p><p><strong>Co-gérant</strong>Shoga</p></div></section>
+        <section class="rubrique rubrique-base"><div class="rubrique-label">I · Don inné</div><h4>Boost de base — à l’arrivée dans le pouvoir</h4><p>Plus de force, un peu plus de résistance, mais un peu moins de vitesse.</p></section>
+        <section class="rubrique rubrique-aura"><div class="rubrique-label">II · Aura sanguinaire</div><h3 class="aura-heading">Souffle spectral</h3><p><strong>T1 — À 50 % de tissus :</strong> +40 % de force et +20 % de vitesse.</p><p><strong>T2 — À 30 % de tissus :</strong> +65 % de force et +25 % de vitesse.</p></section>
+        <section class="rubrique rubrique-aura"><div class="rubrique-label">III · Aura sanguinaire</div><h3 class="aura-heading">Braise spectrale</h3><p>Plus tu portes de coups, plus ton bonus de force augmente et plus ton vol de vie devient important.</p></section>
+      </div>
+    </details>
+  </div>
+</section>
 </main>
 
 </body></html>
