@@ -258,6 +258,47 @@ footer{font-family:Inter,sans-serif;letter-spacing:.2em;padding:35px 20px;backgr
 }
 @media(prefers-reduced-motion:reduce){.power,.hero-inner,.seal{animation:none}}
 
+
+/* Mise au propre générale : alignements réguliers sur toutes les fiches */
+#pouvoirs{width:100%}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:26px}
+.power{width:100%;min-width:0;align-self:stretch}
+.power summary{display:flex;align-items:center;min-height:108px}
+.power-body{display:flex;flex-direction:column;align-items:stretch;gap:0}
+.power-body .leadership{width:100%;min-height:76px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.power-body .leadership p{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.power-body h4{width:100%;text-align:center;margin:20px 0 12px}
+.power-body .aura-heading{
+  box-sizing:border-box;width:100%;min-height:66px;height:auto;
+  display:flex;align-items:center;justify-content:center;
+  margin:27px 0 14px;padding:13px 20px;
+  line-height:1.35;text-align:center;overflow-wrap:anywhere;
+}
+.power-body .aura-heading:before{flex:0 0 auto;margin-right:3px}
+.power-body .aura-heading:after{flex:0 1 70px;min-width:18px}
+.power-body > p{width:100%;max-width:62ch;align-self:center;text-align:center;margin:9px auto 16px}
+.power-body .bonus-list{width:100%;display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:10px;margin:12px 0 18px}
+.power-body .bonus{display:inline-flex;align-items:center;justify-content:center;min-height:40px;max-width:100%;white-space:normal}
+.power-body .aura-heading + .bonus-list{margin-top:5px}
+.intro{position:relative}
+.intro:before{content:"✦  ✧  ✦";display:block;color:#d8bd83;letter-spacing:.7em;font-size:13px;margin:0 auto 13px;text-align:center}
+.section-head:after{content:"";display:block;width:min(220px,45%);height:1px;margin:20px auto 0;background:linear-gradient(90deg,transparent,#d8bd83,transparent);box-shadow:0 0 13px #d8bd8355}
+.power[open] .power-body{animation:bodyopen .4s ease both}
+.power summary:focus-visible{outline:2px solid #f6e5bd;outline-offset:-4px}
+@media(max-width:760px){
+ .grid{grid-template-columns:minmax(0,1fr);gap:18px}
+ .power-body .leadership{grid-template-columns:minmax(0,1fr)}
+ .power-body .aura-heading{min-height:58px;margin:22px 0 12px;padding:12px 14px;font-size:clamp(17px,5vw,21px)}
+ .power-body .aura-heading:after{flex-basis:28px}
+ .power-body > p{max-width:100%}
+}
+@media(min-width:761px) and (max-width:980px){
+ .grid{gap:17px}
+ .power summary{padding:18px}
+ .power-body{padding:15px 18px 22px}
+ .power-body .aura-heading{font-size:19px;letter-spacing:.025em}
+}
+
 </style>
 </head>
 <body>
