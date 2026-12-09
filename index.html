@@ -6,7 +6,7 @@
 <meta name="description" content="Le Codex des Pouvoirs Sanguinaires de l'Ordre démoniaque.">
 <title>Le Codex des Pouvoirs Sanguinaires</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Marcellus&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Marcellus&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0b1019;--panel:#151e2b;--panel2:#1b2938;--gold:#d8b878;--gold2:#f0d9a7;--text:#f4f1e9;--muted:#b9c1c9;--line:#d8b87845}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#34465b 0,transparent 42%),linear-gradient(160deg,#101925,#090d14 70%);font:15px/1.8 Manrope,sans-serif;color:var(--text)}
@@ -190,6 +190,74 @@ footer{text-align:center}
 .power-body > p{text-align:center}
 .power-body .aura-heading + p{text-align:center}
 
+
+/* Nouvelle direction artistique — Codex royal */
+:root{
+  --gold:#d8bd83;--gold2:#f6e5bd;--ink:#080e18;
+}
+body{font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;line-height:1.65;letter-spacing:.015em}
+h1,h2,h3,.brand,.power-name,.section-head h2{font-family:"Cinzel Decorative",Cinzel,serif}
+header{background:linear-gradient(90deg,#080e18f5,#172438f2,#080e18f5);border-bottom:1px solid #e6ca8b65}
+.nav{max-width:1280px;padding-top:16px;padding-bottom:16px}
+.brand{font-size:14px;letter-spacing:.13em;text-shadow:0 0 16px #e4c78b55}
+nav a{font-family:Inter,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid transparent}
+nav a:hover{border-color:#d8bd8355;background:#d8bd8314}
+.hero{min-height:590px}
+.hero-inner{max-width:920px}
+.hero .eyebrow,.section-head .eyebrow{font-family:Inter,sans-serif;letter-spacing:.36em}
+.hero h1{font-size:clamp(39px,7vw,78px);line-height:1.2;letter-spacing:.035em;background:linear-gradient(115deg,#fff5d9 8%,#d8bd83 48%,#f7e9c9 80%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 8px 22px #d8bd8330)}
+.hero p{font-family:"Cormorant Garamond",serif;font-size:24px;line-height:1.5;max-width:740px}
+.seal{font-family:Inter,sans-serif;letter-spacing:.22em;padding:12px 22px;background:#0b1422a8;box-shadow:0 0 30px #d8bd8318,inset 0 0 18px #d8bd830c}
+main{max-width:1240px;padding-top:78px;padding-bottom:90px}
+.intro{max-width:980px;padding:34px 42px;border-radius:20px;background:linear-gradient(135deg,#1d2b3cdd,#111a28ee);border-color:#d8bd8366}
+.intro h3{font-size:24px;letter-spacing:.06em}
+.intro p{font-size:21px;line-height:1.65}
+.section-head{margin-bottom:42px}
+.section-head h2{font-size:clamp(27px,4vw,42px);letter-spacing:.04em}
+.section-head p{font-family:"Cormorant Garamond",serif;font-size:21px}
+.grid{gap:25px}
+.power{border-radius:19px;background:linear-gradient(145deg,#1b2a3b,#101a29 78%);border-color:#d8bd8355;box-shadow:0 18px 42px #0006, inset 0 1px #ffffff0a}
+.power:nth-child(1){--accent:#9fce9a}
+.power:nth-child(2){--accent:#9edfff}
+.power:nth-child(3){--accent:#c8b4ff}
+.power:nth-child(4){--accent:#b4e18e}
+.power:nth-child(5){--accent:#e0c1ff}
+.power:nth-child(6){--accent:#ffbd83}
+.power summary{min-height:112px;padding:23px 26px;background:linear-gradient(100deg,color-mix(in srgb,var(--accent) 10%,transparent),transparent 72%)}
+.power summary:after{font-family:Inter,sans-serif;font-size:25px;color:var(--accent);text-shadow:0 0 16px var(--accent)}
+.power-icon{width:58px;height:58px;border-radius:16px;border-color:color-mix(in srgb,var(--accent) 55%,transparent);background:color-mix(in srgb,var(--accent) 10%,#0b1422);box-shadow:0 0 22px color-mix(in srgb,var(--accent) 13%,transparent),inset 0 0 18px #ffffff08}
+.power-icon svg{width:34px;height:34px}
+.power-name{font-size:23px;letter-spacing:.035em;color:#f5e5c4}
+.power-num{font-family:Inter,sans-serif;font-size:10px;letter-spacing:.23em;color:var(--accent)}
+.power-body{padding:19px 27px 30px;border-top:1px solid #d8bd8340;font-size:20px}
+.power-body p{font-family:"Cormorant Garamond",serif;font-size:21px;line-height:1.55;color:#e8e4dc;margin:10px 0 16px}
+.power-body strong{color:#f5dfad;font-weight:700}
+.power-body h4{font-family:Inter,sans-serif;font-size:10px;letter-spacing:.2em;color:var(--accent);padding-bottom:9px;border-bottom:1px solid color-mix(in srgb,var(--accent) 32%,transparent)}
+.leadership{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:5px 0 24px;padding:13px;border:1px solid #d8bd8340;border-radius:13px;background:linear-gradient(110deg,#d8bd8310,#0a1320a8,#d8bd8308)}
+.leadership p{flex:1 1 190px;margin:0;padding:9px 12px;border-radius:9px;background:#ffffff06;text-align:center;font-family:Inter,sans-serif;font-size:12px;line-height:1.6;letter-spacing:.025em}
+.leadership strong{display:block;color:#d9bd83;font-size:9px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:3px}
+.aura-heading{font-family:"Cinzel Decorative",Cinzel,serif;font-size:clamp(19px,2.4vw,25px);letter-spacing:.055em;border-color:#d8bd836b;border-left-width:4px;background:linear-gradient(100deg,#d8bd8326,#15263a 72%,#24384f);box-shadow:0 9px 25px #0003,inset 0 0 20px #d8bd830d}
+.bonus{font-family:Inter,sans-serif;border-color:#a6d9ba66;background:linear-gradient(135deg,#8fc9a71c,#8fc9a708);color:#c9f0d7;padding:9px 14px}
+.note{font-family:Inter,sans-serif}
+.bottom-clock{min-height:700px}
+.bottom-clock-caption{font-family:"Cinzel Decorative",Cinzel,serif;font-size:14px;letter-spacing:.3em}
+footer{font-family:Inter,sans-serif;letter-spacing:.2em;padding:35px 20px;background:linear-gradient(90deg,#080e18,#142033,#080e18)}
+.power:focus-within,.power summary:focus-visible,nav a:focus-visible{outline:2px solid #f0d9a7;outline-offset:4px}
+@media(max-width:700px){
+ body{font-size:17px}
+ .hero{min-height:510px;padding-inline:18px}
+ .hero p{font-size:21px}
+ .intro{padding:25px 20px}
+ .intro p{font-size:19px}
+ .power summary{min-height:94px;padding:17px}
+ .power-body{padding:16px 18px 24px}
+ .power-body p{font-size:19px}
+ .leadership{padding:10px;gap:7px}
+ .leadership p{flex-basis:100%}
+ .aura-heading{font-size:18px;letter-spacing:.025em}
+}
+@media(prefers-reduced-motion:reduce){.power,.hero-inner,.seal{animation:none}}
+
 </style>
 </head>
 <body>
@@ -212,7 +280,7 @@ footer{text-align:center}
 <details class="power" open><summary><span class="power-title"><span class="power-icon"><svg viewBox="0 0 32 32" class="icon-resonance" role="img" aria-label="Résonance"><path d="M3 16h4l4-9 6 18 5-18 4 9h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 5a15 15 0 0 0 0 22M27 5a15 15 0 0 1 0 22" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".7"/></svg></span><span><span class="power-num">Fiche 05</span><br><span class="power-name">Résonance</span></span></span></summary><div class="power-body"><div class="leadership"><p><strong>Excellence :</strong> Kotogo Jin</p><p><strong>Excellence suprême :</strong> Aucune</p></div><h4>Boost de base — à l’arrivée dans le pouvoir</h4><p>Un peu plus de résistance et de force, mais un peu moins de vitesse.</p><h3 class="aura-heading">Glas Mortel d'Avici</h3><div class="bonus-list"><span class="bonus">+20 % de vitesse</span><span class="bonus">+15 % de force</span></div><p>Permet d'activer un <strong>réflect</strong> pendant 3 secondes, qui renvoie les dégâts.</p><h3 class="aura-heading">Résonance Attirante</h3><p>Pendant 6 secondes, plus un adversaire s'éloigne de toi, plus son débuff de vitesse s'intensifie, jusqu'à atteindre 50 %.</p></div></details>
 <details class="power" open><summary><span class="power-title"><span class="power-icon"><svg viewBox="0 0 32 32" class="icon-flamme" role="img" aria-label="Flamme Spectrale"><path d="M17 2c2 7-4 8-2 13 1-3 4-4 5-7 6 7 8 12 4 18a10 10 0 0 1-17-1C3 18 11 13 17 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 18c3 3 3 5 1 8-3 0-5-2-4-5z" fill="currentColor" opacity=".8"/></svg></span><span><span class="power-num">Fiche 06</span><br><span class="power-name">Flamme Spectrale</span></span></span></summary><div class="power-body"><div class="leadership"><p><strong>Excellence :</strong> Ryu Ten</p><p><strong>Excellence suprême :</strong> Zero</p></div><h4>Boost de base — à l’arrivée dans le pouvoir</h4><p>Plus de force, un peu plus de résistance, mais un peu moins de vitesse.</p><h3 class="aura-heading">Souffle spectrale</h3><p><strong>T1 — À 50 % de tissus :</strong> +40 % de force et +20 % de vitesse.</p><p><strong>T2 — À 30 % de tissus :</strong> +65 % de force et +25 % de vitesse.</p><div class="bonus-list"><span class="bonus">T1 : +40 % force · +20 % vitesse</span><span class="bonus">T2 : +65 % force · +25 % vitesse</span></div><h3 class="aura-heading">Braise spectrale</h3><p>Plus tu portes de coups, plus ton bonus de force augmente et plus ton vol de vie devient important.</p></div></details>
 </div></section>
-</main><section class="bottom-clock"><div class="bottom-lightning"></div> aria-label="Grande horloge céleste">
+</main><section class="bottom-clock" aria-label="Grande horloge céleste"><div class="bottom-lightning"></div>
 <div class="bottom-chain a"></div><div class="bottom-chain b"></div>
 <div class="bottom-clock-art"><div class="bottom-clock-numerals">
 <span style="--a:0deg">XII</span><span style="--a:30deg">I</span><span style="--a:60deg">II</span><span style="--a:90deg">III</span><span style="--a:120deg">IV</span><span style="--a:150deg">V</span><span style="--a:180deg">VI</span><span style="--a:210deg">VII</span><span style="--a:240deg">VIII</span><span style="--a:270deg">IX</span><span style="--a:300deg">X</span><span style="--a:330deg">XI</span>
