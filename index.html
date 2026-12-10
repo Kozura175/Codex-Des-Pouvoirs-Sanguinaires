@@ -475,6 +475,47 @@ body[data-view="power"] .power-body{
   body[data-view="power"] .power-body{grid-template-columns:minmax(0,1fr)}
 }
 
+
+/* Finition éditoriale — signature et confort de lecture */
+.author-credit{display:flex;align-items:center;justify-content:center;gap:13px;margin:22px auto 0;color:#d8dce2;font:500 12px/1.5 Manrope,sans-serif;letter-spacing:.08em;text-shadow:0 2px 12px #0008}
+.author-credit strong{color:#f0d9a7;font-family:Cinzel,serif;font-size:14px;letter-spacing:.16em}
+.author-line{display:block;width:34px;height:1px;background:linear-gradient(90deg,transparent,#d8b878);box-shadow:0 0 10px #d8b87866}
+.author-line:last-child{transform:rotate(180deg)}
+.hero{min-height:590px;padding-top:100px;padding-bottom:110px}
+.hero-inner{max-width:900px}
+.hero h1{letter-spacing:.025em}
+.hero p{line-height:1.9}
+main{max-width:1180px}
+.intro{padding:clamp(24px,4vw,38px);border-radius:22px;box-shadow:0 20px 55px #0005,inset 0 1px #ffffff0b}
+.intro h3{font-size:clamp(20px,2.4vw,25px);letter-spacing:.035em}
+.section-head{margin:0 auto 38px}
+.section-head h2{letter-spacing:.04em}
+.grid{gap:20px}
+.power{border-radius:19px;box-shadow:0 14px 36px #0005,inset 0 1px #ffffff08}
+.power summary{padding:22px 25px}
+.power-name{letter-spacing:.025em}
+.power-body{line-height:1.85}
+.rubrique{border:1px solid #ffffff12;border-radius:14px;padding:17px 19px;background:linear-gradient(145deg,#ffffff08,#00000012);box-shadow:inset 0 1px #ffffff08,0 8px 24px #0002}
+.rubrique-label{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:800;margin-bottom:8px}
+.aura-heading{font:700 clamp(18px,2vw,22px) Cinzel,serif;letter-spacing:.025em;margin:4px 0 10px;color:#f1dfbd}
+.rubrique p{margin:8px 0}
+.leadership{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.leadership p{margin:0;padding:12px;border:1px solid #ffffff12;border-radius:10px;background:#050a121c}
+.leadership strong{display:block;color:#f0d9a7;font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+.bonus-list{gap:9px}
+.bonus{padding:7px 12px;font-size:11px;letter-spacing:.02em}
+nav a:focus-visible,.power summary:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+footer{padding:28px 20px;color:#aeb8c4}
+@media(max-width:760px){
+ .hero{min-height:490px;padding:70px 18px 80px}
+ .author-credit{font-size:10px;gap:8px}
+ .author-credit strong{font-size:12px}
+ .author-line{width:20px}
+ .leadership{grid-template-columns:1fr}
+ .power summary{padding:17px}
+ .rubrique{padding:14px}
+}
+
 </style>
 </head>
 <body>
@@ -485,7 +526,7 @@ body[data-view="power"] .power-body{
 <div class="clock-face"><div class="clock-roman">
 <span style="--a:0deg">XII</span><span style="--a:30deg">I</span><span style="--a:60deg">II</span><span style="--a:90deg">III</span><span style="--a:120deg">IV</span><span style="--a:150deg">V</span><span style="--a:180deg">VI</span><span style="--a:210deg">VII</span><span style="--a:240deg">VIII</span><span style="--a:270deg">IX</span><span style="--a:300deg">X</span><span style="--a:330deg">XI</span>
 </div><div class="clock-hands"><i class="clock-hub"></i></div></div></div>
-<div class="hero-inner"><div class="eyebrow">Archives et savoirs de l'Ordre</div><h1>Le Codex des<br>Pouvoirs Sanguinaires</h1><p>Un répertoire consacré aux pouvoirs sanguinaires connus au sein de l'Ordre démoniaque.</p><span class="seal">✦ SAVOIR · PUISSANCE · HÉRITAGE ✦</span></div></section>
+<div class="hero-inner"><div class="eyebrow">Archives et savoirs de l'Ordre</div><h1>Le Codex des<br>Pouvoirs Sanguinaires</h1><p>Un répertoire consacré aux pouvoirs sanguinaires connus au sein de l'Ordre démoniaque.</p><span class="seal">✦ SAVOIR · PUISSANCE · HÉRITAGE ✦</span><div class="author-credit"><span class="author-line"></span><span>Un projet imaginé et réalisé par <strong>Douzh</strong></span><span class="author-line"></span></div></div></section>
 <main>
 <section id="presentation" class="intro"><h3>À propos du Codex</h3><p>Ce codex rassemble les particularités et les effets des différents Pouvoirs Sanguinaires. Chaque fiche présente les informations communiquées sur le pouvoir et ses auras. Il sera enrichi au fur et à mesure que de nouvelles informations seront transmises.</p></section>
 
