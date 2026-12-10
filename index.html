@@ -516,6 +516,34 @@ footer{padding:28px 20px;color:#aeb8c4}
  .rubrique{padding:14px}
 }
 
+
+/* Présentation restaurée : mise en page stable, lisible et défilante */
+body[data-view="presentation"]{height:100dvh;min-height:100dvh;overflow:hidden!important;display:flex;flex-direction:column}
+body[data-view="presentation"] .hero{flex:0 0 auto;height:clamp(270px,42vh,430px);min-height:270px}
+body[data-view="presentation"] main{flex:1 1 auto;min-height:0;height:auto;width:100%;max-width:none;display:block;overflow-x:hidden;overflow-y:auto;padding:clamp(22px,4vh,46px) clamp(14px,4vw,54px) 55px;overscroll-behavior:contain}
+body[data-view="presentation"] #presentation{display:block;width:min(1080px,100%);margin:0 auto;padding:clamp(22px,4vw,46px);border-radius:24px;background:linear-gradient(145deg,#1b2b3dF5,#101925F8 72%);border:1px solid #d8b87855;box-shadow:0 25px 80px #0008,inset 0 1px #fff1;position:relative;overflow:hidden}
+body[data-view="presentation"] #presentation:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,#f0d9a7,transparent);box-shadow:0 0 22px #d8b87888}
+.presentation-kicker{text-align:center;color:#d8b878;font:800 10px/1.6 Manrope,sans-serif;letter-spacing:.24em;margin-bottom:12px}
+body[data-view="presentation"] #presentation h3{text-align:center;font:700 clamp(25px,4vw,38px)/1.2 Cinzel,serif;color:#f0d9a7;margin:0 0 15px;text-shadow:0 0 25px #d8b87830}
+.presentation-lead{max-width:800px;margin:0 auto!important;text-align:center;color:#e0e5eb;font:500 clamp(15px,1.5vw,18px)/1.9 "Cormorant Garamond",serif}
+.presentation-rule{width:min(180px,40%);height:1px;margin:25px auto;background:linear-gradient(90deg,transparent,#d8b878,transparent);box-shadow:0 0 14px #d8b87855}
+.presentation-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.presentation-card{position:relative;padding:22px 19px;border:1px solid #d8b87835;border-radius:16px;background:linear-gradient(145deg,#ffffff0b,#00000018);box-shadow:inset 0 1px #ffffff0a;transition:transform .3s,border-color .3s,background .3s}
+.presentation-card:hover{transform:translateY(-5px);border-color:#e4c78b99;background:linear-gradient(145deg,#d8b87818,#00000018)}
+.presentation-number{display:inline-grid;place-items:center;width:30px;height:30px;border:1px solid #d8b87888;border-radius:50%;color:#f0d9a7;font:700 12px Cinzel,serif;margin-bottom:13px}
+.presentation-card h4{font:700 16px Cinzel,serif;color:#f0d9a7;margin:0 0 10px}
+.presentation-card p{color:#cbd3dd;font-size:12px;line-height:1.85;margin:0}
+.presentation-purpose{display:flex;align-items:center;gap:17px;margin-top:20px;padding:18px 20px;border-radius:14px;background:linear-gradient(100deg,#d8b87819,#d8b87805);border:1px solid #d8b87848}
+.purpose-mark{color:#f0d9a7;font-size:28px;text-shadow:0 0 16px #d8b87877}
+.presentation-purpose strong{font:700 13px Cinzel,serif;color:#f0d9a7;letter-spacing:.08em}
+.presentation-purpose p{margin:5px 0 0;color:#d9dfe6;font-size:12px;line-height:1.7}
+.presentation-signature{text-align:center;margin-top:24px;color:#aeb8c4;font-size:11px;letter-spacing:.1em}
+.presentation-signature strong{font:700 14px Cinzel,serif;color:#f0d9a7;letter-spacing:.18em}
+body[data-view="presentation"] .codex-powers{display:none}
+@media(max-width:850px){.presentation-grid{grid-template-columns:1fr}.presentation-card{padding:18px}.presentation-card p{font-size:13px}}
+@media(max-width:700px){body[data-view="presentation"] .hero{height:280px;min-height:250px}body[data-view="presentation"] main{padding:16px 12px 30px}body[data-view="presentation"] #presentation{padding:23px 17px;border-radius:18px}.presentation-kicker{font-size:9px;letter-spacing:.14em}.presentation-purpose{align-items:flex-start;padding:15px}}
+@media(prefers-reduced-motion:reduce){.presentation-card{transition:none}}
+
 </style>
 </head>
 <body>
@@ -528,7 +556,19 @@ footer{padding:28px 20px;color:#aeb8c4}
 </div><div class="clock-hands"><i class="clock-hub"></i></div></div></div>
 <div class="hero-inner"><div class="eyebrow">Archives et savoirs de l'Ordre</div><h1>Le Codex des<br>Pouvoirs Sanguinaires</h1><p>Un répertoire consacré aux pouvoirs sanguinaires connus au sein de l'Ordre démoniaque.</p><span class="seal">✦ SAVOIR · PUISSANCE · HÉRITAGE ✦</span><div class="author-credit"><span class="author-line"></span><span>Un projet imaginé et réalisé par <strong>Douzh</strong></span><span class="author-line"></span></div></div></section>
 <main>
-<section id="presentation" class="intro"><h3>À propos du Codex</h3><p>Ce codex rassemble les particularités et les effets des différents Pouvoirs Sanguinaires. Chaque fiche présente les informations communiquées sur le pouvoir et ses auras. Il sera enrichi au fur et à mesure que de nouvelles informations seront transmises.</p></section>
+<section id="presentation" class="intro">
+  <div class="presentation-kicker">✦ DOCUMENT DE RÉFÉRENCE · ORDRE DÉMONIAQUE ✦</div>
+  <h3>À propos du Codex</h3>
+  <p class="presentation-lead">Un ouvrage de référence consacré aux Pouvoirs Sanguinaires, conçu pour préserver les connaissances, clarifier les particularités de chaque pouvoir et mettre ce savoir au service de l'Ordre.</p>
+  <div class="presentation-rule"></div>
+  <div class="presentation-grid">
+    <article class="presentation-card"><span class="presentation-number">I</span><h4>Au service du Maître</h4><p>Ce Codex a vocation à servir le Maître Gloire à son nom. Il rassemble le savoir sur les pouvoirs afin que les connaissances soient conservées, organisées et puissent contribuer aux desseins de l'Ordre.</p></article>
+    <article class="presentation-card"><span class="presentation-number">II</span><h4>Un appui pour les Excellences</h4><p>Les Excellences disposent d'un support clair pour consulter les dons innés, les auras et les particularités des différents pouvoirs. Le Codex facilite la transmission des informations et leur consultation.</p></article>
+    <article class="presentation-card"><span class="presentation-number">III</span><h4>Une ressource pour l'Ordre démoniaque</h4><p>Les membres de l'Ordre peuvent découvrir les spécificités des pouvoirs et mieux comprendre les informations qui leur sont associées. Chacun peut ainsi s'appuyer sur une référence commune.</p></article>
+  </div>
+  <div class="presentation-purpose"><span class="purpose-mark">✧</span><div><strong>La vocation du Codex</strong><p>Préserver le savoir, honorer le Maître, soutenir les Excellences et contribuer à la grandeur de l'Ordre démoniaque.</p></div></div>
+  <div class="presentation-signature">Un projet imaginé et réalisé par <strong>Douzh</strong></div>
+</section>
 
 <section id="pouvoirs" class="codex-powers">
   <div class="section-head">
