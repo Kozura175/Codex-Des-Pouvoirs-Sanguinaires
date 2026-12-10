@@ -729,6 +729,21 @@ body[data-view="presentation"] #presentation{
 footer{border-color:#ffe18a66;background:linear-gradient(90deg,#101a2b,#211735,#101a2b)}
 @media(prefers-reduced-motion:reduce){.hero h1,.power:after{animation:none!important}}
 
+
+/* Portails vivants des six pouvoirs */
+.codex-portal{width:min(1120px,100%);margin:clamp(38px,6vw,76px) auto 68px;padding:clamp(22px,4vw,42px);position:relative;overflow:hidden;border:1px solid #b9dfff66;border-radius:28px;background:radial-gradient(ellipse at 50% 0%,#8bcfff20,transparent 55%),linear-gradient(145deg,#17263bed,#17152bed 55%,#101e2bed);box-shadow:0 24px 70px #0008,0 0 42px #78caff18,inset 0 1px #fff5}
+.codex-portal:before{content:"";position:absolute;inset:-50%;pointer-events:none;background:conic-gradient(from 0deg,transparent,#8bdcff12,transparent,#d8aaff14,transparent);animation:portal-aura 32s linear infinite}
+.portal-heading,.portal-grid,.portal-foot{position:relative;z-index:1}.portal-heading{text-align:center;margin-bottom:32px}.portal-kicker{font:800 10px Manrope,sans-serif;letter-spacing:.3em;color:#ffe4a0;text-shadow:0 0 15px #ffd36b99}.portal-heading h2{font:700 clamp(25px,4vw,39px) Cinzel,serif;color:#f5e6c6;margin:10px 0;text-shadow:0 0 25px #83caff55}.portal-heading p{color:#c6d3e2;margin:0 auto;max-width:620px}
+.portal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.portal-card{--portal:#b8dfff;--portal-rgb:100,190,255;appearance:none;border:0;color:#f5f2eb;cursor:pointer;min-width:0;padding:18px 12px 20px;border-radius:20px;background:linear-gradient(145deg,#ffffff12,#ffffff04 55%,#0003);box-shadow:inset 0 1px #fff3,0 12px 28px #0005;display:flex;align-items:center;flex-direction:column;gap:8px;transition:transform .35s,border-color .35s,box-shadow .35s;position:relative;overflow:hidden}.portal-card:before{content:"";position:absolute;inset:0;border:1px solid rgba(var(--portal-rgb),.38);border-radius:inherit;pointer-events:none}.portal-card:after{content:"";position:absolute;top:-80%;left:-55%;width:35%;height:260%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,#fff4,transparent);transition:left .7s}.portal-card:hover{transform:translateY(-7px) scale(1.025);box-shadow:inset 0 1px #fff6,0 18px 42px #0008,0 0 30px rgba(var(--portal-rgb),.23)}.portal-card:hover:after{left:130%}.portal-card:focus-visible{outline:2px solid var(--portal);outline-offset:4px}
+.portal-ring{width:clamp(105px,12vw,145px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;position:relative;margin:3px 0 8px;background:radial-gradient(circle,rgba(var(--portal-rgb),.22),rgba(var(--portal-rgb),.06) 48%,transparent 68%);filter:drop-shadow(0 0 13px rgba(var(--portal-rgb),.45))}.portal-ring:before,.portal-ring:after{content:"";position:absolute;inset:5px;border-radius:50%;border:2px solid var(--portal);box-shadow:0 0 12px var(--portal),inset 0 0 18px rgba(var(--portal-rgb),.3);animation:portal-spin 12s linear infinite}.portal-ring:after{inset:15px;border-width:1px;border-style:dashed;opacity:.85;animation:portal-spin 18s linear infinite reverse}.portal-core{width:58%;height:58%;display:grid;place-items:center;border-radius:50%;font:700 clamp(32px,5vw,50px) Cinzel,serif;color:white;text-shadow:0 0 12px var(--portal),0 0 28px var(--portal);background:radial-gradient(circle,rgba(var(--portal-rgb),.42),rgba(var(--portal-rgb),.08) 68%,transparent);box-shadow:0 0 30px rgba(var(--portal-rgb),.28);animation:portal-pulse 3s ease-in-out infinite}.portal-label{font:700 clamp(15px,1.8vw,20px) Cinzel,serif;color:var(--portal);text-shadow:0 0 14px rgba(var(--portal-rgb),.45)}.portal-sub{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#b9c5d3;text-align:center}
+.portal-ronce{--portal:#9df2a5;--portal-rgb:74,220,105}.portal-glace{--portal:#a9eaff;--portal-rgb:75,194,255}.portal-eclair{--portal:#d0baff;--portal-rgb:151,104,255}.portal-acide{--portal:#d6ff80;--portal-rgb:171,229,64}.portal-resonance{--portal:#e2b4ff;--portal-rgb:190,104,255}.portal-flamme{--portal:#ffc18a;--portal-rgb:255,116,53}
+.portal-foot{text-align:center;margin-top:30px;color:#c5d4e5;font-size:10px;letter-spacing:.12em}.portal-foot span{color:#ffe19a;padding:0 8px}
+@keyframes portal-spin{to{transform:rotate(360deg)}}@keyframes portal-pulse{50%{transform:scale(1.1);filter:brightness(1.35)}}@keyframes portal-aura{to{transform:rotate(360deg)}}
+body[data-view="power"] .codex-portal{display:none}
+@media(max-width:720px){.portal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.portal-card{padding:14px 8px 16px}.portal-ring{width:105px}.portal-sub{font-size:9px}.codex-portal{padding:22px 14px;border-radius:20px}}
+@media(max-width:390px){.portal-grid{grid-template-columns:1fr 1fr}.portal-ring{width:88px}}
+@media(prefers-reduced-motion:reduce){.codex-portal:before,.portal-ring:before,.portal-ring:after,.portal-core{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -755,6 +770,20 @@ footer{border-color:#ffe18a66;background:linear-gradient(90deg,#101a2b,#211735,#
   </div>
   <div class="presentation-purpose"><span class="purpose-mark">✧</span><div><strong>La vocation du Codex</strong><p>Préserver le savoir, honorer le Maître, soutenir les Excellences et contribuer à la grandeur de l'Ordre démoniaque.</p></div></div>
   <div class="presentation-signature">Un projet imaginé et réalisé par <strong>Douzh</strong></div>
+</section>
+
+
+<section class="codex-portal" id="portails">
+  <div class="portal-heading"><span class="portal-kicker">✦ FRANCHIR LE SEUIL ✦</span><h2>Les Portails des Pouvoirs</h2><p>Choisis un portail pour pénétrer dans les archives de son pouvoir sanguinaire.</p></div>
+  <div class="portal-grid">
+    <button class="portal-card portal-ronce" type="button" data-portal="pouvoir-ronce"><span class="portal-ring"><span class="portal-core">✧</span></span><span class="portal-label">Ronce</span><span class="portal-sub">Le domaine des épines</span></button>
+    <button class="portal-card portal-glace" type="button" data-portal="pouvoir-glace"><span class="portal-ring"><span class="portal-core">❄</span></span><span class="portal-label">Glace</span><span class="portal-sub">Le domaine du gel</span></button>
+    <button class="portal-card portal-eclair" type="button" data-portal="pouvoir-eclair"><span class="portal-ring"><span class="portal-core">ϟ</span></span><span class="portal-label">Sombre Éclair</span><span class="portal-sub">Le domaine de la foudre</span></button>
+    <button class="portal-card portal-acide" type="button" data-portal="pouvoir-acide"><span class="portal-ring"><span class="portal-core">♜</span></span><span class="portal-label">Acide</span><span class="portal-sub">Le domaine corrosif</span></button>
+    <button class="portal-card portal-resonance" type="button" data-portal="pouvoir-resonance"><span class="portal-ring"><span class="portal-core">〰</span></span><span class="portal-label">Résonance</span><span class="portal-sub">Le domaine des ondes</span></button>
+    <button class="portal-card portal-flamme" type="button" data-portal="pouvoir-flamme"><span class="portal-ring"><span class="portal-core">♨</span></span><span class="portal-label">Flamme Spectrale</span><span class="portal-sub">Le domaine des flammes</span></button>
+  </div>
+  <div class="portal-foot"><span>✦</span> Chaque passage révèle une fiche et une atmosphère uniques <span>✦</span></div>
 </section>
 
 <section id="pouvoirs" class="codex-powers">
@@ -847,6 +876,7 @@ footer{border-color:#ffe18a66;background:linear-gradient(90deg,#101a2b,#211735,#
     links.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+id));
     history.replaceState(null,'','#'+id);
   }
+  document.querySelectorAll('[data-portal]').forEach(portal=>portal.addEventListener('click',()=>showPower(portal.dataset.portal)));
   links.forEach(link=>link.addEventListener('click',event=>{
     const href=link.getAttribute('href')||'';
     if(href==='#presentation'||href==='#accueil'){event.preventDefault();showPresentation()}
