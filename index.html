@@ -551,9 +551,63 @@ body[data-view="presentation"] .codex-powers{display:none}
 @media(max-width:700px){body[data-view="presentation"] .hero{height:280px;min-height:250px}body[data-view="presentation"] main{padding:16px 12px 30px}body[data-view="presentation"] #presentation{padding:23px 17px;border-radius:18px}.presentation-kicker{font-size:9px;letter-spacing:.14em}.presentation-purpose{align-items:flex-start;padding:15px}}
 @media(prefers-reduced-motion:reduce){.presentation-card{transition:none}}
 
+
+/* ===== SURCHARGE VISUELLE : effets puissants et immédiatement visibles ===== */
+.codex-vfx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;isolation:isolate;opacity:.92}
+.codex-vfx:before,.codex-vfx:after{content:"";position:absolute;inset:-22%;pointer-events:none}
+.codex-vfx:before{
+  background:
+    radial-gradient(ellipse at 18% 28%,var(--vfx-a,#5b82b855),transparent 25%),
+    radial-gradient(ellipse at 82% 72%,var(--vfx-b,#d8b87844),transparent 27%),
+    radial-gradient(ellipse at 50% 50%,var(--vfx-c,#9cbce522),transparent 43%);
+  filter:saturate(1.55);
+  animation:vfx-clouds 9s ease-in-out infinite alternate;
+}
+.codex-vfx:after{
+  inset:-50%;
+  background:repeating-conic-gradient(from 0deg at 50% 50%,transparent 0deg 17deg,var(--vfx-ray,#d8b87812) 18deg 19deg,transparent 20deg 36deg);
+  -webkit-mask-image:radial-gradient(ellipse,black 0 30%,transparent 73%);
+  mask-image:radial-gradient(ellipse,black 0 30%,transparent 73%);
+  animation:vfx-rays 75s linear infinite;
+  opacity:.75;
+}
+@keyframes vfx-clouds{0%{transform:translate3d(-3%,-2%,0) scale(.96)}100%{transform:translate3d(4%,3%,0) scale(1.12)}}
+@keyframes vfx-rays{to{transform:rotate(360deg)}}
+body[data-view="presentation"]{--vfx-a:#7f9ecb66;--vfx-b:#d8b87866;--vfx-c:#9ebde944;--vfx-ray:#d8c18a19}
+body[data-view="power"] .codex-vfx{opacity:1}
+body[data-power="ronce"]{--vfx-a:#39c65c88;--vfx-b:#8bdc4b66;--vfx-c:#1e713b55;--vfx-ray:#a8ff9b22}
+body[data-power="glace"]{--vfx-a:#39bfff99;--vfx-b:#b8f1ff77;--vfx-c:#477eff55;--vfx-ray:#d7f7ff2b}
+body[data-power="eclair"]{--vfx-a:#916affaa;--vfx-b:#d8c2ff77;--vfx-c:#3820a866;--vfx-ray:#d8caff35}
+body[data-power="acide"]{--vfx-a:#9ad52e99;--vfx-b:#d6ff5977;--vfx-c:#376b1c66;--vfx-ray:#c9ff6b2b}
+body[data-power="resonance"]{--vfx-a:#b65cff99;--vfx-b:#f0b5ff77;--vfx-c:#4b238a66;--vfx-ray:#e4b7ff33}
+body[data-power="flamme"]{--vfx-a:#ff6b2699;--vfx-b:#ffc05f88;--vfx-c:#9d241e66;--vfx-ray:#ffc07830}
+body[data-view="power"] .codex-vfx:before{animation-duration:6s}
+body[data-power="eclair"] .codex-vfx:before{animation-duration:2.8s}
+body[data-power="resonance"] .codex-vfx:after{animation-duration:28s}
+body[data-power="flamme"] .codex-vfx:before{animation-duration:3.8s}
+body[data-power="glace"] .codex-vfx:after{animation-duration:110s}
+body[data-power="ronce"] .codex-vfx:after{animation-duration:48s}
+body[data-view="power"] .power.selected{
+  border-color:var(--power-line,#d8b878);
+  box-shadow:0 0 0 1px var(--power-line,#d8b878),0 0 35px var(--power-glow,#d8b87855),0 22px 65px #0009;
+}
+body[data-view="power"] .power.selected .power-icon{
+  box-shadow:0 0 0 5px var(--power-glow,#d8b87822),0 0 34px var(--power-line,#d8b87888),inset 0 0 22px var(--power-glow,#d8b87833);
+  transform:scale(1.12);
+}
+body[data-view="power"] .aura-heading{
+  display:inline-block;
+  color:var(--power-title,#f0d9a7);
+  text-shadow:0 0 12px var(--power-glow,#d8b87855),0 0 30px var(--power-line,#d8b87855);
+  animation:aura-pulse 2.8s ease-in-out infinite alternate;
+}
+@keyframes aura-pulse{from{filter:brightness(1);text-shadow:0 0 10px var(--power-glow,#d8b87855)}to{filter:brightness(1.35);text-shadow:0 0 18px var(--power-glow,#d8b87888),0 0 38px var(--power-line,#d8b87855)}}
+@media(prefers-reduced-motion:reduce){.codex-vfx:before,.codex-vfx:after,body[data-view="power"] .aura-heading{animation:none!important}}
+
 </style>
 </head>
 <body>
+<div class="codex-vfx" aria-hidden="true"></div>
 <header><div class="nav"><a class="brand" href="#accueil">LE CODEX · ORDRE DÉMONIAQUE</a><nav aria-label="Navigation principale"><a href="#presentation">Présentation</a><a href="#pouvoir-ronce">Ronce</a><a href="#pouvoir-glace">Glace</a><a href="#pouvoir-eclair">Sombre Éclair</a><a href="#pouvoir-acide">Acide</a><a href="#pouvoir-resonance">Résonance</a><a href="#pouvoir-flamme">Flamme Spectrale</a></nav></div></header>
 <section class="hero" id="accueil"><div class="hero-lightning"></div><div class="clock-scene" aria-hidden="true">
 <div class="cloud-bank top"></div><div class="cloud-bank"></div>
