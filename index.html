@@ -782,11 +782,16 @@ header{backdrop-filter:none!important;box-shadow:0 4px 14px #0005}
 @media(max-width:760px){.leadership{grid-template-columns:1fr!important}.leadership p{min-height:88px!important}.leader-name{font-size:20px!important}.leader-rank{font-size:23px!important}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 
+
+/* Présentation et hommages placés à la fin du Codex */
+.intro-bottom{margin:70px auto 10px!important;scroll-margin-top:25px}
+.nav{justify-content:center}
+@media(max-width:700px){.nav{align-items:center}}
 </style>
 </head>
 <body>
 <div class="codex-vfx" aria-hidden="true"></div>
-<header><div class="nav"><a class="brand" href="#accueil">LE CODEX · ORDRE DÉMONIAQUE</a><nav aria-label="Navigation principale"><a href="#presentation">Présentation</a><a href="#pouvoir-ronce">Ronce</a><a href="#pouvoir-glace">Glace</a><a href="#pouvoir-eclair">Sombre Éclair</a><a href="#pouvoir-acide">Acide</a><a href="#pouvoir-resonance">Résonance</a><a href="#pouvoir-flamme">Flamme Spectrale</a></nav></div></header>
+<header><div class="nav"><a class="brand" href="#accueil">LE CODEX · ORDRE DÉMONIAQUE</a></div></header>
 <section class="hero" id="accueil"><div class="hero-lightning"></div><div class="clock-scene" aria-hidden="true">
 <div class="cloud-bank top"></div><div class="cloud-bank"></div>
 <div class="chain one"></div><div class="chain two"></div>
@@ -795,20 +800,7 @@ header{backdrop-filter:none!important;box-shadow:0 4px 14px #0005}
 </div><div class="clock-hands"><i class="clock-hub"></i></div></div></div>
 <div class="hero-inner"><div class="eyebrow">Archives et savoirs de l'Ordre</div><h1>Le Codex des<br>Pouvoirs Sanguinaires</h1><p>Un répertoire consacré aux pouvoirs sanguinaires connus au sein de l'Ordre démoniaque.</p><span class="seal">✦ SAVOIR · PUISSANCE · HÉRITAGE ✦</span><div class="author-credit"><span class="author-line"></span><span>Un projet imaginé et réalisé par <strong>Douzh</strong></span><span class="author-line"></span></div></div></section>
 <main>
-<section id="presentation" class="intro">
-  <div class="presentation-kicker">✦ DOCUMENT DE RÉFÉRENCE · ORDRE DÉMONIAQUE ✦</div>
-  <h3>À propos du Codex</h3>
-  <p class="presentation-lead">Un ouvrage de référence consacré aux Pouvoirs Sanguinaires, conçu pour préserver les connaissances, clarifier les particularités de chaque pouvoir et mettre ce savoir au service de l'Ordre.</p>
-  <div class="presentation-rule"></div>
-  <div class="presentation-grid">
-    <article class="presentation-card"><span class="presentation-number">I</span><h4>Au service du Maître</h4><p>Ce Codex a vocation à servir le Maître Gloire à son nom. Il rassemble le savoir sur les pouvoirs afin que les connaissances soient conservées, organisées et puissent contribuer aux desseins de l'Ordre.</p></article>
-    <article class="presentation-card"><span class="presentation-number">II</span><h4>Un appui pour les Excellences</h4><p>Les Excellences disposent d'un support clair pour consulter les dons innés, les auras et les particularités des différents pouvoirs. Le Codex facilite la transmission des informations et leur consultation.</p></article>
-    <article class="presentation-card"><span class="presentation-number">III</span><h4>Une ressource pour l'Ordre démoniaque</h4><p>Les membres de l'Ordre peuvent découvrir les spécificités des pouvoirs et mieux comprendre les informations qui leur sont associées. Chacun peut ainsi s'appuyer sur une référence commune.</p></article>
-    <article class="presentation-card"><span class="presentation-number">IV</span><h4>Au service de la Sphère formatrice</h4><p>Le Codex accompagne la Sphère formatrice en mettant à disposition une base de connaissances claire sur les pouvoirs sanguinaires. Il peut servir de support pour transmettre et approfondir les connaissances des membres.</p></article>
-  </div>
-  <div class="presentation-purpose"><span class="purpose-mark">✧</span><div><strong>La vocation du Codex</strong><p>Préserver le savoir, honorer le Maître, soutenir les Excellences et contribuer à la grandeur de l'Ordre démoniaque.</p></div></div>
-  <div class="presentation-signature">Un projet imaginé et réalisé par <strong>Douzh</strong></div>
-</section>
+
 
 
 <section class="codex-portal" id="portails">
@@ -891,6 +883,22 @@ header{backdrop-filter:none!important;box-shadow:0 4px 14px #0005}
       </div>
     </details>
   </div>
+</section>
+
+
+<section id="presentation" class="intro intro-bottom">
+  <div class="presentation-kicker">✦ DOCUMENT DE RÉFÉRENCE · ORDRE DÉMONIAQUE ✦</div>
+  <h3>À propos du Codex</h3>
+  <p class="presentation-lead">Un ouvrage de référence consacré aux Pouvoirs Sanguinaires, conçu pour préserver les connaissances, clarifier les particularités de chaque pouvoir et mettre ce savoir au service de l'Ordre.</p>
+  <div class="presentation-rule"></div>
+  <div class="presentation-grid">
+    <article class="presentation-card"><span class="presentation-number">I</span><h4>Au service du Maître</h4><p>Ce Codex a vocation à servir le Maître Gloire à son nom. Il rassemble le savoir sur les pouvoirs afin que les connaissances soient conservées, organisées et puissent contribuer aux desseins de l'Ordre.</p></article>
+    <article class="presentation-card"><span class="presentation-number">II</span><h4>Un appui pour les Excellences</h4><p>Les Excellences disposent d'un support clair pour consulter les dons innés, les auras et les particularités des différents pouvoirs. Le Codex facilite la transmission des informations et leur consultation.</p></article>
+    <article class="presentation-card"><span class="presentation-number">III</span><h4>Une ressource pour l'Ordre démoniaque</h4><p>Les membres de l'Ordre peuvent découvrir les spécificités des pouvoirs et mieux comprendre les informations qui leur sont associées. Chacun peut ainsi s'appuyer sur une référence commune.</p></article>
+    <article class="presentation-card"><span class="presentation-number">IV</span><h4>Au service de la Sphère formatrice</h4><p>Le Codex accompagne la Sphère formatrice en mettant à disposition une base de connaissances claire sur les pouvoirs sanguinaires. Il peut servir de support pour transmettre et approfondir les connaissances des membres.</p></article>
+  </div>
+  <div class="presentation-purpose"><span class="purpose-mark">✧</span><div><strong>La vocation du Codex</strong><p>Préserver le savoir, honorer le Maître, soutenir les Excellences et contribuer à la grandeur de l'Ordre démoniaque.</p></div></div>
+  <div class="presentation-signature">Un projet imaginé et réalisé par <strong>Douzh</strong></div>
 </section>
 </main>
 
