@@ -876,7 +876,7 @@ body[data-view="power"] .codex-portal{display:none}
     links.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+id));
     history.replaceState(null,'','#'+id);
   }
-  document.querySelectorAll('[data-portal]').forEach(portal=>portal.addEventListener('click',()=>showPower(portal.dataset.portal)));
+  document.querySelectorAll('[data-portal]').forEach(portal=>portal.addEventListener('click',()=>{const destinations={"pouvoir-ronce":"https://sites.google.com/view/document-de-la-ronce","pouvoir-glace":"https://sites.google.com/view/yugen-document-glace/accueil","pouvoir-eclair":"https://sites.google.com/view/sombreclair-yugends?usp=sharing","pouvoir-flamme":"https://sites.google.com/view/ordre-demoniaque-yugen/pouvoirs-sanguinaires/pouvoir-de-la-flamme-spectrale","pouvoir-resonance":"https://sites.google.com/view/resonance-sanguinaire?usp=sharing","pouvoir-acide":"https://sites.google.com/view/yugen-acide?usp=sharing"};const url=destinations[portal.dataset.portal];if(url)window.open(url,'_blank','noopener,noreferrer')}));
   links.forEach(link=>link.addEventListener('click',event=>{
     const href=link.getAttribute('href')||'';
     if(href==='#presentation'||href==='#accueil'){event.preventDefault();showPresentation()}
