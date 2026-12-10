@@ -413,12 +413,16 @@ body[data-view="power"] .rubrique .aura-heading{color:var(--power-title)}
 body[data-view="power"] .leadership{grid-template-columns:repeat(3,minmax(0,1fr))}
 body[data-view="power"] .bonus{border-color:var(--power-line);background:var(--power-glow);color:var(--power-title)}
 body[data-view="power"] footer{display:none}
-body[data-power="ronce"]{--power-panel:#183021;--power-line:#82c98b88;--power-title:#b9efbd;--power-glow:#4f9d5a28;background:radial-gradient(ellipse at 50% 20%,#2c6b3b55,transparent 58%),#08130d}
-body[data-power="glace"]{--power-panel:#153346;--power-line:#8bdcff88;--power-title:#c6efff;--power-glow:#5bbce833;background:radial-gradient(ellipse at 50% 20%,#237ca455,transparent 58%),#07131d}
-body[data-power="eclair"]{--power-panel:#28213f;--power-line:#b5a0ff88;--power-title:#d9ceff;--power-glow:#8870df35;background:radial-gradient(ellipse at 50% 20%,#55408d55,transparent 58%),#0c0918}
-body[data-power="acide"]{--power-panel:#29351c;--power-line:#b3d77988;--power-title:#e0f2a9;--power-glow:#8aa83b35;background:radial-gradient(ellipse at 50% 20%,#627d2d55,transparent 58%),#101407}
-body[data-power="resonance"]{--power-panel:#30213f;--power-line:#d0a2f188;--power-title:#efd6ff;--power-glow:#a76bd333;background:radial-gradient(ellipse at 50% 20%,#71449a55,transparent 58%),#110a19}
-body[data-power="flamme"]{--power-panel:#43271d;--power-line:#f0a36d88;--power-title:#ffd0a4;--power-glow:#d66b3238;background:radial-gradient(ellipse at 50% 20%,#a84b2c55,transparent 58%),#190c08}
+/* Chaque fiche possède sa propre atmosphère animée, assortie à son pouvoir */
+body[data-view="power"]{background-image:radial-gradient(ellipse at var(--fx-x,50%) var(--fx-y,20%),var(--fx-a),transparent 58%),radial-gradient(ellipse at 85% 85%,var(--fx-b),transparent 42%),linear-gradient(145deg,#101722,#080d15 75%);background-size:140% 140%,160% 160%,100% 100%;animation:power-atmosphere 12s ease-in-out infinite alternate}
+body[data-power="ronce"]{--power-panel:#183021;--power-line:#82c98b88;--power-title:#b9efbd;--power-glow:#4f9d5a28;--fx-a:#2c6b3b88;--fx-b:#74b94b30;--fx-x:20%;--fx-y:15%;animation-duration:15s}
+body[data-power="glace"]{--power-panel:#153346;--power-line:#8bdcff88;--power-title:#c6efff;--power-glow:#5bbce833;--fx-a:#237ca499;--fx-b:#a8e8ff30;--fx-x:75%;--fx-y:18%;animation-duration:10s}
+body[data-power="eclair"]{--power-panel:#28213f;--power-line:#b5a0ff88;--power-title:#d9ceff;--power-glow:#8870df35;--fx-a:#55408d99;--fx-b:#b7a0ff35;--fx-x:50%;--fx-y:0%;animation-duration:4s}
+body[data-power="acide"]{--power-panel:#29351c;--power-line:#b3d77988;--power-title:#e0f2a9;--power-glow:#8aa83b35;--fx-a:#627d2d99;--fx-b:#b4d65b35;--fx-x:15%;--fx-y:65%;animation-duration:8s}
+body[data-power="resonance"]{--power-panel:#30213f;--power-line:#d0a2f188;--power-title:#efd6ff;--power-glow:#a76bd333;--fx-a:#71449a99;--fx-b:#d0a2f144;--fx-x:80%;--fx-y:50%;animation-duration:18s}
+body[data-power="flamme"]{--power-panel:#43271d;--power-line:#f0a36d88;--power-title:#ffd0a4;--power-glow:#d66b3238;--fx-a:#a84b2c99;--fx-b:#ffb36b44;--fx-x:50%;--fx-y:80%;animation-duration:6s}
+@keyframes power-atmosphere{0%{background-position:0% 0%,100% 100%,center}100%{background-position:100% 70%,0% 20%,center}}
+@media(prefers-reduced-motion:reduce){body[data-view="power"]{animation:none}}
 @media(max-width:760px){
  .nav{align-items:flex-start;flex-direction:column;padding:10px 13px;gap:5px}
  .nav nav{width:100%;justify-content:flex-start}
@@ -530,7 +534,7 @@ body[data-view="presentation"] #presentation:before{content:"";position:absolute
 body[data-view="presentation"] #presentation h3{text-align:center;font:700 clamp(25px,4vw,38px)/1.2 Cinzel,serif;color:#f0d9a7;margin:0 0 15px;text-shadow:0 0 25px #d8b87830}
 .presentation-lead{max-width:800px;margin:0 auto!important;text-align:center;color:#e0e5eb;font:500 clamp(15px,1.5vw,18px)/1.9 "Cormorant Garamond",serif}
 .presentation-rule{width:min(180px,40%);height:1px;margin:25px auto;background:linear-gradient(90deg,transparent,#d8b878,transparent);box-shadow:0 0 14px #d8b87855}
-.presentation-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.presentation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:24px}
 .presentation-card{position:relative;padding:22px 19px;border:1px solid #d8b87835;border-radius:16px;background:linear-gradient(145deg,#ffffff0b,#00000018);box-shadow:inset 0 1px #ffffff0a;transition:transform .3s,border-color .3s,background .3s}
 .presentation-card:hover{transform:translateY(-5px);border-color:#e4c78b99;background:linear-gradient(145deg,#d8b87818,#00000018)}
 .presentation-number{display:inline-grid;place-items:center;width:30px;height:30px;border:1px solid #d8b87888;border-radius:50%;color:#f0d9a7;font:700 12px Cinzel,serif;margin-bottom:13px}
@@ -568,6 +572,7 @@ body[data-view="presentation"] .codex-powers{display:none}
     <article class="presentation-card"><span class="presentation-number">I</span><h4>Au service du Maître</h4><p>Ce Codex a vocation à servir le Maître Gloire à son nom. Il rassemble le savoir sur les pouvoirs afin que les connaissances soient conservées, organisées et puissent contribuer aux desseins de l'Ordre.</p></article>
     <article class="presentation-card"><span class="presentation-number">II</span><h4>Un appui pour les Excellences</h4><p>Les Excellences disposent d'un support clair pour consulter les dons innés, les auras et les particularités des différents pouvoirs. Le Codex facilite la transmission des informations et leur consultation.</p></article>
     <article class="presentation-card"><span class="presentation-number">III</span><h4>Une ressource pour l'Ordre démoniaque</h4><p>Les membres de l'Ordre peuvent découvrir les spécificités des pouvoirs et mieux comprendre les informations qui leur sont associées. Chacun peut ainsi s'appuyer sur une référence commune.</p></article>
+    <article class="presentation-card"><span class="presentation-number">IV</span><h4>Au service de la Sphère formatrice</h4><p>Le Codex accompagne la Sphère formatrice en mettant à disposition une base de connaissances claire sur les pouvoirs sanguinaires. Il peut servir de support pour transmettre et approfondir les connaissances des membres.</p></article>
   </div>
   <div class="presentation-purpose"><span class="purpose-mark">✧</span><div><strong>La vocation du Codex</strong><p>Préserver le savoir, honorer le Maître, soutenir les Excellences et contribuer à la grandeur de l'Ordre démoniaque.</p></div></div>
   <div class="presentation-signature">Un projet imaginé et réalisé par <strong>Douzh</strong></div>
