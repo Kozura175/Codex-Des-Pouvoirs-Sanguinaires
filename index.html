@@ -892,6 +892,88 @@ body[data-view="power"] .power.selected .power-illustration{display:none!importa
 body[data-view="power"] .power.selected .power-body{background:linear-gradient(180deg,rgba(4,8,14,.18),rgba(4,8,14,.65))!important}
 @media(max-width:700px){body[data-view="power"]{background-attachment:scroll!important}}
 
+
+/* --- Effets d'ambiance propres à chaque pouvoir --- */
+.power.selected{overflow:hidden;isolation:isolate}
+.power.selected::after{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.5;
+  background-repeat:repeat;background-size:260px 260px;
+  animation:power-particles 15s linear infinite;
+}
+.power.selected>summary,.power.selected>.power-body,.power.selected>div,.power.selected>p,.power.selected>section{position:relative;z-index:1}
+@keyframes power-particles{
+  0%{background-position:0 0;transform:translateY(0)}
+  100%{background-position:130px 260px;transform:translateY(-18px)}
+}
+/* Glace : flocons et éclats givrés */
+body[data-view="power"][data-power="glace"] .power.selected::after{
+  opacity:.46;
+  background-image:
+    radial-gradient(circle,#e7fbff 1.5px,transparent 3px),
+    radial-gradient(circle,#a9eaff 2px,transparent 4px),
+    radial-gradient(ellipse at center,transparent 40%,#bcefff18 41%,transparent 43%),
+    linear-gradient(45deg,transparent 49.6%,#d8f6ff42 50%,transparent 50.5%);
+  background-size:95px 110px,155px 170px,220px 220px,70px 70px;
+  filter:drop-shadow(0 0 7px #9ee8ff);
+}
+/* Ronce : poussières vertes et silhouettes épineuses */
+body[data-view="power"][data-power="ronce"] .power.selected::after{
+  opacity:.5;
+  background-image:
+    radial-gradient(circle,#c5ffc0 1.5px,transparent 3px),
+    radial-gradient(ellipse at center,transparent 43%,#8cdb8b55 44%,transparent 47%),
+    repeating-linear-gradient(128deg,transparent 0 42px,#9cda8740 43px 45px,transparent 46px 86px);
+  background-size:120px 130px,190px 190px,240px 240px;
+  filter:drop-shadow(0 0 6px #72d875);
+}
+/* Acide : bulles vertes qui remontent */
+body[data-view="power"][data-power="acide"] .power.selected::after{
+  opacity:.55;
+  background-image:
+    radial-gradient(circle at 50% 50%,transparent 0 5px,#9dff75a8 6px 7px,transparent 8px),
+    radial-gradient(circle at 50% 50%,transparent 0 9px,#c5ff9b80 10px 11px,transparent 12px),
+    radial-gradient(circle,#a8ff6a 1.5px,transparent 3px);
+  background-size:88px 112px,145px 175px,65px 80px;
+  animation:acid-bubbles 12s linear infinite;
+  filter:drop-shadow(0 0 8px #78ff45);
+}
+@keyframes acid-bubbles{from{background-position:0 260px,35px 300px,15px 240px}to{background-position:20px -20px,0 -10px,60px -30px}}
+/* Sombre Éclair : éclairs violets et impulsions */
+body[data-view="power"][data-power="eclair"] .power.selected::after{
+  opacity:.55;
+  background-image:
+    linear-gradient(115deg,transparent 0 46%,#d7c3ff00 47%,#d7c3ffb8 48%,transparent 49% 100%),
+    linear-gradient(72deg,transparent 0 62%,#a88bff9c 63%,transparent 64% 100%),
+    radial-gradient(circle,#e6d9ff 1.5px,transparent 3px);
+  background-size:180px 240px,260px 210px,100px 100px;
+  animation:lightning-flash 5s steps(2,end) infinite;
+  filter:drop-shadow(0 0 9px #a88bff);
+}
+@keyframes lightning-flash{0%,88%,92%,100%{opacity:.18}89%,91%{opacity:.78}}
+/* Résonance : anneaux qui se propagent */
+body[data-view="power"][data-power="resonance"] .power.selected::after{
+  opacity:.48;
+  background-image:
+    radial-gradient(circle,transparent 0 25px,#e6c6ff70 26px 28px,transparent 29px 48px,#d8b5ff45 49px 51px,transparent 52px 72px,#e6c6ff30 73px 75px,transparent 76px);
+  background-size:210px 210px;
+  animation:resonance-rings 9s ease-out infinite;
+  filter:drop-shadow(0 0 8px #c99cff);
+}
+@keyframes resonance-rings{0%{background-position:0 0;transform:scale(.92);opacity:.2}50%{opacity:.65}100%{background-position:105px 105px;transform:scale(1.08);opacity:.2}}
+/* Flamme spectrale : braises et lueurs mouvantes */
+body[data-view="power"][data-power="flamme"] .power.selected::after{
+  opacity:.52;
+  background-image:
+    radial-gradient(circle,#ffe1a0 1.5px,transparent 3px),
+    radial-gradient(ellipse at center,#ff9a452b 0,transparent 65%),
+    radial-gradient(circle,#ffb45c 1px,transparent 3px);
+  background-size:95px 120px,210px 230px,145px 170px;
+  animation:embers-rise 10s linear infinite;
+  filter:drop-shadow(0 0 8px #ff8d38);
+}
+@keyframes embers-rise{from{background-position:0 260px,0 0,40px 300px}to{background-position:35px -20px,0 0,0 -10px}}
+@media(prefers-reduced-motion:reduce){.power.selected::after{animation:none!important}}
+
 </style>
 </head>
 <body>
