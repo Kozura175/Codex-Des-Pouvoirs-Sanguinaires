@@ -829,6 +829,20 @@ body[data-view="power"] .back-to-portals{display:inline-flex}
 .power-illustration.flamme{--illustration-color:#ffad70;background:radial-gradient(ellipse at 50% 75%,#603018,#1d100b 72%)}
 @media(max-width:600px){.power-illustration{min-height:135px;padding:10px}.power-illustration svg{height:105px}}
 
+
+/* Fonds illustrés réalistes intégrés aux fiches de pouvoirs */
+.power-illustration{min-height:260px!important;justify-content:flex-end!important;align-items:flex-start!important;padding:18px 22px!important;background-size:cover!important;background-position:center 48%!important;background-repeat:no-repeat!important;isolation:isolate;border:1px solid color-mix(in srgb,var(--illustration-color) 55%,transparent)!important;box-shadow:inset 0 -95px 85px #050912e8,inset 0 0 45px #05091255,0 12px 30px #0008!important}
+.power-illustration:before{content:"";position:absolute;inset:0!important;border:0!important;border-radius:inherit!important;background:linear-gradient(180deg,#05091218 10%,#05091225 45%,#050912e8 100%)!important;z-index:-1}
+.power-illustration svg{display:none!important}
+.illustration-caption{font-size:13px!important;letter-spacing:.24em!important;text-shadow:0 2px 8px #000,0 0 14px currentColor!important}
+.power-illustration.ronce{background-image:url("https://images.stockcake.com/public/8/4/5/8459237d-5b3a-4680-a406-cab2e32b48f9_medium/moonlit-crimson-thorns-stockcake.jpg")!important}
+.power-illustration.glace{background-image:url("https://download.pakutaso.com/shared/img/thumb/AIbA2105_14.jpg")!important}
+.power-illustration.eclair{background-image:url("https://cdn.wallpapersafari.com/3/17/ug0Mco9.webp")!important}
+.power-illustration.acide{background-image:url("https://www.redstarfoundry.ai/disendya/img/biome-blight.png")!important}
+.power-illustration.resonance{background-image:url("https://cdn.sweezy-wallpapers.com/wallpapers/4f56d708-c59a-4611-9f98-b2a3db338e83/abstract-purple-cosmic-soundwave-audio-spectrum-desktop-wallpaper.jpg")!important}
+.power-illustration.flamme{background-image:url("https://sub.soogi.jp/images/news/1754/top.webp")!important}
+@media(max-width:600px){.power-illustration{min-height:190px!important;padding:14px!important}}
+
 </style>
 </head>
 <body>
