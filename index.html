@@ -787,10 +787,17 @@ header{backdrop-filter:none!important;box-shadow:0 4px 14px #0005}
 .intro-bottom{margin:70px auto 10px!important;scroll-margin-top:25px}
 .nav{justify-content:center}
 @media(max-width:700px){.nav{align-items:center}}
+
+/* Bouton de retour visible uniquement dans une fiche de pouvoir */
+.back-to-portals{display:none;position:fixed;top:16px;left:16px;z-index:30;align-items:center;gap:9px;padding:11px 17px;border:1px solid #d8b878a8;border-radius:999px;background:linear-gradient(135deg,#25364aee,#101925f2);color:#f3dfb6;font:700 12px Cinzel,serif;letter-spacing:.06em;box-shadow:0 6px 24px #0008,0 0 18px #d8b87825;cursor:pointer;transition:background .2s,border-color .2s}
+.back-to-portals:hover{background:#34475eee;border-color:#f0d9a7;box-shadow:0 0 24px #d8b87855}
+body[data-view="power"] .back-to-portals{display:inline-flex}
+@media(max-width:600px){.back-to-portals{top:9px;left:9px;padding:9px 12px;font-size:10px}}
 </style>
 </head>
 <body>
 <div class="codex-vfx" aria-hidden="true"></div>
+<button class="back-to-portals" id="back-to-portals" type="button" aria-label="Retour aux portails des pouvoirs">← Retour aux portails</button>
 <header><div class="nav"><a class="brand" href="#accueil">LE CODEX · ORDRE DÉMONIAQUE</a></div></header>
 <section class="hero" id="accueil"><div class="hero-lightning"></div><div class="clock-scene" aria-hidden="true">
 <div class="cloud-bank top"></div><div class="cloud-bank"></div>
@@ -928,6 +935,7 @@ header{backdrop-filter:none!important;box-shadow:0 4px 14px #0005}
     links.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+id));
     history.replaceState(null,'','#'+id);
   }
+  document.getElementById('back-to-portals').addEventListener('click',showPresentation);
   document.querySelectorAll('[data-portal]').forEach(portal=>portal.addEventListener('click',()=>showPower(portal.dataset.portal)));
   links.forEach(link=>link.addEventListener('click',event=>{
     const href=link.getAttribute('href')||'';
