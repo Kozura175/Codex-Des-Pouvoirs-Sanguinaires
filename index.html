@@ -517,10 +517,13 @@ footer{padding:28px 20px;color:#aeb8c4}
 }
 
 
-/* Présentation restaurée : mise en page stable, lisible et défilante */
-body[data-view="presentation"]{height:100dvh;min-height:100dvh;overflow:hidden!important;display:flex;flex-direction:column}
-body[data-view="presentation"] .hero{flex:0 0 auto;height:clamp(270px,42vh,430px);min-height:270px}
-body[data-view="presentation"] main{flex:1 1 auto;min-height:0;height:auto;width:100%;max-width:none;display:block;overflow-x:hidden;overflow-y:auto;padding:clamp(22px,4vh,46px) clamp(14px,4vw,54px) 55px;overscroll-behavior:contain}
+/* Présentation : défilement de toute la page, y compris après la grande horloge */
+html:has(body[data-view="presentation"]),body[data-view="presentation"]{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-y:auto!important}
+body[data-view="presentation"]{display:block;min-height:100dvh}
+body[data-view="presentation"] header{position:sticky;top:0;z-index:50;background:linear-gradient(180deg,#0b111cfa,#0b111ceF);backdrop-filter:blur(14px)}
+body[data-view="presentation"] .hero{display:grid;min-height:590px;height:auto;padding:100px 22px 110px}
+body[data-view="presentation"] main{display:block;flex:none;min-height:0;height:auto;width:100%;max-width:none;margin:0;overflow:visible;padding:clamp(28px,4vh,52px) clamp(14px,4vw,54px) 70px}
+body[data-view="presentation"] #presentation{scroll-margin-top:90px}
 body[data-view="presentation"] #presentation{display:block;width:min(1080px,100%);margin:0 auto;padding:clamp(22px,4vw,46px);border-radius:24px;background:linear-gradient(145deg,#1b2b3dF5,#101925F8 72%);border:1px solid #d8b87855;box-shadow:0 25px 80px #0008,inset 0 1px #fff1;position:relative;overflow:hidden}
 body[data-view="presentation"] #presentation:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,#f0d9a7,transparent);box-shadow:0 0 22px #d8b87888}
 .presentation-kicker{text-align:center;color:#d8b878;font:800 10px/1.6 Manrope,sans-serif;letter-spacing:.24em;margin-bottom:12px}
