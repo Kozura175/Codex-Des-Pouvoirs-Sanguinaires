@@ -604,6 +604,131 @@ body[data-view="power"] .aura-heading{
 @keyframes aura-pulse{from{filter:brightness(1);text-shadow:0 0 10px var(--power-glow,#d8b87855)}to{filter:brightness(1.35);text-shadow:0 0 18px var(--power-glow,#d8b87888),0 0 38px var(--power-line,#d8b87855)}}
 @media(prefers-reduced-motion:reduce){.codex-vfx:before,.codex-vfx:after,body[data-view="power"] .aura-heading{animation:none!important}}
 
+
+/* ===== FINITION PREMIUM : reflets miroir et couleurs éclatantes ===== */
+:root{--gold:#ffe18a;--gold2:#fff0bd;--line:#f6d88b88}
+body{
+ background-color:#070b14;
+ background-image:
+  radial-gradient(ellipse at 12% 18%,#347bff32,transparent 30%),
+  radial-gradient(ellipse at 88% 22%,#b34dff28,transparent 30%),
+  radial-gradient(ellipse at 55% 88%,#ff8b3530,transparent 34%),
+  linear-gradient(145deg,#080d19,#111a2b 48%,#080b14);
+}
+header{
+ background:linear-gradient(100deg,#080e1cf5,#18243bf2 48%,#100d20f5);
+ border-bottom:1px solid #ffe18a99;
+ box-shadow:0 8px 36px #000b,0 1px 22px #8bc7ff24;
+}
+.brand{
+ color:#fff0bd;
+ text-shadow:0 0 8px #ffe18a,0 0 24px #e6a84d99;
+}
+nav a{border:1px solid transparent;transition:all .28s ease}
+nav a:hover,nav a.active{
+ color:#fff!important;
+ border-color:#ffe18a99;
+ background:linear-gradient(115deg,#ffe18a30,#8bdcff20,#d18bff25);
+ box-shadow:0 0 12px #ffe18a55,inset 0 0 16px #fff2;
+ text-shadow:0 0 12px #fff;
+}
+.hero{
+ background:
+  radial-gradient(ellipse at 50% 45%,#ffe18a33,transparent 27%),
+  radial-gradient(ellipse at 18% 25%,#398cff42,transparent 34%),
+  radial-gradient(ellipse at 82% 72%,#b44cff38,transparent 34%),
+  linear-gradient(125deg,#101d36,#17112c 55%,#0b1725);
+}
+.hero:before,.hero:after{
+ border-color:#ffe7a988!important;
+ box-shadow:0 0 28px #9bd5ff35,0 0 0 35px #8ccaff13,0 0 0 72px #c28cff0d;
+}
+.hero h1{
+ background:linear-gradient(100deg,#fff8d8 5%,#ffe18a 32%,#fff 48%,#b8eaff 68%,#e6b5ff 92%);
+ background-size:220% auto;
+ color:transparent;
+ -webkit-background-clip:text;background-clip:text;
+ filter:drop-shadow(0 0 15px #f6d88b66);
+ animation:chromatic-title 6s linear infinite;
+}
+@keyframes chromatic-title{to{background-position:220% center}}
+.eyebrow{color:#9fe5ff;text-shadow:0 0 12px #50baff99}
+.seal{
+ color:#fff4c9;border-color:#ffe18a;
+ background:linear-gradient(110deg,#ffe18a22,#9bdcff20,#d9a1ff22);
+ box-shadow:0 0 20px #ffe18a55,inset 0 0 18px #fff2;
+}
+.intro{
+ background:linear-gradient(135deg,#182b49ed,#25183bed 48%,#142b3bed);
+ border-color:#b9dfff99;
+ box-shadow:0 18px 55px #0009,0 0 30px #65bfff24,inset 0 1px #fff6;
+}
+body[data-view="presentation"] #presentation{
+ background:
+  linear-gradient(125deg,#1b3153f5,#261a43f5 50%,#142b42f5);
+ border-color:#b7dfffaa;
+ box-shadow:0 25px 80px #000b,0 0 45px #66caff28,inset 0 1px #fff8;
+}
+.presentation-card{
+ background:linear-gradient(135deg,#ffffff16,#78bfff0d 45%,#c88cff12);
+ border-color:#b8dfff66;
+ box-shadow:0 8px 24px #0004,inset 0 1px #fff3;
+}
+.presentation-card:hover{
+ border-color:#ffe18a;
+ box-shadow:0 12px 32px #0007,0 0 26px #8bdcff38,inset 0 1px #fff8;
+}
+.presentation-number{
+ color:#fff2c5;border-color:#ffe18a;
+ box-shadow:0 0 16px #ffe18a55,inset 0 0 12px #ffe18a22;
+}
+.presentation-card h4,.presentation-purpose strong{color:#fff0b8;text-shadow:0 0 14px #f5c66c55}
+.grid{gap:20px}
+.power{
+ background:linear-gradient(135deg,#1a2c46,#1d1935 54%,#14283a);
+ border:1px solid #a9d8ff88;
+ box-shadow:0 14px 36px #0008,0 0 18px #7bbdff20,inset 0 1px #fff3;
+}
+.power:after{
+ content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;
+ background:linear-gradient(112deg,transparent 0%,#ffffff0b 30%,#fff2 47%,#ffffff08 52%,transparent 72%);
+ background-size:220% 100%;animation:mirror-sweep 8s ease-in-out infinite;
+}
+.power summary,.power-body{position:relative;z-index:1}
+@keyframes mirror-sweep{0%,30%{background-position:160% 0}75%,100%{background-position:-80% 0}}
+.power summary{
+ background:linear-gradient(100deg,#ffffff0b,#7ecbff0b 45%,#d19cff0c);
+}
+.power-name{
+ background:linear-gradient(90deg,#fff1bc,#aee9ff 52%,#e6c1ff);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 0 9px #8dcfff55);
+}
+.power-icon{
+ background:linear-gradient(145deg,#ffffff20,#8acfff13 48%,#d59aff18);
+ border-color:#c5e8ff99;
+ box-shadow:0 0 22px #85caff2c,inset 0 1px #fff8,inset 0 -12px 22px #0004;
+}
+.power-icon svg{filter:drop-shadow(0 0 5px currentColor) drop-shadow(0 0 12px currentColor)}
+.power-body{
+ background:linear-gradient(140deg,#ffffff08,#6ebfff08 55%,#d29aff08);
+}
+.rubrique{
+ border-color:var(--power-line,#a9d8ff88)!important;
+ box-shadow:0 8px 24px #0004,inset 0 1px #fff2,0 0 16px var(--power-glow,#7bbdff20);
+}
+.rubrique-label{color:var(--power-title,#fff0bd)!important;text-shadow:0 0 12px var(--power-line,#ffe18a88)}
+.aura-heading{filter:drop-shadow(0 0 9px var(--power-line,#ffe18a88))}
+.bonus{
+ color:#fff!important;
+ border-color:#b6edffbb!important;
+ background:linear-gradient(110deg,#168bba55,#8152c755,#b28a2855)!important;
+ box-shadow:0 0 13px #72d9ff35,inset 0 1px #fff5;
+}
+.bonus:hover{box-shadow:0 0 22px #a5eaff88,inset 0 1px #fff8}
+footer{border-color:#ffe18a66;background:linear-gradient(90deg,#101a2b,#211735,#101a2b)}
+@media(prefers-reduced-motion:reduce){.hero h1,.power:after{animation:none!important}}
+
 </style>
 </head>
 <body>
