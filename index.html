@@ -859,6 +859,23 @@ body[data-view="power"] .power.selected .power-illustration{display:none!importa
 body[data-view="power"] .power.selected .power-body{background:linear-gradient(180deg,rgba(5,10,18,.3),rgba(5,10,18,.72))}
 @media(max-width:700px){body[data-view="power"]{background-attachment:scroll!important}}
 
+
+/* Décors plein écran vivants par pouvoir — photos réelles */
+body[data-view="power"]{background-color:#070b12!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;background-attachment:fixed!important;min-height:100vh}
+body[data-view="power"][data-power="ronce"]{background-image:linear-gradient(180deg,rgba(3,12,7,.35),rgba(3,10,7,.72)),url("https://images.pexels.com/photos/30575610/pexels-photo-30575610.jpeg?auto=compress&cs=tinysrgb&w=2200")!important}
+body[data-view="power"][data-power="glace"]{background-image:linear-gradient(180deg,rgba(4,17,29,.28),rgba(4,13,23,.68)),url("https://earthlymission.com/wp-content/uploads/2021/07/glacial-cavern-forest-1.jpg")!important}
+body[data-view="power"][data-power="eclair"]{background-image:linear-gradient(180deg,rgba(12,5,28,.25),rgba(8,5,22,.72)),url("https://images.lac.atexcloud.io/view/acePublic/alias/contentid/1l7w6xmgaw515lvzhgs/1/temporali-fulmini-1.webp?f=3%3A2&q=0.75&w=3840")!important}
+body[data-view="power"][data-power="acide"]{background-image:linear-gradient(180deg,rgba(9,17,0,.30),rgba(7,12,0,.74)),url("https://ichef.bbci.co.uk/ace/standard/raw/cpsprodpb/5264/live/65476480-a2c5-11f0-92db-77261a15b9d2.jpg")!important}
+body[data-view="power"][data-power="resonance"]{background-image:linear-gradient(180deg,rgba(12,5,27,.28),rgba(8,4,19,.74)),url("https://artgrid.imgix.net/footage-graded-thumbnail/cff9885f-e8eb-4106-84e0-78600cf63828_gradedThumbnail_wauto_487855a1-cf85-41f2-bdb5-9e35c0189737_1708505142154.jpeg")!important}
+body[data-view="power"][data-power="flamme"]{background-image:linear-gradient(180deg,rgba(20,6,2,.28),rgba(14,5,2,.74)),url("https://f4.bcbits.com/img/a1001592529_16.jpg")!important}
+body[data-view="power"] main{position:relative;z-index:1}
+body[data-view="power"] .power.selected{background:rgba(5,10,17,.54)!important;backdrop-filter:blur(1px);border-color:var(--power-line,#d8b878)!important;box-shadow:0 0 0 1px var(--power-line,#d8b878),0 0 35px var(--power-glow,#d8b87855),0 22px 65px #0009!important}
+body[data-view="power"] .power.selected .power-illustration{display:none!important}
+body[data-view="power"] .power.selected .power-body{background:linear-gradient(180deg,rgba(5,10,18,.24),rgba(5,10,18,.68))!important}
+@media(max-width:700px){body[data-view="power"]{background-attachment:scroll!important;background-position:center!important}}
+@media(prefers-reduced-motion:no-preference){body[data-view="power"]{background-size:108% auto!important;animation:powerBackdropDrift 28s ease-in-out infinite alternate}}
+@keyframes powerBackdropDrift{from{background-position:48% 45%}to{background-position:52% 55%}}
+
 </style>
 </head>
 <body>
