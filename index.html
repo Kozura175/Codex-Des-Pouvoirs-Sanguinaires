@@ -1372,43 +1372,7 @@ body[data-view="power"] .power.selected .power-illustration{
 }
 
 
-/* Recherche des portails et repères communs aux fiches */
-.power-search-wrap{
- width:min(660px,100%);margin:0 auto 24px;text-align:left;
-}
-.power-search-label{
- display:block;margin:0 0 8px 4px;color:#e5d1a7;
- font:700 11px Cinzel,serif;letter-spacing:.13em;text-transform:uppercase;
-}
-.power-search-box{
- display:flex;align-items:center;gap:12px;
- min-height:54px;padding:0 15px;
- border:1px solid #a9c5d34a;border-radius:14px;
- background:rgba(5,13,22,.72);
- box-shadow:inset 0 1px #ffffff0b,0 8px 24px #0003;
- transition:border-color .2s,box-shadow .2s;
-}
-.power-search-box:focus-within{
- border-color:#d9bd8399;box-shadow:0 0 0 3px #d9bd8315,0 10px 28px #0004;
-}
-.power-search-box .search-symbol{color:#d8c18d;font-size:26px;line-height:1}
-.power-search-box input{
- flex:1;min-width:0;border:0;outline:0;background:transparent;
- color:#f1eee6;font:500 14px Inter,Manrope,sans-serif;
-}
-.power-search-box input::placeholder{color:#8f9eaa}
-.power-search-box input::-webkit-search-cancel-button{cursor:pointer}
-.search-hint{
- flex:0 0 auto;padding:5px 9px;border:1px solid #9db8c52b;
- border-radius:999px;color:#b8c5ce;font-size:9px;letter-spacing:.08em;
-}
-.search-status{min-height:18px;margin:8px 4px 0;color:#9eafba;font-size:10px;line-height:1.5}
-.search-empty{
- margin:12px 0 0;padding:16px;text-align:center;
- border:1px dashed #c3ad7a66;border-radius:12px;
- color:#e7d8b8;background:#d8bd830a;font-size:12px;
-}
-.portal-card[hidden]{display:none!important}
+/* Repères : rôle du Codex pour les Excellences, le Maître et l’Ordre */
 .fiche-guide{
  width:min(1080px,100%);margin:0 auto 28px;padding:24px;
  border:1px solid #a9c2d333;border-radius:19px;
@@ -1432,29 +1396,17 @@ body[data-view="power"] .power.selected .power-illustration{
  border:1px solid #d5bd806b;border-radius:50%;
  color:#f0d7a2;font:700 12px Cinzel,serif;
 }
-.fiche-guide-card h4{margin:1px 0 5px;color:#e9dfcc;font:700 14px Cinzel,serif}
-.fiche-guide-card p{margin:0;color:#b8c4ce;font-size:11px;line-height:1.65}
-.excellence-note{
- margin:14px 0 0;padding:12px 15px;border-left:2px solid #d5bd80;
- border-radius:0 10px 10px 0;background:#d5bd800d;
- color:#c5d0d7;font-size:11px;line-height:1.7;
-}
-.excellence-note strong{color:#f0d7a2}
+.fiche-guide-card h4{margin:1px 0 7px;color:#e9dfcc;font:700 14px Cinzel,serif}
+.fiche-guide-card p{margin:0;color:#b8c4ce;font-size:11px;line-height:1.75}
 body[data-view="power"] .fiche-guide{display:none!important}
 @media(max-width:850px){
  .fiche-guide-grid{grid-template-columns:1fr}
  .fiche-guide-card{padding:14px}
 }
 @media(max-width:760px){
- .power-search-wrap{margin-bottom:18px}
- .power-search-box{min-height:49px;padding:0 11px}
- .power-search-box input{font-size:12px}
- .search-hint{font-size:8px}
  .fiche-guide{padding:18px 14px;margin-bottom:20px}
 }
-@media(prefers-reduced-motion:reduce){
- .power-search-box{transition:none}
-}
+@media(prefers-reduced-motion:reduce){.fiche-guide-card{transition:none}}
 
 </style>
 </head>
@@ -1475,16 +1427,6 @@ body[data-view="power"] .fiche-guide{display:none!important}
 
 <section class="codex-portal" id="portails">
   <div class="portal-heading"><span class="portal-kicker">✦ FRANCHIR LE SEUIL ✦</span><h2>Les Portails des Pouvoirs</h2><p>Choisis un portail pour pénétrer dans les archives de son pouvoir sanguinaire.</p></div>
-  <div class="power-search-wrap">
-    <label class="power-search-label" for="power-search">Trouver un pouvoir</label>
-    <div class="power-search-box">
-      <span class="search-symbol" aria-hidden="true">⌕</span>
-      <input id="power-search" type="search" autocomplete="off" placeholder="Rechercher : glace, ronce, acide…" aria-describedby="search-status">
-      <span class="search-hint">6 fiches</span>
-    </div>
-    <p id="search-status" class="search-status" aria-live="polite">Six pouvoirs à découvrir — sélectionne un portail pour ouvrir sa fiche.</p>
-    <p id="search-empty" class="search-empty" hidden>Aucun pouvoir ne correspond à cette recherche. Essaie un autre nom.</p>
-  </div>
   <div class="portal-grid">
     <button class="portal-card portal-ronce" type="button" data-portal="pouvoir-ronce" aria-label="Ouvrir la fiche Ronce"><span class="portal-ring"><span class="portal-art"><svg viewBox="0 0 160 160" aria-hidden="true"><path d="M25 137C53 108 83 77 132 22M45 119l-5-34 31 12M76 84l-4-34 31 12M99 58l-2-26 24 10M57 105l32 5-12-29M91 68l29 4-11-27" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><span class="portal-label">Ronce</span><span class="portal-sub">Le domaine des épines</span><span class="portal-open">OUVRIR LA FICHE <b>↗</b></span></button>
     <button class="portal-card portal-glace" type="button" data-portal="pouvoir-glace" aria-label="Ouvrir la fiche Glace"><span class="portal-ring"><span class="portal-art"><svg viewBox="0 0 160 160" aria-hidden="true"><path d="M80 13 132 43 132 111 80 145 28 111 28 43Z" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="5"/><path d="M80 13v132M28 43l104 68M132 43 28 111" fill="none" stroke="currentColor" stroke-width="4"/></svg></span></span><span class="portal-label">Glace</span><span class="portal-sub">Le domaine du gel</span><span class="portal-open">OUVRIR LA FICHE <b>↗</b></span></button>
@@ -1519,18 +1461,29 @@ body[data-view="power"] .fiche-guide{display:none!important}
     <h2>Répertoire des pouvoirs</h2>
     <p>Chaque pouvoir possède sa fiche, ses particularités et ses auras.</p>
   </div>
-  <div class="fiche-guide" aria-label="Comment lire les fiches">
+  <div class="fiche-guide" aria-label="Utilité et vocation du Codex">
     <div class="fiche-guide-heading">
-      <span class="guide-kicker">REPÈRES DE CONSULTATION</span>
-      <h3>Comprendre une fiche en trois étapes</h3>
-      <p>Les mêmes repères sont utilisés pour chaque pouvoir afin de faciliter la comparaison et la transmission des informations.</p>
+      <span class="guide-kicker">REPÈRES · VOCATION DU CODEX</span>
+      <h3>À quoi sert le Codex, et à qui ?</h3>
+      <p>Un ouvrage de référence pensé pour transmettre le savoir, accompagner les membres et servir les intérêts de l’Ordre démoniaque.</p>
     </div>
     <div class="fiche-guide-grid">
-      <article class="fiche-guide-card"><span class="fiche-guide-index">I</span><div><h4>Don inné</h4><p>Le bonus de base obtenu lorsqu’un démon rejoint ce pouvoir.</p></div></article>
-      <article class="fiche-guide-card"><span class="fiche-guide-index">II</span><div><h4>Auras sanguinaires</h4><p>Les effets particuliers, leurs conditions d’activation et leurs durées lorsqu’elles sont précisées.</p></div></article>
-      <article class="fiche-guide-card"><span class="fiche-guide-index">III</span><div><h4>Direction & documents</h4><p>Les responsables du pouvoir et le lien vers le document complet, pour approfondir ou vérifier une information.</p></div></article>
+      <article class="fiche-guide-card">
+        <span class="fiche-guide-index">I</span>
+        <div><h4>Aux Excellences</h4>
+        <p>Offrir un support clair pour consulter les dons innés, les auras et les particularités de chaque pouvoir. Il aide les Excellences à transmettre les informations et à accompagner les jeunes démons dans leur découverte.</p></div>
+      </article>
+      <article class="fiche-guide-card">
+        <span class="fiche-guide-index">II</span>
+        <div><h4>Au Maître</h4>
+        <p>Rassembler et préserver les connaissances sur les Pouvoirs Sanguinaires afin de mettre ce savoir au service de sa volonté et des desseins de l’Ordre. Le Maître, gloire à son nom.</p></div>
+      </article>
+      <article class="fiche-guide-card">
+        <span class="fiche-guide-index">III</span>
+        <div><h4>À l’Ordre démoniaque</h4>
+        <p>Mettre à la disposition des membres une référence commune, faciliter la transmission du savoir et aider chaque jeune démon à mieux comprendre les pouvoirs avant de faire son choix.</p></div>
+      </article>
     </div>
-    <p class="excellence-note"><strong>Repère pour les Excellences :</strong> les fiches servent de vue d’ensemble. En cas de précision ou de mise à jour, consultez le document complet du pouvoir associé.</p>
   </div>
   <div class="grid">
     <details class="power" id="pouvoir-ronce" open>
@@ -1637,25 +1590,6 @@ body[data-view="power"] .fiche-guide{display:none!important}
     cards.forEach(item=>{const chosen=item===card;item.classList.toggle('selected',chosen);item.open=chosen});
     links.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+id));
     history.replaceState(null,'','#'+id);
-  }
-  const searchInput=document.getElementById('power-search');
-  const portalButtons=[...document.querySelectorAll('.portal-card')];
-  const searchStatus=document.getElementById('search-status');
-  const searchEmpty=document.getElementById('search-empty');
-  if(searchInput){
-    searchInput.addEventListener('input',()=>{
-      const query=searchInput.value.trim().toLocaleLowerCase('fr');
-      let visible=0;
-      portalButtons.forEach(portal=>{
-        const matches=portal.textContent.toLocaleLowerCase('fr').includes(query);
-        portal.hidden=!matches;
-        if(matches)visible++;
-      });
-      if(searchStatus)searchStatus.textContent=query
-        ? visible+' pouvoir'+(visible>1?'s':'')+' trouvé'+(visible>1?'s':'')+'.'
-        : 'Six pouvoirs à découvrir — sélectionne un portail pour ouvrir sa fiche.';
-      if(searchEmpty)searchEmpty.hidden=visible!==0;
-    });
   }
   document.getElementById('back-to-portals').addEventListener('click',showPresentation);
   document.querySelectorAll('[data-portal]').forEach(portal=>portal.addEventListener('click',()=>showPower(portal.dataset.portal)));
