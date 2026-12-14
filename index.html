@@ -1815,6 +1815,229 @@ body[data-view="power"] .power.selected .document-link a:hover{
  .portal-card:hover,.portal-card:hover .portal-art{transform:none!important}
 }
 
+
+
+/* ===== Direction artistique : illustrations vectorielles, sans photographie ===== */
+body[data-view="power"]{
+  background-color:#080d13!important;
+  background-attachment:fixed!important;
+  background-repeat:no-repeat!important;
+  background-size:cover!important;
+  color:#e8e8e1;
+}
+body[data-view="power"][data-power="ronce"]{
+  background-image:
+    radial-gradient(ellipse at 82% 16%,rgba(75,139,83,.19),transparent 28%),
+    radial-gradient(ellipse at 12% 78%,rgba(34,91,54,.16),transparent 33%),
+    repeating-linear-gradient(132deg,transparent 0 54px,rgba(134,190,133,.035) 55px 56px),
+    linear-gradient(145deg,#0d1a14,#080e12 65%,#0b1510)!important;
+}
+body[data-view="power"][data-power="glace"]{
+  background-image:
+    radial-gradient(ellipse at 78% 12%,rgba(92,173,207,.2),transparent 30%),
+    radial-gradient(ellipse at 16% 82%,rgba(65,125,167,.15),transparent 35%),
+    repeating-linear-gradient(45deg,transparent 0 47px,rgba(170,224,244,.035) 48px 49px),
+    linear-gradient(145deg,#0c1922,#09121b 66%,#0b1720)!important;
+}
+body[data-view="power"][data-power="eclair"]{
+  background-image:
+    radial-gradient(ellipse at 65% 12%,rgba(137,113,196,.2),transparent 28%),
+    radial-gradient(ellipse at 10% 70%,rgba(83,61,143,.16),transparent 34%),
+    repeating-linear-gradient(118deg,transparent 0 66px,rgba(183,164,255,.035) 67px 68px),
+    linear-gradient(145deg,#151222,#0a0d18 65%,#100e1d)!important;
+}
+body[data-view="power"][data-power="acide"]{
+  background-image:
+    radial-gradient(circle at 76% 18%,rgba(177,211,74,.16) 0 2px,transparent 3px 100px),
+    radial-gradient(circle at 22% 68%,rgba(136,181,54,.16) 0 3px,transparent 4px 130px),
+    radial-gradient(ellipse at 84% 22%,rgba(121,160,50,.16),transparent 29%),
+    linear-gradient(145deg,#151b0d,#0b100b 65%,#10170b)!important;
+}
+body[data-view="power"][data-power="resonance"]{
+  background-image:
+    repeating-radial-gradient(ellipse at 78% 24%,rgba(188,151,225,.075) 0 1px,transparent 2px 42px),
+    radial-gradient(ellipse at 78% 18%,rgba(143,91,179,.18),transparent 32%),
+    radial-gradient(ellipse at 12% 80%,rgba(95,58,136,.17),transparent 34%),
+    linear-gradient(145deg,#171120,#0c0b15 65%,#120d1a)!important;
+}
+body[data-view="power"][data-power="flamme"]{
+  background-image:
+    radial-gradient(ellipse at 50% 100%,rgba(199,99,48,.22),transparent 38%),
+    radial-gradient(ellipse at 82% 15%,rgba(177,74,40,.16),transparent 28%),
+    repeating-linear-gradient(72deg,transparent 0 62px,rgba(255,174,108,.035) 63px 64px),
+    linear-gradient(145deg,#21140f,#100d0c 65%,#1b100d)!important;
+}
+
+/* Le motif de fond reste abstrait : lignes, halos et géométrie propres à chaque pouvoir. */
+body[data-view="power"] .codex-vfx{
+  position:fixed!important;inset:0!important;z-index:0!important;
+  pointer-events:none!important;opacity:.38!important;overflow:hidden!important;
+}
+body[data-view="power"] .codex-vfx:before{
+  content:""!important;position:absolute!important;inset:-12%!important;
+  border:0!important;border-radius:0!important;
+  background:
+    radial-gradient(ellipse at var(--fx-x,50%) var(--fx-y,35%),var(--fx-a),transparent 32%),
+    radial-gradient(ellipse at calc(var(--fx-x,50%) - 18%) calc(var(--fx-y,35%) + 25%),var(--fx-b),transparent 38%),
+    repeating-linear-gradient(135deg,transparent 0 70px,var(--vfx-ray,rgba(255,255,255,.025)) 71px 72px);
+  filter:blur(16px)!important;opacity:.78!important;
+}
+body[data-view="power"] .codex-vfx:after{
+  content:""!important;position:absolute!important;inset:0!important;
+  background:repeating-radial-gradient(ellipse at var(--fx-x,50%) var(--fx-y,35%),transparent 0 50px,var(--vfx-ray,rgba(255,255,255,.025)) 51px 52px,transparent 53px 105px)!important;
+  opacity:.45!important;animation:none!important;
+}
+
+/* Bannière illustrée de chaque fiche : les SVG faits pour le Codex remplacent les photos. */
+body[data-view="power"] .power.selected .power-illustration{
+  display:flex!important;
+  min-height:270px!important;
+  margin:16px 22px 8px!important;
+  padding:18px 24px 12px!important;
+  justify-content:space-between!important;
+  align-items:stretch!important;
+  flex-direction:column!important;
+  position:relative!important;
+  overflow:hidden!important;
+  isolation:isolate!important;
+  border:1px solid color-mix(in srgb,var(--illustration-color) 38%,transparent)!important;
+  border-radius:15px!important;
+  background-color:#0a1118!important;
+  background-size:cover!important;
+  box-shadow:inset 0 0 70px rgba(0,0,0,.26),0 12px 30px rgba(0,0,0,.28)!important;
+}
+body[data-view="power"] .power.selected .power-illustration:before{
+  content:""!important;position:absolute!important;inset:0!important;
+  z-index:-1!important;border:0!important;border-radius:inherit!important;
+  background:
+    linear-gradient(180deg,rgba(4,9,14,.12),rgba(4,9,14,.02) 46%,rgba(4,9,14,.5)),
+    repeating-linear-gradient(90deg,transparent 0 79px,rgba(255,255,255,.018) 80px 81px)!important;
+  pointer-events:none!important;
+}
+body[data-view="power"] .power.selected .power-illustration:after{
+  content:""!important;position:absolute!important;left:24px;right:24px;top:47px;height:1px;
+  background:linear-gradient(90deg,var(--illustration-color),transparent 78%)!important;
+  opacity:.36!important;
+}
+body[data-view="power"] .power.selected .power-illustration svg{
+  display:block!important;position:relative!important;z-index:1!important;
+  width:100%!important;height:190px!important;max-height:190px!important;
+  margin:auto!important;overflow:visible!important;
+  filter:drop-shadow(0 0 7px currentColor) drop-shadow(0 0 20px color-mix(in srgb,currentColor 28%,transparent))!important;
+}
+body[data-view="power"] .power.selected .illustration-caption{
+  position:relative!important;z-index:2!important;
+  align-self:flex-start!important;margin:0!important;padding:0 0 9px!important;
+  font:700 10px/1.3 Inter,sans-serif!important;letter-spacing:.2em!important;
+  color:var(--illustration-color)!important;opacity:.9!important;
+  text-shadow:0 2px 9px #000!important;
+}
+
+/* Ronce : nervures ramifiées et épines, en vert profond. */
+.power-illustration.ronce{
+  --illustration-color:#91c99a!important;
+  background-image:
+    radial-gradient(ellipse at 70% 55%,rgba(91,151,95,.2),transparent 42%),
+    repeating-linear-gradient(132deg,transparent 0 34px,rgba(139,191,139,.06) 35px 36px),
+    linear-gradient(120deg,#13231a,#0b1511 70%,#14231a)!important;
+}
+.power-illustration.ronce svg{color:#a7d6a5}
+.power-illustration.ronce svg path{stroke-width:6!important}
+
+/* Glace : facettes cristallines, arêtes nettes et reflets froids. */
+.power-illustration.glace{
+  --illustration-color:#a8dcec!important;
+  background-image:
+    linear-gradient(135deg,transparent 0 34%,rgba(154,221,242,.12) 34.2%,transparent 34.8% 67%,rgba(154,221,242,.08) 67.2%,transparent 68%),
+    repeating-linear-gradient(45deg,transparent 0 42px,rgba(166,224,242,.055) 43px 44px),
+    radial-gradient(ellipse at 52% 55%,rgba(75,157,191,.19),transparent 50%),
+    linear-gradient(145deg,#102531,#091720 70%,#102b38)!important;
+}
+.power-illustration.glace svg{color:#b7e9f4}
+.power-illustration.glace svg path{stroke-width:4.5!important}
+
+/* Sombre Éclair : angles tendus et décharges graphiques violettes. */
+.power-illustration.eclair{
+  --illustration-color:#c1b2f3!important;
+  background-image:
+    linear-gradient(116deg,transparent 0 43%,rgba(187,170,255,.13) 43.2%,transparent 43.8% 57%,rgba(187,170,255,.08) 57.2%,transparent 58%),
+    repeating-linear-gradient(116deg,transparent 0 58px,rgba(180,160,255,.06) 59px 60px),
+    radial-gradient(ellipse at 56% 48%,rgba(112,82,179,.22),transparent 45%),
+    linear-gradient(145deg,#1b1830,#0d1020 70%,#17132a)!important;
+}
+.power-illustration.eclair svg{color:#d2c8ff}
+.power-illustration.eclair svg path{stroke-width:7!important}
+
+/* Acide : coulures stylisées, bulles et surface liquide vert acide. */
+.power-illustration.acide{
+  --illustration-color:#c2db81!important;
+  background-image:
+    radial-gradient(circle at 18% 34%,rgba(194,226,104,.45) 0 2px,transparent 3px 22px),
+    radial-gradient(circle at 79% 28%,rgba(194,226,104,.35) 0 4px,transparent 5px 35px),
+    radial-gradient(circle at 63% 72%,rgba(194,226,104,.3) 0 3px,transparent 4px 28px),
+    linear-gradient(180deg,transparent 0 48%,rgba(148,185,69,.13) 49%,transparent 50%),
+    radial-gradient(ellipse at 50% 70%,rgba(132,172,54,.22),transparent 48%),
+    linear-gradient(145deg,#1a2411,#0d140b 70%,#17210f)!important;
+}
+.power-illustration.acide svg{color:#d0ea8c}
+.power-illustration.acide svg path{stroke-width:5.5!important}
+.power-illustration.acide svg circle{fill:rgba(197,226,111,.22);stroke:currentColor;stroke-width:3}
+
+/* Résonance : cercles de propagation et ondes concentriques. */
+.power-illustration.resonance{
+  --illustration-color:#d0b1e6!important;
+  background-image:
+    repeating-radial-gradient(ellipse at 50% 54%,transparent 0 17px,rgba(204,166,236,.16) 18px 19px,transparent 20px 36px),
+    radial-gradient(ellipse at 50% 54%,rgba(144,94,179,.24),transparent 56%),
+    linear-gradient(145deg,#21182a,#100e1b 72%,#1b1424)!important;
+}
+.power-illustration.resonance svg{color:#dec5f1}
+.power-illustration.resonance svg path{stroke-width:5!important}
+
+/* Flamme spectrale : rubans ascendants et chaleur contenue, sans photo. */
+.power-illustration.flamme{
+  --illustration-color:#e4aa80!important;
+  background-image:
+    radial-gradient(ellipse at 50% 100%,rgba(210,104,58,.28),transparent 48%),
+    repeating-conic-gradient(from 180deg at 50% 115%,transparent 0deg 8deg,rgba(240,150,95,.06) 9deg 10deg,transparent 11deg 18deg),
+    linear-gradient(145deg,#2a1a15,#120f0e 70%,#26150f)!important;
+}
+.power-illustration.flamme svg{color:#efb48c}
+.power-illustration.flamme svg path{stroke-width:6.5!important}
+
+/* Mise en page plus éditoriale : moins de néon, plus de contraste et de respiration. */
+body[data-view="power"] .power.selected{
+  background:rgba(7,12,17,.88)!important;
+  border-color:color-mix(in srgb,var(--power-line) 70%,transparent)!important;
+  box-shadow:0 20px 58px rgba(0,0,0,.48),0 0 0 1px rgba(255,255,255,.035)!important;
+}
+body[data-view="power"] .power.selected summary{
+  border-bottom:1px solid color-mix(in srgb,var(--power-line) 34%,transparent)!important;
+  background:linear-gradient(90deg,var(--power-glow),rgba(8,14,20,.78) 58%)!important;
+}
+body[data-view="power"] .power.selected .rubrique{
+  background:linear-gradient(145deg,rgba(23,31,38,.96),rgba(12,18,24,.97))!important;
+  border-color:color-mix(in srgb,var(--power-line) 26%,transparent)!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.035),0 9px 24px rgba(0,0,0,.2)!important;
+}
+body[data-view="power"] .power.selected .rubrique-aura:hover{
+  transform:translateY(-1px)!important;
+  box-shadow:0 10px 24px rgba(0,0,0,.3)!important;
+}
+body[data-view="power"] .power.selected .aura-heading{
+  animation:none!important;text-shadow:0 0 16px var(--power-glow)!important;
+}
+@media(max-width:760px){
+  body[data-view="power"] .power.selected .power-illustration{
+    min-height:205px!important;margin:12px 12px 6px!important;padding:14px!important;
+  }
+  body[data-view="power"] .power.selected .power-illustration svg{height:145px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  body[data-view="power"] .codex-vfx:before,
+  body[data-view="power"] .codex-vfx:after{animation:none!important}
+}
+
 </style>
 </head>
 <body>
