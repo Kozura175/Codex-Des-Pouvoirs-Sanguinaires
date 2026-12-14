@@ -2435,6 +2435,43 @@ body[data-view="power"] .power.selected .document-link a{font-size:13px!importan
 .wheel-art.power-illustration:before{display:none}
 .wheel-art .illustration-caption{display:none}
 
+
+/* Correctif strict : chaque pouvoir est un médaillon rond, jamais une carte verticale */
+.power-wheel{width:min( min(92vw,690px),690px)!important;height:min( min(92vw,690px),690px)!important;aspect-ratio:1;overflow:visible}
+.wheel-track{inset:0!important;width:100%;height:100%;overflow:visible}
+.power-wheel .wheel-power,
+.power-wheel .wheel-power.portal-card{
+ box-sizing:border-box!important;display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:center!important;gap:4px!important;
+ width:clamp(112px,12vw,154px)!important;height:clamp(112px,12vw,154px)!important;
+ min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
+ aspect-ratio:1!important;padding:9px!important;margin:0!important;
+ border-radius:50%!important;overflow:hidden!important;position:absolute!important;
+}
+.power-wheel .wheel-content{position:relative!important;inset:auto!important;width:100%!important;height:100%!important;min-height:0!important;display:flex!important;flex:1 1 auto!important;align-items:center!important;justify-content:center!important;gap:3px!important;overflow:hidden!important}
+.power-wheel .wheel-art,
+.power-wheel .wheel-art.power-illustration{
+ display:flex!important;flex:0 0 58%!important;align-items:center!important;justify-content:center!important;
+ width:88%!important;height:58%!important;min-height:0!important;max-height:58%!important;
+ margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;overflow:visible!important;
+}
+.power-wheel .wheel-art:before{display:none!important}
+.power-wheel .wheel-art svg,
+.power-wheel .power-illustration svg{
+ display:block!important;position:relative!important;width:100%!important;height:100%!important;
+ max-width:100%!important;max-height:100%!important;overflow:visible!important;
+}
+.power-wheel .illustration-caption{display:none!important}
+.power-wheel .wheel-power .portal-label{display:block!important;flex:0 0 auto!important;font-size:clamp(10px,1vw,13px)!important;line-height:1.15!important;margin:0!important}
+.power-wheel .wheel-hint{display:block!important;font-size:6px!important;line-height:1.1!important;white-space:nowrap!important}
+@media(max-width:600px){
+ .power-wheel{width:94vw!important;height:94vw!important}
+ .power-wheel .wheel-power,.power-wheel .wheel-power.portal-card{width:clamp(92px,24vw,116px)!important;height:clamp(92px,24vw,116px)!important;padding:6px!important}
+ .power-wheel .wheel-art,.power-wheel .wheel-art.power-illustration{height:54%!important;flex-basis:54%!important}
+ .power-wheel .wheel-hint{font-size:5px!important}
+}
+
 </style>
 </head>
 <body class="codex-locked">
