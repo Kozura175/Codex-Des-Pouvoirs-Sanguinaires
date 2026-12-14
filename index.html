@@ -2576,6 +2576,31 @@ body.codex-entered .entry-screen{display:none!important}
 .power-illustration.acide{background-image:url("https://raw.githubusercontent.com/Kozura175/Acide/main/Acide.png")!important;background-size:cover!important;background-position:center!important}
 .power-illustration.resonance{background-image:url("https://raw.githubusercontent.com/Kozura175/Acide/main/Resonance.png")!important;background-size:cover!important;background-position:center!important}
 .power-illustration.flamme{background-image:url("https://raw.githubusercontent.com/Kozura175/Acide/main/Flamme-Spectrale.png")!important;background-size:cover!important;background-position:center!important}
+
+/* Les vraies illustrations du dépôt Acide dans les médaillons orbitaux */
+.power-wheel .wheel-art.power-illustration{
+ width:76%!important;height:62%!important;flex:0 0 62%!important;
+ min-height:0!important;max-height:62%!important;
+ border-radius:50%!important;overflow:hidden!important;
+ background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;
+ box-shadow:0 0 0 2px #ffffff22,0 0 18px color-mix(in srgb,var(--portal),transparent 35%)!important;
+ filter:saturate(1.12) contrast(1.06)!important;
+}
+.power-wheel .wheel-art.power-illustration:before{
+ display:block!important;content:""!important;position:absolute!important;inset:0!important;
+ border:1px solid color-mix(in srgb,var(--portal),transparent 25%)!important;
+ border-radius:50%!important;background:linear-gradient(180deg,#07101a05,#07101a55)!important;
+}
+.power-wheel .wheel-art.power-illustration svg{display:none!important}
+.power-wheel .wheel-art.ronce{background-image:url("https://raw.githubusercontent.com/Kozura175/Acide/main/Ronce.png")!important}
+.power-wheel .wheel-art.glace{background-image:url("https://raw.githubusercontent.com/Kozura175/Acide/main/Glace.png")!important}
+.power-wheel .wheel-art.eclair{background-image:url("https://raw.githubusercontent.com/Kozura175/Acide/main/Sombre-Eclair.png")!important}
+.power-wheel .wheel-art.acide{background-image:url("https://raw.githubusercontent.com/Kozura175/Acide/main/Acide.png")!important}
+.power-wheel .wheel-art.resonance{background-image:url("https://raw.githubusercontent.com/Kozura175/Acide/main/Resonance.png")!important}
+.power-wheel .wheel-art.flamme{background-image:url("https://raw.githubusercontent.com/Kozura175/Acide/main/Flamme-Spectrale.png")!important}
+@media(max-width:600px){
+ .power-wheel .wheel-art.power-illustration{width:72%!important;height:56%!important;flex-basis:56%!important}
+}
 </style>
 </head>
 <body class="codex-locked">
