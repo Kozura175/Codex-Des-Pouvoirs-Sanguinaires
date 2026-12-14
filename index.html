@@ -2336,6 +2336,48 @@ body[data-view="power"] .power.selected .document-link a{font-size:13px!importan
 @keyframes grimoire-page-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.seal-blood-mark,.seal-blood-mark:after,.power.selected:before,.power.selected .power-illustration,.power.selected .rubrique{animation:none!important}}
 
+
+
+/* Particules de sang et ornements de grimoire */
+.codex-seal-warning:before{
+ content:"";position:absolute;inset:-20px;pointer-events:none;z-index:0;
+ background:
+ radial-gradient(circle at 12% 24%,#d94a5caa 0 1.4px,transparent 2.8px),
+ radial-gradient(circle at 28% 78%,#b52c45aa 0 1px,transparent 2.5px),
+ radial-gradient(circle at 47% 18%,#ed657488 0 1.2px,transparent 2.8px),
+ radial-gradient(circle at 68% 66%,#c93b50aa 0 1.5px,transparent 3px),
+ radial-gradient(circle at 87% 30%,#e65b6c88 0 1px,transparent 2.5px),
+ radial-gradient(circle at 94% 82%,#b52c45aa 0 1.2px,transparent 2.8px);
+ background-size:100% 100%;
+ opacity:.42;filter:drop-shadow(0 0 5px #b51e37);
+ animation:blood-dust-drift 9s ease-in-out infinite alternate;
+}
+.codex-seal-warning>*{position:relative;z-index:1}
+@keyframes blood-dust-drift{
+ 0%{transform:translate3d(-3px,4px,0);opacity:.2}
+ 50%{opacity:.55}
+ 100%{transform:translate3d(4px,-5px,0);opacity:.32}
+}
+/* Coins gravés sur chaque page du grimoire */
+.power.selected .rubrique{
+ border-radius:3px!important;
+ background-image:
+ linear-gradient(#d8b87899,#d8b87899),linear-gradient(#d8b87899,#d8b87899),
+ linear-gradient(#d8b87899,#d8b87899),linear-gradient(#d8b87899,#d8b87899),
+ linear-gradient(135deg,#d8c49b0b,#fff8e70a 48%,#00000012),
+ repeating-linear-gradient(0deg,transparent 0 31px,#e6d3ad08 32px)!important;
+ background-size:22px 1px,1px 22px,22px 1px,1px 22px,100% 100%,100% 100%!important;
+ background-position:top left,top left,bottom right,bottom right,center,center!important;
+ background-repeat:no-repeat!important;
+}
+.power.selected .rubrique:before,.power.selected .rubrique:after{
+ content:"✧";position:absolute;z-index:2;color:#d8b878aa;font:14px Cinzel,serif;
+ text-shadow:0 0 9px #d8b87866;pointer-events:none;
+}
+.power.selected .rubrique:before{top:7px;left:9px}
+.power.selected .rubrique:after{right:9px;bottom:5px}
+@media(prefers-reduced-motion:reduce){.codex-seal-warning:before{animation:none!important}}
+
 </style>
 </head>
 <body class="codex-locked">
