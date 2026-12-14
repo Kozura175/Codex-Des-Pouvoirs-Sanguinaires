@@ -2288,6 +2288,54 @@ body[data-view="power"] .power.selected .document-link a{font-size:13px!importan
  body[data-view="power"] .power.selected .document-link a{font-size:11px!important}
 }
 
+
+/* Sceau de sang vivant, pages de grimoire et emblème d'autorisation */
+.seal-blood-mark{
+ position:relative!important;width:54px!important;height:54px!important;
+ border:1px solid #c84b58aa!important;border-radius:50%!important;
+ color:#f1a0a5!important;font-size:27px!important;
+ background:radial-gradient(circle,#8d182833 0 34%,transparent 68%)!important;
+ box-shadow:0 0 0 5px #8d18281c,inset 0 0 18px #b51e3744,0 0 24px #a91f3d44!important;
+ animation:blood-seal-pulse 3.2s ease-in-out infinite;
+}
+.seal-blood-mark:before,.seal-blood-mark:after{
+ content:"";position:absolute;inset:5px;border:1px solid #d45b6977;border-radius:50%;
+}
+.seal-blood-mark:after{inset:-7px;border-color:#c84b5844;border-style:dashed;animation:blood-seal-turn 24s linear infinite}
+.seal-blood-mark span{position:relative;z-index:1;text-shadow:0 0 12px #ed536d}
+@keyframes blood-seal-pulse{0%,100%{filter:brightness(.85);transform:scale(.97)}50%{filter:brightness(1.35);transform:scale(1.04)}}
+@keyframes blood-seal-turn{to{transform:rotate(360deg)}}
+
+/* Chaque fiche s'ouvre comme une page de grimoire */
+.power.selected{
+ position:relative;isolation:isolate;
+ background:radial-gradient(ellipse at 50% 0%,#8d26301b,transparent 58%),linear-gradient(145deg,#211f22,#111a26 72%)!important;
+}
+.power.selected:before{
+ content:"";position:absolute;z-index:0;pointer-events:none;
+ width:min(440px,65vw);height:min(440px,65vw);right:-65px;top:-95px;opacity:.18;border-radius:50%;
+ background:repeating-conic-gradient(from 12deg,transparent 0deg 12deg,#d8b87855 12.5deg 13deg,transparent 13.5deg 24deg),
+ radial-gradient(circle,transparent 0 24%,#d8b87866 24.3% 24.7%,transparent 25% 39%,#d8b87855 39.3% 39.7%,transparent 40% 55%,#d8b87855 55.3% 55.7%,transparent 56%);
+ mask-image:radial-gradient(circle,#000 35%,transparent 74%);
+ animation:codex-sigil-rotate 80s linear infinite;
+}
+.power.selected summary,.power.selected .power-illustration,.power.selected .document-link,.power.selected .rubrique{position:relative;z-index:1}
+@keyframes codex-sigil-rotate{to{transform:rotate(360deg)}}
+.power.selected .power-illustration{animation:grimoire-reveal .7s cubic-bezier(.2,.8,.2,1) both;transform-origin:center top}
+.power.selected .rubrique{
+ background:linear-gradient(135deg,#d8c49b0b,#fff8e70a 48%,#00000012),repeating-linear-gradient(0deg,transparent 0 31px,#e6d3ad08 32px);
+ border:1px solid #c6ad8050!important;
+ box-shadow:inset 0 1px #fff2,inset 0 0 26px #d8c49b08,0 9px 24px #0003!important;
+ animation:grimoire-page-in .65s ease both;
+}
+.power.selected .rubrique:nth-of-type(2){animation-delay:.06s}
+.power.selected .rubrique:nth-of-type(3){animation-delay:.13s}
+.power.selected .rubrique:nth-of-type(4){animation-delay:.2s}
+.power.selected .rubrique:nth-of-type(5){animation-delay:.27s}
+@keyframes grimoire-reveal{from{opacity:0;transform:perspective(900px) rotateX(-7deg) translateY(12px);filter:blur(3px)}to{opacity:1;transform:perspective(900px) rotateX(0) translateY(0);filter:blur(0)}}
+@keyframes grimoire-page-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.seal-blood-mark,.seal-blood-mark:after,.power.selected:before,.power.selected .power-illustration,.power.selected .rubrique{animation:none!important}}
+
 </style>
 </head>
 <body class="codex-locked">
@@ -2326,7 +2374,7 @@ body[data-view="power"] .power.selected .document-link a{font-size:13px!importan
 <p>Choisis un portail pour pénétrer dans les archives de son pouvoir sanguinaire.</p></div>
 
   <aside class="codex-seal-warning">
-    <span class="seal-warning-symbol" aria-hidden="true">✧</span>
+    <span class="seal-warning-symbol seal-blood-mark" aria-hidden="true"><span>✥</span></span>
     <div><span class="guide-number">AVERTISSEMENT · SCEAU DU CODEX</span>
     <h3>Un savoir réservé à ceux qui doivent le recevoir</h3>
     <p>Dès l’instant où une personne franchit le seuil de ce Codex, elle est liée à son existence par le sang démoniaque qui l’habite. Une marque invisible imprègne son âme et fait d’elle une témoin de ce savoir. Quiconque n’est pas autorisé à en prendre connaissance sera frappé par le sceau du sang : les souvenirs de ce qu’il aura lu s’effaceront, comme si le Codex n’avait jamais été ouvert.</p></div>
