@@ -2506,6 +2506,31 @@ body[data-view="power"] .power.selected .document-link a{font-size:13px!importan
 .entry-about .presentation-card p{grid-column:2;grid-row:2;text-align:left}
 @media(max-width:480px){.entry-about .presentation-grid{grid-template-columns:1fr}.entry-about .presentation-card{grid-template-columns:30px minmax(0,1fr);padding:11px}}
 
+
+/* Placement final : À propos sous le bouton d'entrée, en rangée horizontale */
+.entry-layout{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto!important;width:min(1180px,96vw)!important;min-height:0!important;gap:0!important;padding:clamp(28px,5vh,58px) 22px!important}
+.entry-layout .entry-content{width:100%!important;max-width:1000px!important;justify-self:center}
+.entry-layout .entry-content h1{font-size:clamp(34px,5vw,66px)!important}
+.entry-layout .entry-about{width:100%!important;max-width:1100px!important;max-height:none!important;overflow:visible!important;margin:28px auto 0!important;padding:20px 24px!important}
+.entry-layout .entry-about .presentation-kicker{font-size:9px!important}
+.entry-layout .entry-about h3{text-align:center!important}
+.entry-layout .entry-about .presentation-lead{text-align:center!important;max-width:850px!important;margin:0 auto 12px!important}
+.entry-layout .entry-about .presentation-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important}
+.entry-layout .entry-about .presentation-card{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;padding:13px 11px!important;min-width:0!important}
+.entry-layout .entry-about .presentation-card h4{text-align:center!important;margin:8px 0 6px!important}
+.entry-layout .entry-about .presentation-card p{text-align:center!important}
+.entry-layout .entry-about .presentation-purpose{display:flex!important;max-width:850px!important;margin:12px auto 0!important}
+.entry-layout .entry-about .presentation-signature{text-align:center!important}
+@media(max-width:850px){
+ .entry-layout{width:min(720px,96vw)!important;padding:40px 14px!important}
+ .entry-layout .entry-about .presentation-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:480px){
+ .entry-layout{padding:42px 12px 26px!important}
+ .entry-layout .entry-about .presentation-grid{grid-template-columns:1fr!important}
+ .entry-layout .entry-about{padding:16px!important;margin-top:22px!important}
+}
+
 </style>
 </head>
 <body class="codex-locked">
@@ -2521,7 +2546,6 @@ body[data-view="power"] .power.selected .document-link a{font-size:13px!importan
 
     <button class="entry-button" id="enter-codex" type="button"><span>ENTRER</span><b>↗</b></button>
     <div class="entry-foot">UN PROJET IMAGINÉ ET RÉALISÉ PAR TREIZH</div>
-  </div>
 <section id="presentation" class="intro intro-bottom entry-about">
   <div class="presentation-kicker">✦ DOCUMENT DE RÉFÉRENCE · ORDRE DÉMONIAQUE ✦</div>
   <h3>À propos du Codex</h3>
@@ -2536,6 +2560,8 @@ body[data-view="power"] .power.selected .document-link a{font-size:13px!importan
   <div class="presentation-purpose"><span class="purpose-mark">✧</span><div><strong>La vocation du Codex</strong><p>Guider chaque jeune démon dans le choix de son Pouvoir Sanguinaire en lui présentant les différentes possibilités et leurs particularités.</p></div></div>
   <div class="presentation-signature">Un projet imaginé et réalisé par <strong>Treizh</strong></div>
 </section>
+  </div>
+
 </div>
   <div class="entry-corner corner-tl"></div><div class="entry-corner corner-br"></div>
 </div>
