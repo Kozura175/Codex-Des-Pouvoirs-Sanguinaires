@@ -2472,13 +2472,39 @@ body[data-view="power"] .power.selected .document-link a{font-size:13px!importan
  .power-wheel .wheel-hint{font-size:5px!important}
 }
 
+
+/* Présentation du Codex à côté du seuil d'entrée */
+.entry-screen{overflow-y:auto;overflow-x:hidden;align-items:center}
+.entry-layout{position:relative;z-index:2;width:min(1280px,96vw);min-height:min(760px,calc(100vh - 56px));display:grid;grid-template-columns:minmax(0,1.02fr) minmax(340px,.98fr);align-items:center;gap:clamp(24px,4vw,64px);padding:36px 22px}
+.entry-layout .entry-content{width:100%;max-width:680px;justify-self:center}
+.entry-layout .entry-content h1{font-size:clamp(34px,4.6vw,62px)}
+.entry-layout .entry-content p{font-size:14px}
+.entry-layout .entry-button{margin-top:27px}
+.entry-layout .entry-foot{margin-top:28px}
+.entry-about{width:100%;max-width:570px;max-height:calc(100vh - 90px);overflow-y:auto;justify-self:center;margin:0;padding:clamp(20px,2.4vw,34px);border:1px solid #d8b87855;border-radius:16px;background:linear-gradient(145deg,#1b2939ef,#0d1522f2);box-shadow:0 20px 70px #0008,inset 0 1px #ffffff12;scrollbar-width:thin;scrollbar-color:#b99355 transparent}
+.entry-about h3{font-size:clamp(23px,2.4vw,32px);margin:4px 0 12px}
+.entry-about .presentation-lead{font-size:12px;line-height:1.7;margin-bottom:14px}
+.entry-about .presentation-rule{margin:12px auto 18px}
+.entry-about .presentation-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.entry-about .presentation-card{min-height:0;padding:15px 13px;border-radius:11px;background:#ffffff08}
+.entry-about .presentation-card h4{font-size:12px;line-height:1.4;margin:12px 0 7px}
+.entry-about .presentation-card p{font-size:11px;line-height:1.6;margin:0}
+.entry-about .presentation-number{width:28px;height:28px;font-size:12px}
+.entry-about .presentation-purpose{margin-top:12px;padding:13px}
+.entry-about .presentation-purpose strong{font-size:12px}
+.entry-about .presentation-purpose p{font-size:11px;line-height:1.6}
+.entry-about .presentation-signature{margin-top:12px;font-size:9px}
+@media(max-width:850px){.entry-layout{grid-template-columns:1fr;gap:24px;width:min(680px,96vw);padding:46px 14px}.entry-layout .entry-content{padding:10px 0}.entry-about{max-height:none;max-width:680px}.entry-screen{align-items:start}}
+@media(max-width:480px){.entry-about .presentation-grid{grid-template-columns:1fr}.entry-layout{padding:50px 12px 30px}.entry-layout .entry-content h1{font-size:34px}}
+
 </style>
 </head>
 <body class="codex-locked">
 <div class="entry-screen" id="entry-screen" role="dialog" aria-modal="true" aria-labelledby="entry-title">
   <div class="entry-grain" aria-hidden="true"></div>
   <div class="entry-emblem" aria-hidden="true"><span class="entry-orbit orbit-a"></span><span class="entry-orbit orbit-b"></span><span class="entry-sigil">✦</span></div>
-  <div class="entry-content">
+  <div class="entry-layout">
+<div class="entry-content">
     <div class="entry-overline">ORDRE DÉMONIAQUE · ARCHIVES INTERDITES</div>
     <div class="entry-rule"><i></i><span>✧</span><i></i></div>
     <h1 id="entry-title">Le Codex des<br><em>Pouvoirs Sanguinaires</em></h1>
@@ -2486,7 +2512,23 @@ body[data-view="power"] .power.selected .document-link a{font-size:13px!importan
 
     <button class="entry-button" id="enter-codex" type="button"><span>ENTRER</span><b>↗</b></button>
     <div class="entry-foot">UN PROJET IMAGINÉ ET RÉALISÉ PAR TREIZH</div>
+  </div
+<section id="presentation" class="intro intro-bottom entry-about">
+  <div class="presentation-kicker">✦ DOCUMENT DE RÉFÉRENCE · ORDRE DÉMONIAQUE ✦</div>
+  <h3>À propos du Codex</h3>
+  <p class="presentation-lead">Créé par Treizh, ce Codex a pour but d'aider les jeunes démons à découvrir les Pouvoirs Sanguinaires, à comprendre leurs particularités et à choisir celui qui leur correspond.</p>
+  <div class="presentation-rule"></div>
+  <div class="presentation-grid">
+    <article class="presentation-card"><span class="presentation-number">I</span><h4>Au service du Maître</h4><p>Ce Codex a vocation à servir le Maître Gloire à son nom. Il rassemble le savoir sur les pouvoirs afin que les connaissances soient conservées, organisées et puissent contribuer aux desseins de l'Ordre.</p></article>
+    <article class="presentation-card"><span class="presentation-number">II</span><h4>Un appui pour les Excellences</h4><p>Les Excellences disposent d'un support clair pour consulter les dons innés, les auras et les particularités des différents pouvoirs. Le Codex facilite la transmission des informations et leur consultation.</p></article>
+    <article class="presentation-card"><span class="presentation-number">III</span><h4>Une ressource pour l'Ordre démoniaque</h4><p>Les membres de l'Ordre peuvent découvrir les spécificités des pouvoirs et mieux comprendre les informations qui leur sont associées. Chacun peut ainsi s'appuyer sur une référence commune.</p></article>
+    <article class="presentation-card"><span class="presentation-number">IV</span><h4>Au service de la Sphère formatrice</h4><p>Le Codex accompagne la Sphère formatrice en mettant à disposition une base de connaissances claire sur les pouvoirs sanguinaires. Il peut servir de support pour transmettre et approfondir les connaissances des membres.</p></article>
   </div>
+  <div class="presentation-purpose"><span class="purpose-mark">✧</span><div><strong>La vocation du Codex</strong><p>Guider chaque jeune démon dans le choix de son Pouvoir Sanguinaire en lui présentant les différentes possibilités et leurs particularités.</p></div></div>
+  <div class="presentation-signature">Un projet imaginé et réalisé par <strong>Treizh</strong></div>
+</section>
+</div>
+  >
   <div class="entry-corner corner-tl"></div><div class="entry-corner corner-br"></div>
 </div>
 <div class="codex-vfx" aria-hidden="true"></div>
@@ -2596,20 +2638,7 @@ body[data-view="power"] .power.selected .document-link a{font-size:13px!importan
 </section>
 
 
-<section id="presentation" class="intro intro-bottom">
-  <div class="presentation-kicker">✦ DOCUMENT DE RÉFÉRENCE · ORDRE DÉMONIAQUE ✦</div>
-  <h3>À propos du Codex</h3>
-  <p class="presentation-lead">Créé par Treizh, ce Codex a pour but d'aider les jeunes démons à découvrir les Pouvoirs Sanguinaires, à comprendre leurs particularités et à choisir celui qui leur correspond.</p>
-  <div class="presentation-rule"></div>
-  <div class="presentation-grid">
-    <article class="presentation-card"><span class="presentation-number">I</span><h4>Au service du Maître</h4><p>Ce Codex a vocation à servir le Maître Gloire à son nom. Il rassemble le savoir sur les pouvoirs afin que les connaissances soient conservées, organisées et puissent contribuer aux desseins de l'Ordre.</p></article>
-    <article class="presentation-card"><span class="presentation-number">II</span><h4>Un appui pour les Excellences</h4><p>Les Excellences disposent d'un support clair pour consulter les dons innés, les auras et les particularités des différents pouvoirs. Le Codex facilite la transmission des informations et leur consultation.</p></article>
-    <article class="presentation-card"><span class="presentation-number">III</span><h4>Une ressource pour l'Ordre démoniaque</h4><p>Les membres de l'Ordre peuvent découvrir les spécificités des pouvoirs et mieux comprendre les informations qui leur sont associées. Chacun peut ainsi s'appuyer sur une référence commune.</p></article>
-    <article class="presentation-card"><span class="presentation-number">IV</span><h4>Au service de la Sphère formatrice</h4><p>Le Codex accompagne la Sphère formatrice en mettant à disposition une base de connaissances claire sur les pouvoirs sanguinaires. Il peut servir de support pour transmettre et approfondir les connaissances des membres.</p></article>
-  </div>
-  <div class="presentation-purpose"><span class="purpose-mark">✧</span><div><strong>La vocation du Codex</strong><p>Guider chaque jeune démon dans le choix de son Pouvoir Sanguinaire en lui présentant les différentes possibilités et leurs particularités.</p></div></div>
-  <div class="presentation-signature">Un projet imaginé et réalisé par <strong>Treizh</strong></div>
-</section>
+
 </main>
 
 
