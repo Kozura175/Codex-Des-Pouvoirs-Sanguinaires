@@ -2127,6 +2127,30 @@ body.codex-entered .entry-screen{opacity:0;visibility:hidden;pointer-events:none
 .interface-guide .codex-seal-warning{margin:18px 0 0;max-width:none}
 @media(max-width:760px){.interface-guide{padding:15px;margin:20px auto 26px}}
 
+
+/* Guide et avertissement intégrés à l'écran d'entrée du Codex */
+.entry-screen{overflow-y:auto!important;align-items:flex-start!important;padding:clamp(22px,5vh,54px) 18px!important}
+.entry-content{width:min(920px,100%)!important;max-width:920px!important;margin:auto!important}
+.entry-content>p{max-width:700px;margin:12px auto 16px!important}
+.entry-briefing{width:100%;margin:16px auto 18px;padding:17px;border:1px solid #d8b87855;border-radius:16px;background:linear-gradient(145deg,#172536eF,#0b1421f2);box-shadow:0 12px 35px #0007,inset 0 1px #ffffff12;text-align:left}
+.entry-briefing .welcome-guide{margin:0;gap:10px}
+.entry-briefing .welcome-guide-card{padding:14px;background:linear-gradient(145deg,#ffffff0c,#8ab4d00d)}
+.entry-briefing .welcome-guide-card h3{font-size:14px}
+.entry-briefing .welcome-guide-card p{font-size:11px;line-height:1.6}
+.entry-briefing .codex-seal-warning{margin:12px 0 0;padding:15px 18px;max-width:none}
+.entry-briefing .codex-seal-warning h3{font-size:16px}
+.entry-briefing .codex-seal-warning p{font-size:12px;line-height:1.65}
+.entry-content .entry-button{margin-top:8px}
+.entry-content .entry-foot{margin-top:14px}
+@media(max-width:760px){
+ .entry-screen{padding:18px 12px!important}
+ .entry-briefing{padding:12px;margin:12px auto}
+ .entry-briefing .welcome-guide{grid-template-columns:1fr}
+ .entry-briefing .welcome-guide-card{padding:11px 13px}
+ .entry-briefing .welcome-guide-card p{font-size:11px}
+ .entry-briefing .codex-seal-warning{padding:13px}
+}
+
 </style>
 </head>
 <body class="codex-locked">
@@ -2138,30 +2162,7 @@ body.codex-entered .entry-screen{opacity:0;visibility:hidden;pointer-events:none
     <div class="entry-rule"><i></i><span>✧</span><i></i></div>
     <h1 id="entry-title">Le Codex des<br><em>Pouvoirs Sanguinaires</em></h1>
     <p>Les savoirs ont été réunis. Les six domaines attendent d'être découverts.</p>
-    <button class="entry-button" id="enter-codex" type="button"><span>ENTRER</span><b>↗</b></button>
-    <div class="entry-foot">UN PROJET IMAGINÉ ET RÉALISÉ PAR TREIZH</div>
-  </div>
-  <div class="entry-corner corner-tl"></div><div class="entry-corner corner-br"></div>
-</div>
-<div class="codex-vfx" aria-hidden="true"></div>
-<button class="back-to-portals" id="back-to-portals" type="button" aria-label="Retour aux portails des pouvoirs">← Retour aux portails</button>
-<header><div class="nav"><a class="brand" href="#accueil">LE CODEX · ORDRE DÉMONIAQUE</a></div></header>
-<section class="hero" id="accueil"><div class="hero-lightning"></div><div class="clock-scene" aria-hidden="true">
-<div class="cloud-bank top"></div><div class="cloud-bank"></div>
-<div class="chain one"></div><div class="chain two"></div>
-<div class="clock-face"><div class="clock-roman">
-<span style="--a:0deg">XII</span><span style="--a:30deg">I</span><span style="--a:60deg">II</span><span style="--a:90deg">III</span><span style="--a:120deg">IV</span><span style="--a:150deg">V</span><span style="--a:180deg">VI</span><span style="--a:210deg">VII</span><span style="--a:240deg">VIII</span><span style="--a:270deg">IX</span><span style="--a:300deg">X</span><span style="--a:330deg">XI</span>
-</div><div class="clock-hands"><i class="clock-hub"></i></div></div></div>
-<div class="hero-inner"><div class="eyebrow">Archives et savoirs de l'Ordre</div><h1>Le Codex des<br>Pouvoirs Sanguinaires</h1><p>Bienvenue dans les archives des Pouvoirs Sanguinaires. Explore les six domaines, découvre leurs dons et leurs auras, puis prends le temps de trouver celui qui te correspond.</p><span class="seal">✦ SAVOIR · PUISSANCE · HÉRITAGE ✦</span><div class="author-credit"><span class="author-line"></span><span>Un projet imaginé et réalisé par <strong>Treizh</strong></span><span class="author-line"></span></div>
-<div class="welcome-actions"><div class="welcome-motto">« La connaissance révèle le pouvoir. »</div></div>
-<div class="welcome-index"><div><b>06</b><span>POUVOIRS RÉPERTORIÉS</span></div><i></i><div><b>∞</b><span>SAVOIRS À TRANSMETTRE</span></div><i></i><div><b>01</b><span>CODEX DE RÉFÉRENCE</span></div></div></div></section>
-<main>
-
-
-
-<section class="codex-portal" id="portails">
-  <div class="portal-heading"><span class="portal-kicker">✦ FRANCHIR LE SEUIL ✦</span><h2>Les Portails des Pouvoirs</h2><div class="portal-heading-rule"><span></span><b>Six domaines · Six identités</b><span></span></div>
-  <div class="interface-guide">
+    <div class="entry-briefing">
   <div class="welcome-guide" aria-label="Guide de consultation du Codex">
     <article class="welcome-guide-card">
       <span class="guide-number">01 · DÉCOUVRIR</span>
@@ -2185,7 +2186,31 @@ body.codex-entered .entry-screen{opacity:0;visibility:hidden;pointer-events:none
     <h3>Un savoir réservé à ceux qui doivent le recevoir</h3>
     <p>Le Codex ne se révèle qu’aux personnes auxquelles sa lecture est destinée. Quiconque n’est pas autorisé à en prendre connaissance oubliera aussitôt tout ce qu’il aura lu, comme si ces pages n’avaient jamais été ouvertes.</p></div>
   </aside>
+
+    </div>
+    <button class="entry-button" id="enter-codex" type="button"><span>ENTRER</span><b>↗</b></button>
+    <div class="entry-foot">UN PROJET IMAGINÉ ET RÉALISÉ PAR TREIZH</div>
   </div>
+  <div class="entry-corner corner-tl"></div><div class="entry-corner corner-br"></div>
+</div>
+<div class="codex-vfx" aria-hidden="true"></div>
+<button class="back-to-portals" id="back-to-portals" type="button" aria-label="Retour aux portails des pouvoirs">← Retour aux portails</button>
+<header><div class="nav"><a class="brand" href="#accueil">LE CODEX · ORDRE DÉMONIAQUE</a></div></header>
+<section class="hero" id="accueil"><div class="hero-lightning"></div><div class="clock-scene" aria-hidden="true">
+<div class="cloud-bank top"></div><div class="cloud-bank"></div>
+<div class="chain one"></div><div class="chain two"></div>
+<div class="clock-face"><div class="clock-roman">
+<span style="--a:0deg">XII</span><span style="--a:30deg">I</span><span style="--a:60deg">II</span><span style="--a:90deg">III</span><span style="--a:120deg">IV</span><span style="--a:150deg">V</span><span style="--a:180deg">VI</span><span style="--a:210deg">VII</span><span style="--a:240deg">VIII</span><span style="--a:270deg">IX</span><span style="--a:300deg">X</span><span style="--a:330deg">XI</span>
+</div><div class="clock-hands"><i class="clock-hub"></i></div></div></div>
+<div class="hero-inner"><div class="eyebrow">Archives et savoirs de l'Ordre</div><h1>Le Codex des<br>Pouvoirs Sanguinaires</h1><p>Bienvenue dans les archives des Pouvoirs Sanguinaires. Explore les six domaines, découvre leurs dons et leurs auras, puis prends le temps de trouver celui qui te correspond.</p><span class="seal">✦ SAVOIR · PUISSANCE · HÉRITAGE ✦</span><div class="author-credit"><span class="author-line"></span><span>Un projet imaginé et réalisé par <strong>Treizh</strong></span><span class="author-line"></span></div>
+<div class="welcome-actions"><div class="welcome-motto">« La connaissance révèle le pouvoir. »</div></div>
+<div class="welcome-index"><div><b>06</b><span>POUVOIRS RÉPERTORIÉS</span></div><i></i><div><b>∞</b><span>SAVOIRS À TRANSMETTRE</span></div><i></i><div><b>01</b><span>CODEX DE RÉFÉRENCE</span></div></div></div></section>
+<main>
+
+
+
+<section class="codex-portal" id="portails">
+  <div class="portal-heading"><span class="portal-kicker">✦ FRANCHIR LE SEUIL ✦</span><h2>Les Portails des Pouvoirs</h2><div class="portal-heading-rule"><span></span><b>Six domaines · Six identités</b><span></span></div>
 <p>Choisis un portail pour pénétrer dans les archives de son pouvoir sanguinaire.</p></div>
   <div class="portal-grid">
     <button class="portal-card portal-ronce" type="button" data-portal="pouvoir-ronce" aria-label="Ouvrir la fiche Ronce"><span class="portal-index">DOMAINE 01</span><span class="portal-ring"><span class="portal-art"><svg viewBox="0 0 160 160" aria-hidden="true"><path d="M25 137C53 108 83 77 132 22M45 119l-5-34 31 12M76 84l-4-34 31 12M99 58l-2-26 24 10M57 105l32 5-12-29M91 68l29 4-11-27" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><span class="portal-label">Ronce</span><span class="portal-sub">Le domaine des épines</span><span class="portal-open">OUVRIR LA FICHE <b>↗</b></span></button>
