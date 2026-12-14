@@ -2108,6 +2108,25 @@ body.codex-entered .entry-screen{opacity:0;visibility:hidden;pointer-events:none
 .codex-seal-warning p{margin:0;color:#c5cbd2;font:14px/1.8 Inter,sans-serif}
 @media(max-width:600px){.codex-seal-warning{padding:18px;gap:12px}.seal-warning-symbol{width:34px;height:34px;font-size:21px}.codex-seal-warning h3{font-size:16px}.codex-seal-warning p{font-size:13px}}
 
+
+/* Repères essentiels affichés dès l'arrivée dans l'interface */
+.interface-guide{
+ max-width:1080px;margin:26px auto 34px;padding:22px;
+ border:1px solid #d8b87855;border-radius:20px;
+ background:linear-gradient(145deg,rgba(26,39,55,.96),rgba(10,17,28,.97));
+ box-shadow:0 18px 48px #0006,inset 0 1px #ffffff12;
+ position:relative;overflow:hidden;
+}
+.interface-guide:before{
+ content:"";position:absolute;inset:0 0 auto;height:2px;
+ background:linear-gradient(90deg,transparent,#e9d09a,transparent);
+ box-shadow:0 0 18px #d8b87888;pointer-events:none;
+}
+.interface-guide .welcome-guide{margin:0;gap:12px}
+.interface-guide .welcome-guide-card{background:linear-gradient(145deg,#ffffff0c,#8ab4d00d)}
+.interface-guide .codex-seal-warning{margin:18px 0 0;max-width:none}
+@media(max-width:760px){.interface-guide{padding:15px;margin:20px auto 26px}}
+
 </style>
 </head>
 <body class="codex-locked">
@@ -2141,16 +2160,8 @@ body.codex-entered .entry-screen{opacity:0;visibility:hidden;pointer-events:none
 
 
 <section class="codex-portal" id="portails">
-  <div class="portal-heading"><span class="portal-kicker">✦ FRANCHIR LE SEUIL ✦</span><h2>Les Portails des Pouvoirs</h2><div class="portal-heading-rule"><span></span><b>Six domaines · Six identités</b><span></span></div><p>Choisis un portail pour pénétrer dans les archives de son pouvoir sanguinaire.</p></div>
-  <div class="portal-grid">
-    <button class="portal-card portal-ronce" type="button" data-portal="pouvoir-ronce" aria-label="Ouvrir la fiche Ronce"><span class="portal-index">DOMAINE 01</span><span class="portal-ring"><span class="portal-art"><svg viewBox="0 0 160 160" aria-hidden="true"><path d="M25 137C53 108 83 77 132 22M45 119l-5-34 31 12M76 84l-4-34 31 12M99 58l-2-26 24 10M57 105l32 5-12-29M91 68l29 4-11-27" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><span class="portal-label">Ronce</span><span class="portal-sub">Le domaine des épines</span><span class="portal-open">OUVRIR LA FICHE <b>↗</b></span></button>
-    <button class="portal-card portal-glace" type="button" data-portal="pouvoir-glace" aria-label="Ouvrir la fiche Glace"><span class="portal-index">DOMAINE 02</span><span class="portal-ring"><span class="portal-art"><svg viewBox="0 0 160 160" aria-hidden="true"><path d="M80 13 132 43 132 111 80 145 28 111 28 43Z" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="5"/><path d="M80 13v132M28 43l104 68M132 43 28 111" fill="none" stroke="currentColor" stroke-width="4"/></svg></span></span><span class="portal-label">Glace</span><span class="portal-sub">Le domaine du gel</span><span class="portal-open">OUVRIR LA FICHE <b>↗</b></span></button>
-    <button class="portal-card portal-eclair" type="button" data-portal="pouvoir-eclair" aria-label="Ouvrir la fiche Sombre Éclair"><span class="portal-index">DOMAINE 03</span><span class="portal-ring"><span class="portal-art"><svg viewBox="0 0 160 160" aria-hidden="true"><path d="M91 10 34 88h39l-8 62 62-91H87Z" fill="currentColor" stroke="#fff" stroke-opacity=".65" stroke-width="3"/></svg></span></span><span class="portal-label">Sombre Éclair</span><span class="portal-sub">Le domaine de la foudre</span><span class="portal-open">OUVRIR LA FICHE <b>↗</b></span></button>
-    <button class="portal-card portal-acide" type="button" data-portal="pouvoir-acide" aria-label="Ouvrir la fiche Acide"><span class="portal-index">DOMAINE 04</span><span class="portal-ring"><span class="portal-art"><svg viewBox="0 0 160 160" aria-hidden="true"><path d="M62 15h36m-28 0v42L31 119a16 16 0 0 0 14 25h70a16 16 0 0 0 14-25L90 57V15" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="6"/><path d="M43 111c20-17 42 13 75-4l14 20a12 12 0 0 1-12 17H43a12 12 0 0 1-12-17Z" fill="currentColor"/></svg></span></span><span class="portal-label">Acide</span><span class="portal-sub">Le domaine corrosif</span><span class="portal-open">OUVRIR LA FICHE <b>↗</b></span></button>
-    <button class="portal-card portal-resonance" type="button" data-portal="pouvoir-resonance" aria-label="Ouvrir la fiche Résonance"><span class="portal-index">DOMAINE 05</span><span class="portal-ring"><span class="portal-art"><svg viewBox="0 0 160 160" aria-hidden="true"><path d="M13 80h17l17-38 25 76 25-76 17 38h33" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M39 25a76 76 0 0 0 0 110M121 25a76 76 0 0 1 0 110" fill="none" stroke="currentColor" stroke-width="5"/></svg></span></span><span class="portal-label">Résonance</span><span class="portal-sub">Le domaine des ondes</span><span class="portal-open">OUVRIR LA FICHE <b>↗</b></span></button>
-    <button class="portal-card portal-flamme" type="button" data-portal="pouvoir-flamme" aria-label="Ouvrir la fiche Flamme Spectrale"><span class="portal-index">DOMAINE 06</span><span class="portal-ring"><span class="portal-art"><svg viewBox="0 0 160 160" aria-hidden="true"><path d="M85 12c12 33-18 40-9 66 6-14 20-21 27-36 32 35 42 63 21 91-22 29-72 23-91-7C14 94 52 59 85 12Z" fill="currentColor" fill-opacity=".28" stroke="currentColor" stroke-width="5"/><path d="M81 82c17 17 18 31 5 49-18 0-30-13-24-30Z" fill="currentColor"/></svg></span></span><span class="portal-label">Flamme Spectrale</span><span class="portal-sub">Le domaine des flammes</span><span class="portal-open">OUVRIR LA FICHE <b>↗</b></span></button>
-  </div>
-  <div class="portal-foot"><span>✦</span> Chaque passage révèle une fiche et une atmosphère uniques <span>✦</span></div>
+  <div class="portal-heading"><span class="portal-kicker">✦ FRANCHIR LE SEUIL ✦</span><h2>Les Portails des Pouvoirs</h2><div class="portal-heading-rule"><span></span><b>Six domaines · Six identités</b><span></span></div>
+  <div class="interface-guide">
   <div class="welcome-guide" aria-label="Guide de consultation du Codex">
     <article class="welcome-guide-card">
       <span class="guide-number">01 · DÉCOUVRIR</span>
@@ -2174,6 +2185,18 @@ body.codex-entered .entry-screen{opacity:0;visibility:hidden;pointer-events:none
     <h3>Un savoir réservé à ceux qui doivent le recevoir</h3>
     <p>Le Codex ne se révèle qu’aux personnes auxquelles sa lecture est destinée. Quiconque n’est pas autorisé à en prendre connaissance oubliera aussitôt tout ce qu’il aura lu, comme si ces pages n’avaient jamais été ouvertes.</p></div>
   </aside>
+  </div>
+<p>Choisis un portail pour pénétrer dans les archives de son pouvoir sanguinaire.</p></div>
+  <div class="portal-grid">
+    <button class="portal-card portal-ronce" type="button" data-portal="pouvoir-ronce" aria-label="Ouvrir la fiche Ronce"><span class="portal-index">DOMAINE 01</span><span class="portal-ring"><span class="portal-art"><svg viewBox="0 0 160 160" aria-hidden="true"><path d="M25 137C53 108 83 77 132 22M45 119l-5-34 31 12M76 84l-4-34 31 12M99 58l-2-26 24 10M57 105l32 5-12-29M91 68l29 4-11-27" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><span class="portal-label">Ronce</span><span class="portal-sub">Le domaine des épines</span><span class="portal-open">OUVRIR LA FICHE <b>↗</b></span></button>
+    <button class="portal-card portal-glace" type="button" data-portal="pouvoir-glace" aria-label="Ouvrir la fiche Glace"><span class="portal-index">DOMAINE 02</span><span class="portal-ring"><span class="portal-art"><svg viewBox="0 0 160 160" aria-hidden="true"><path d="M80 13 132 43 132 111 80 145 28 111 28 43Z" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="5"/><path d="M80 13v132M28 43l104 68M132 43 28 111" fill="none" stroke="currentColor" stroke-width="4"/></svg></span></span><span class="portal-label">Glace</span><span class="portal-sub">Le domaine du gel</span><span class="portal-open">OUVRIR LA FICHE <b>↗</b></span></button>
+    <button class="portal-card portal-eclair" type="button" data-portal="pouvoir-eclair" aria-label="Ouvrir la fiche Sombre Éclair"><span class="portal-index">DOMAINE 03</span><span class="portal-ring"><span class="portal-art"><svg viewBox="0 0 160 160" aria-hidden="true"><path d="M91 10 34 88h39l-8 62 62-91H87Z" fill="currentColor" stroke="#fff" stroke-opacity=".65" stroke-width="3"/></svg></span></span><span class="portal-label">Sombre Éclair</span><span class="portal-sub">Le domaine de la foudre</span><span class="portal-open">OUVRIR LA FICHE <b>↗</b></span></button>
+    <button class="portal-card portal-acide" type="button" data-portal="pouvoir-acide" aria-label="Ouvrir la fiche Acide"><span class="portal-index">DOMAINE 04</span><span class="portal-ring"><span class="portal-art"><svg viewBox="0 0 160 160" aria-hidden="true"><path d="M62 15h36m-28 0v42L31 119a16 16 0 0 0 14 25h70a16 16 0 0 0 14-25L90 57V15" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="6"/><path d="M43 111c20-17 42 13 75-4l14 20a12 12 0 0 1-12 17H43a12 12 0 0 1-12-17Z" fill="currentColor"/></svg></span></span><span class="portal-label">Acide</span><span class="portal-sub">Le domaine corrosif</span><span class="portal-open">OUVRIR LA FICHE <b>↗</b></span></button>
+    <button class="portal-card portal-resonance" type="button" data-portal="pouvoir-resonance" aria-label="Ouvrir la fiche Résonance"><span class="portal-index">DOMAINE 05</span><span class="portal-ring"><span class="portal-art"><svg viewBox="0 0 160 160" aria-hidden="true"><path d="M13 80h17l17-38 25 76 25-76 17 38h33" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M39 25a76 76 0 0 0 0 110M121 25a76 76 0 0 1 0 110" fill="none" stroke="currentColor" stroke-width="5"/></svg></span></span><span class="portal-label">Résonance</span><span class="portal-sub">Le domaine des ondes</span><span class="portal-open">OUVRIR LA FICHE <b>↗</b></span></button>
+    <button class="portal-card portal-flamme" type="button" data-portal="pouvoir-flamme" aria-label="Ouvrir la fiche Flamme Spectrale"><span class="portal-index">DOMAINE 06</span><span class="portal-ring"><span class="portal-art"><svg viewBox="0 0 160 160" aria-hidden="true"><path d="M85 12c12 33-18 40-9 66 6-14 20-21 27-36 32 35 42 63 21 91-22 29-72 23-91-7C14 94 52 59 85 12Z" fill="currentColor" fill-opacity=".28" stroke="currentColor" stroke-width="5"/><path d="M81 82c17 17 18 31 5 49-18 0-30-13-24-30Z" fill="currentColor"/></svg></span></span><span class="portal-label">Flamme Spectrale</span><span class="portal-sub">Le domaine des flammes</span><span class="portal-open">OUVRIR LA FICHE <b>↗</b></span></button>
+  </div>
+  <div class="portal-foot"><span>✦</span> Chaque passage révèle une fiche et une atmosphère uniques <span>✦</span></div>
+
 </section>
 
 <section id="pouvoirs" class="codex-powers">
