@@ -2227,6 +2227,40 @@ body.codex-locked .entry-content{overflow:visible!important}
  body[data-view="power"] .power.selected .document-link{margin:2px 0!important}
  body[data-view="power"] .power.selected .document-link a{font-size:8px!important;padding:4px 6px!important}
 }
+
+/* Correctif : les fiches doivent pouvoir défiler si leur contenu dépasse l'écran */
+body[data-view="power"]{
+  height:auto!important;min-height:100dvh!important;
+  overflow-x:hidden!important;overflow-y:auto!important;
+}
+body[data-view="power"] main{
+  height:auto!important;min-height:calc(100dvh - 54px)!important;
+  overflow:visible!important;
+}
+body[data-view="power"] #pouvoirs,
+body[data-view="power"] #pouvoirs .grid{
+  height:auto!important;min-height:0!important;overflow:visible!important;
+}
+body[data-view="power"] .power.selected{
+  height:auto!important;max-height:none!important;min-height:0!important;
+  overflow:visible!important;
+}
+body[data-view="power"] .power.selected .power-body{
+  flex:0 0 auto!important;height:auto!important;max-height:none!important;
+  grid-template-rows:auto!important;overflow:visible!important;
+}
+body[data-view="power"] .power.selected .rubrique{
+  min-height:150px!important;height:auto!important;overflow:visible!important;
+  justify-content:flex-start!important;
+}
+@media(max-width:760px){
+  body[data-view="power"] main{min-height:calc(100dvh - 48px)!important}
+  body[data-view="power"] .power.selected .power-body{
+    grid-template-rows:auto!important;
+  }
+  body[data-view="power"] .power.selected .rubrique{min-height:130px!important}
+}
+
 </style>
 </head>
 <body class="codex-locked">
