@@ -2096,6 +2096,18 @@ body.codex-entered .entry-screen{opacity:0;visibility:hidden;pointer-events:none
 @media(max-width:600px){.entry-overline{font-size:8px;letter-spacing:.2em}.entry-content p{font-size:13px}.entry-button{margin-top:29px}.entry-foot{font-size:8px}.entry-corner{width:28px;height:28px}.corner-tl{top:14px;left:14px}.corner-br{bottom:14px;right:14px}}
 @media(prefers-reduced-motion:reduce){.entry-screen *{animation:none!important;transition:none!important}}
 
+
+/* --- Sceau de confidentialité et transmission aux jeunes démons --- */
+.welcome-actions{margin:28px auto 0}
+.welcome-motto{font:italic 14px Cinzel,serif;color:#e0c995;letter-spacing:.08em}
+.codex-seal-warning{max-width:980px;margin:34px auto 8px;padding:24px 28px;display:flex;align-items:flex-start;gap:18px;border:1px solid #c8a66566;border-left:3px solid #d8b878;background:linear-gradient(115deg,#211d18dd,#101722f2 70%);box-shadow:0 12px 35px #0005,inset 0 0 30px #d8b8780b;border-radius:4px;position:relative;overflow:hidden}
+.codex-seal-warning:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,#d8b8780a 50%,transparent 65%)}
+.seal-warning-symbol{flex:none;width:42px;height:42px;display:grid;place-items:center;border:1px solid #d8b87866;border-radius:50%;font:26px Cinzel,serif;color:#e4c98e;text-shadow:0 0 16px #d8b87888}
+.codex-seal-warning .guide-number{color:#d8b878}
+.codex-seal-warning h3{margin:5px 0 7px;font:700 19px Cinzel,serif;color:#f0dfbd}
+.codex-seal-warning p{margin:0;color:#c5cbd2;font:14px/1.8 Inter,sans-serif}
+@media(max-width:600px){.codex-seal-warning{padding:18px;gap:12px}.seal-warning-symbol{width:34px;height:34px;font-size:21px}.codex-seal-warning h3{font-size:16px}.codex-seal-warning p{font-size:13px}}
+
 </style>
 </head>
 <body class="codex-locked">
@@ -2122,7 +2134,7 @@ body.codex-entered .entry-screen{opacity:0;visibility:hidden;pointer-events:none
 <span style="--a:0deg">XII</span><span style="--a:30deg">I</span><span style="--a:60deg">II</span><span style="--a:90deg">III</span><span style="--a:120deg">IV</span><span style="--a:150deg">V</span><span style="--a:180deg">VI</span><span style="--a:210deg">VII</span><span style="--a:240deg">VIII</span><span style="--a:270deg">IX</span><span style="--a:300deg">X</span><span style="--a:330deg">XI</span>
 </div><div class="clock-hands"><i class="clock-hub"></i></div></div></div>
 <div class="hero-inner"><div class="eyebrow">Archives et savoirs de l'Ordre</div><h1>Le Codex des<br>Pouvoirs Sanguinaires</h1><p>Bienvenue dans les archives des Pouvoirs Sanguinaires. Explore les six domaines, découvre leurs dons et leurs auras, puis prends le temps de trouver celui qui te correspond.</p><span class="seal">✦ SAVOIR · PUISSANCE · HÉRITAGE ✦</span><div class="author-credit"><span class="author-line"></span><span>Un projet imaginé et réalisé par <strong>Treizh</strong></span><span class="author-line"></span></div>
-<div class="welcome-actions"><a class="welcome-enter" href="#portails">ENTRER DANS LE CODEX <span>↘</span></a><div class="welcome-motto">« La connaissance révèle le pouvoir. »</div></div>
+<div class="welcome-actions"><div class="welcome-motto">« La connaissance révèle le pouvoir. »</div></div>
 <div class="welcome-index"><div><b>06</b><span>POUVOIRS RÉPERTORIÉS</span></div><i></i><div><b>∞</b><span>SAVOIRS À TRANSMETTRE</span></div><i></i><div><b>01</b><span>CODEX DE RÉFÉRENCE</span></div></div></div></section>
 <main>
 
@@ -2156,6 +2168,12 @@ body.codex-entered .entry-screen{opacity:0;visibility:hidden;pointer-events:none
       <p>Les fiches rassemblent la direction, les dons innés, les auras et les documents associés pour faciliter la consultation et la transmission du savoir.</p>
     </article>
   </div>
+  <aside class="codex-seal-warning">
+    <span class="seal-warning-symbol" aria-hidden="true">✧</span>
+    <div><span class="guide-number">AVERTISSEMENT · SCEAU DU CODEX</span>
+    <h3>Un savoir réservé à ceux qui doivent le recevoir</h3>
+    <p>Le Codex ne se révèle qu’aux personnes auxquelles sa lecture est destinée. Quiconque n’est pas autorisé à en prendre connaissance oubliera aussitôt tout ce qu’il aura lu, comme si ces pages n’avaient jamais été ouvertes.</p></div>
+  </aside>
 </section>
 
 <section id="pouvoirs" class="codex-powers">
