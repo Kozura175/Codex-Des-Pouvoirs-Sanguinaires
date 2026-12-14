@@ -1408,6 +1408,221 @@ body[data-view="power"] .fiche-guide{display:none!important}
 }
 @media(prefers-reduced-motion:reduce){.fiche-guide-card{transition:none}}
 
+
+/* Finition visuelle — portails, repères et fiches */
+.codex-portal{
+ position:relative;
+ border-color:#adc7d444!important;
+ background:
+  radial-gradient(ellipse at 50% 0%,#a9d8ee1c,transparent 48%),
+  radial-gradient(ellipse at 0% 100%,#b89b6830,transparent 38%),
+  linear-gradient(150deg,#17283aF7,#101a29F7 58%,#0b1420F7)!important;
+ box-shadow:0 28px 75px #0008,inset 0 1px #ffffff18!important;
+}
+.codex-portal:after{
+ content:"";position:absolute;inset:12px;border:1px solid #d6c18a19;
+ border-radius:20px;pointer-events:none;
+}
+.portal-heading{margin-bottom:27px!important}
+.portal-heading-rule{
+ display:flex;align-items:center;justify-content:center;gap:12px;
+ margin:14px auto 0;color:#d4bd8e;
+ font-size:9px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;
+}
+.portal-heading-rule span{
+ display:block;width:45px;height:1px;
+ background:linear-gradient(90deg,transparent,#d4bd8e);
+}
+.portal-heading-rule span:last-child{transform:rotate(180deg)}
+.portal-card{
+ min-height:292px!important;padding:34px 18px 22px!important;
+ border-radius:21px!important;
+ box-shadow:0 16px 34px #0005,inset 0 1px #ffffff15!important;
+}
+.portal-card:before{
+ border-color:rgba(var(--portal-rgb),.45)!important;
+ background:radial-gradient(ellipse at 50% 30%,rgba(var(--portal-rgb),.12),transparent 58%)!important;
+}
+.portal-card:after{
+ opacity:.45;left:-65%;width:30%;
+ background:linear-gradient(90deg,transparent,#ffffff48,transparent);
+}
+.portal-card:hover:after{left:135%;opacity:.8}
+.portal-index{
+ position:absolute!important;top:13px;left:14px;z-index:3!important;
+ display:inline-flex;align-items:center;gap:7px;
+ padding:5px 9px;border:1px solid rgba(var(--portal-rgb),.32);
+ border-radius:999px;background:rgba(4,10,17,.42);
+ color:rgba(var(--portal-rgb),.95);
+ font-size:8px;font-weight:900;letter-spacing:.15em;
+}
+.portal-index:before{
+ content:"";width:5px;height:5px;border-radius:50%;
+ background:currentColor;box-shadow:0 0 9px currentColor;
+}
+.portal-ring{
+ width:136px!important;margin-bottom:10px!important;
+ background:radial-gradient(circle,rgba(var(--portal-rgb),.23),rgba(var(--portal-rgb),.06) 52%,transparent 72%)!important;
+}
+.portal-art svg{
+ filter:drop-shadow(0 0 7px rgba(var(--portal-rgb),.38));
+}
+.portal-label{
+ margin-top:4px!important;
+ font-size:clamp(18px,2.1vw,23px)!important;
+ letter-spacing:.015em;
+}
+.portal-sub{
+ min-height:17px;color:#c1ccd5!important;
+ font-size:10px!important;letter-spacing:.1em!important;
+}
+.portal-open{
+ min-height:32px;justify-content:center;
+ margin-top:12px!important;padding:8px 14px!important;
+ border-radius:999px!important;
+}
+.portal-foot{
+ display:flex;align-items:center;justify-content:center;gap:10px;
+ margin-top:24px!important;padding-top:16px;
+ border-top:1px solid #b6c8d326;
+ color:#c0ccd5!important;font-size:9px!important;
+ letter-spacing:.1em!important;
+}
+.portal-foot span{font-size:13px}
+.welcome-guide{
+ gap:16px!important;margin-top:30px!important;
+}
+.welcome-guide-card{
+ position:relative;overflow:hidden;
+ min-height:164px;padding:22px 20px 20px 23px!important;
+ border:1px solid #a9c2d33a!important;border-radius:18px!important;
+ background:
+  radial-gradient(ellipse at 100% 0%,#a8c9df12,transparent 56%),
+  linear-gradient(145deg,#17283a9e,#0b1521c9)!important;
+ box-shadow:0 10px 24px #0003,inset 0 1px #ffffff0b!important;
+ transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+.welcome-guide-card:before{
+ content:"";position:absolute;left:0;top:14px;bottom:14px;width:2px;
+ background:linear-gradient(180deg,transparent,#b7d3df,transparent);
+ opacity:.75;
+}
+.welcome-guide-card:hover{
+ transform:translateY(-3px);
+ border-color:#c3d6df77!important;
+ box-shadow:0 15px 32px #0005,0 0 18px #9dc6db12!important;
+}
+.welcome-guide-card .guide-number{
+ margin-bottom:13px!important;font-size:9px!important;
+}
+.welcome-guide-card h3{font-size:17px!important;letter-spacing:.01em}
+.welcome-guide-card p{font-size:12px!important;line-height:1.8!important}
+.guide-excellence{
+ border-color:#d6bd8066!important;
+ background:
+  radial-gradient(ellipse at 100% 0%,#d6bd8020,transparent 58%),
+  linear-gradient(145deg,#30291e99,#111923d9)!important;
+}
+.guide-excellence:before{
+ background:linear-gradient(180deg,transparent,#e3c88e,transparent);
+}
+.guide-excellence .guide-number{color:#f1d69b!important}
+.intro-bottom{
+ position:relative;overflow:hidden;
+}
+.intro-bottom:before{
+ content:"";position:absolute;top:0;left:8%;right:8%;height:1px;
+ background:linear-gradient(90deg,transparent,#dbc18a88,transparent);
+}
+.presentation-card{
+ position:relative;overflow:hidden;
+ transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+.presentation-card:before{
+ content:"";position:absolute;left:0;top:16px;bottom:16px;width:2px;
+ background:linear-gradient(180deg,transparent,#b9ccda66,transparent);
+}
+.presentation-card:hover{
+ transform:translateY(-3px)!important;
+ box-shadow:0 14px 28px #0005,0 0 18px #b8d5e00d!important;
+}
+.presentation-card:nth-child(2):before,
+.presentation-card:nth-child(4):before{
+ background:linear-gradient(180deg,transparent,#ddc28a,transparent);
+}
+.presentation-purpose{
+ position:relative;overflow:hidden;
+ border-color:#d8bf805e!important;
+ background:
+  radial-gradient(ellipse at 0% 50%,#d7bd8020,transparent 62%),
+  linear-gradient(110deg,#d9bd8315,#ffffff05)!important;
+}
+.presentation-purpose:after{
+ content:"";position:absolute;right:18px;top:50%;
+ width:96px;height:96px;transform:translateY(-50%);
+ border:1px solid #e1c98a22;border-radius:50%;
+ box-shadow:0 0 0 12px #e1c98a08,0 0 0 25px #e1c98a05;
+ pointer-events:none;
+}
+body[data-view="power"] .power.selected{
+ position:relative;
+}
+body[data-view="power"] .power.selected summary{
+ min-height:90px;
+}
+body[data-view="power"] .power.selected .rubrique{
+ position:relative;overflow:hidden;
+ transition:border-color .2s ease,background .2s ease;
+}
+body[data-view="power"] .power.selected .rubrique:before{
+ content:"";position:absolute;top:0;left:17px;right:17px;height:1px;
+ background:linear-gradient(90deg,transparent,var(--power-line),transparent);
+ opacity:.8;pointer-events:none;
+}
+body[data-view="power"] .power.selected .rubrique-aura{
+ background:
+  radial-gradient(ellipse at 100% 0%,var(--power-glow),transparent 58%),
+  linear-gradient(145deg,rgba(18,30,43,.96),rgba(8,16,25,.97))!important;
+}
+body[data-view="power"] .power.selected .rubrique-direction{
+ background:
+  radial-gradient(ellipse at 50% 0%,var(--power-glow),transparent 75%),
+  linear-gradient(145deg,rgba(18,30,43,.96),rgba(8,16,25,.97))!important;
+}
+body[data-view="power"] .power.selected .rubrique-label{
+ display:inline-flex;align-items:center;gap:8px;
+}
+body[data-view="power"] .power.selected .rubrique-label:before{
+ content:"";width:5px;height:5px;border-radius:50%;
+ background:var(--power-title);box-shadow:0 0 9px var(--power-title);
+}
+body[data-view="power"] .power.selected .aura-heading{
+ padding-bottom:9px;border-bottom:1px solid color-mix(in srgb,var(--power-line) 55%,transparent);
+}
+body[data-view="power"] .power.selected .leadership p{
+ box-shadow:inset 0 1px #ffffff0a,0 7px 17px #0003!important;
+}
+body[data-view="power"] .power.selected .leader-rank{
+ border-radius:999px!important;padding:5px 13px!important;
+}
+@media(max-width:850px){
+ .portal-card{min-height:255px!important}
+ .portal-ring{width:116px!important}
+}
+@media(max-width:760px){
+ .portal-card{min-height:218px!important;padding:32px 9px 15px!important}
+ .portal-index{top:9px;left:9px;font-size:7px;padding:4px 7px}
+ .portal-ring{width:95px!important}
+ .portal-open{font-size:7px!important;letter-spacing:.06em!important}
+ .portal-heading-rule{font-size:8px;letter-spacing:.1em}
+ .welcome-guide-card{min-height:0;padding:17px 15px 17px 18px!important}
+ .presentation-purpose:after{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .welcome-guide-card,.presentation-card{transition:none!important}
+ .welcome-guide-card:hover,.presentation-card:hover{transform:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -1426,14 +1641,14 @@ body[data-view="power"] .fiche-guide{display:none!important}
 
 
 <section class="codex-portal" id="portails">
-  <div class="portal-heading"><span class="portal-kicker">✦ FRANCHIR LE SEUIL ✦</span><h2>Les Portails des Pouvoirs</h2><p>Choisis un portail pour pénétrer dans les archives de son pouvoir sanguinaire.</p></div>
+  <div class="portal-heading"><span class="portal-kicker">✦ FRANCHIR LE SEUIL ✦</span><h2>Les Portails des Pouvoirs</h2><div class="portal-heading-rule"><span></span><b>Six domaines · Six identités</b><span></span></div><p>Choisis un portail pour pénétrer dans les archives de son pouvoir sanguinaire.</p></div>
   <div class="portal-grid">
-    <button class="portal-card portal-ronce" type="button" data-portal="pouvoir-ronce" aria-label="Ouvrir la fiche Ronce"><span class="portal-ring"><span class="portal-art"><svg viewBox="0 0 160 160" aria-hidden="true"><path d="M25 137C53 108 83 77 132 22M45 119l-5-34 31 12M76 84l-4-34 31 12M99 58l-2-26 24 10M57 105l32 5-12-29M91 68l29 4-11-27" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><span class="portal-label">Ronce</span><span class="portal-sub">Le domaine des épines</span><span class="portal-open">OUVRIR LA FICHE <b>↗</b></span></button>
-    <button class="portal-card portal-glace" type="button" data-portal="pouvoir-glace" aria-label="Ouvrir la fiche Glace"><span class="portal-ring"><span class="portal-art"><svg viewBox="0 0 160 160" aria-hidden="true"><path d="M80 13 132 43 132 111 80 145 28 111 28 43Z" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="5"/><path d="M80 13v132M28 43l104 68M132 43 28 111" fill="none" stroke="currentColor" stroke-width="4"/></svg></span></span><span class="portal-label">Glace</span><span class="portal-sub">Le domaine du gel</span><span class="portal-open">OUVRIR LA FICHE <b>↗</b></span></button>
-    <button class="portal-card portal-eclair" type="button" data-portal="pouvoir-eclair" aria-label="Ouvrir la fiche Sombre Éclair"><span class="portal-ring"><span class="portal-art"><svg viewBox="0 0 160 160" aria-hidden="true"><path d="M91 10 34 88h39l-8 62 62-91H87Z" fill="currentColor" stroke="#fff" stroke-opacity=".65" stroke-width="3"/></svg></span></span><span class="portal-label">Sombre Éclair</span><span class="portal-sub">Le domaine de la foudre</span><span class="portal-open">OUVRIR LA FICHE <b>↗</b></span></button>
-    <button class="portal-card portal-acide" type="button" data-portal="pouvoir-acide" aria-label="Ouvrir la fiche Acide"><span class="portal-ring"><span class="portal-art"><svg viewBox="0 0 160 160" aria-hidden="true"><path d="M62 15h36m-28 0v42L31 119a16 16 0 0 0 14 25h70a16 16 0 0 0 14-25L90 57V15" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="6"/><path d="M43 111c20-17 42 13 75-4l14 20a12 12 0 0 1-12 17H43a12 12 0 0 1-12-17Z" fill="currentColor"/></svg></span></span><span class="portal-label">Acide</span><span class="portal-sub">Le domaine corrosif</span><span class="portal-open">OUVRIR LA FICHE <b>↗</b></span></button>
-    <button class="portal-card portal-resonance" type="button" data-portal="pouvoir-resonance" aria-label="Ouvrir la fiche Résonance"><span class="portal-ring"><span class="portal-art"><svg viewBox="0 0 160 160" aria-hidden="true"><path d="M13 80h17l17-38 25 76 25-76 17 38h33" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M39 25a76 76 0 0 0 0 110M121 25a76 76 0 0 1 0 110" fill="none" stroke="currentColor" stroke-width="5"/></svg></span></span><span class="portal-label">Résonance</span><span class="portal-sub">Le domaine des ondes</span><span class="portal-open">OUVRIR LA FICHE <b>↗</b></span></button>
-    <button class="portal-card portal-flamme" type="button" data-portal="pouvoir-flamme" aria-label="Ouvrir la fiche Flamme Spectrale"><span class="portal-ring"><span class="portal-art"><svg viewBox="0 0 160 160" aria-hidden="true"><path d="M85 12c12 33-18 40-9 66 6-14 20-21 27-36 32 35 42 63 21 91-22 29-72 23-91-7C14 94 52 59 85 12Z" fill="currentColor" fill-opacity=".28" stroke="currentColor" stroke-width="5"/><path d="M81 82c17 17 18 31 5 49-18 0-30-13-24-30Z" fill="currentColor"/></svg></span></span><span class="portal-label">Flamme Spectrale</span><span class="portal-sub">Le domaine des flammes</span><span class="portal-open">OUVRIR LA FICHE <b>↗</b></span></button>
+    <button class="portal-card portal-ronce" type="button" data-portal="pouvoir-ronce" aria-label="Ouvrir la fiche Ronce"><span class="portal-index">DOMAINE 01</span><span class="portal-ring"><span class="portal-art"><svg viewBox="0 0 160 160" aria-hidden="true"><path d="M25 137C53 108 83 77 132 22M45 119l-5-34 31 12M76 84l-4-34 31 12M99 58l-2-26 24 10M57 105l32 5-12-29M91 68l29 4-11-27" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><span class="portal-label">Ronce</span><span class="portal-sub">Le domaine des épines</span><span class="portal-open">OUVRIR LA FICHE <b>↗</b></span></button>
+    <button class="portal-card portal-glace" type="button" data-portal="pouvoir-glace" aria-label="Ouvrir la fiche Glace"><span class="portal-index">DOMAINE 02</span><span class="portal-ring"><span class="portal-art"><svg viewBox="0 0 160 160" aria-hidden="true"><path d="M80 13 132 43 132 111 80 145 28 111 28 43Z" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="5"/><path d="M80 13v132M28 43l104 68M132 43 28 111" fill="none" stroke="currentColor" stroke-width="4"/></svg></span></span><span class="portal-label">Glace</span><span class="portal-sub">Le domaine du gel</span><span class="portal-open">OUVRIR LA FICHE <b>↗</b></span></button>
+    <button class="portal-card portal-eclair" type="button" data-portal="pouvoir-eclair" aria-label="Ouvrir la fiche Sombre Éclair"><span class="portal-index">DOMAINE 03</span><span class="portal-ring"><span class="portal-art"><svg viewBox="0 0 160 160" aria-hidden="true"><path d="M91 10 34 88h39l-8 62 62-91H87Z" fill="currentColor" stroke="#fff" stroke-opacity=".65" stroke-width="3"/></svg></span></span><span class="portal-label">Sombre Éclair</span><span class="portal-sub">Le domaine de la foudre</span><span class="portal-open">OUVRIR LA FICHE <b>↗</b></span></button>
+    <button class="portal-card portal-acide" type="button" data-portal="pouvoir-acide" aria-label="Ouvrir la fiche Acide"><span class="portal-index">DOMAINE 04</span><span class="portal-ring"><span class="portal-art"><svg viewBox="0 0 160 160" aria-hidden="true"><path d="M62 15h36m-28 0v42L31 119a16 16 0 0 0 14 25h70a16 16 0 0 0 14-25L90 57V15" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="6"/><path d="M43 111c20-17 42 13 75-4l14 20a12 12 0 0 1-12 17H43a12 12 0 0 1-12-17Z" fill="currentColor"/></svg></span></span><span class="portal-label">Acide</span><span class="portal-sub">Le domaine corrosif</span><span class="portal-open">OUVRIR LA FICHE <b>↗</b></span></button>
+    <button class="portal-card portal-resonance" type="button" data-portal="pouvoir-resonance" aria-label="Ouvrir la fiche Résonance"><span class="portal-index">DOMAINE 05</span><span class="portal-ring"><span class="portal-art"><svg viewBox="0 0 160 160" aria-hidden="true"><path d="M13 80h17l17-38 25 76 25-76 17 38h33" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M39 25a76 76 0 0 0 0 110M121 25a76 76 0 0 1 0 110" fill="none" stroke="currentColor" stroke-width="5"/></svg></span></span><span class="portal-label">Résonance</span><span class="portal-sub">Le domaine des ondes</span><span class="portal-open">OUVRIR LA FICHE <b>↗</b></span></button>
+    <button class="portal-card portal-flamme" type="button" data-portal="pouvoir-flamme" aria-label="Ouvrir la fiche Flamme Spectrale"><span class="portal-index">DOMAINE 06</span><span class="portal-ring"><span class="portal-art"><svg viewBox="0 0 160 160" aria-hidden="true"><path d="M85 12c12 33-18 40-9 66 6-14 20-21 27-36 32 35 42 63 21 91-22 29-72 23-91-7C14 94 52 59 85 12Z" fill="currentColor" fill-opacity=".28" stroke="currentColor" stroke-width="5"/><path d="M81 82c17 17 18 31 5 49-18 0-30-13-24-30Z" fill="currentColor"/></svg></span></span><span class="portal-label">Flamme Spectrale</span><span class="portal-sub">Le domaine des flammes</span><span class="portal-open">OUVRIR LA FICHE <b>↗</b></span></button>
   </div>
   <div class="portal-foot"><span>✦</span> Chaque passage révèle une fiche et une atmosphère uniques <span>✦</span></div>
   <div class="welcome-guide" aria-label="Guide de consultation du Codex">
