@@ -1623,6 +1623,198 @@ body[data-view="power"] .power.selected .leader-rank{
  .welcome-guide-card:hover,.presentation-card:hover{transform:none!important}
 }
 
+
+/* ===== NOUVELLE COUCHE D’EFFETS VISUELS — V2 ===== */
+/* Un halo vivant derrière les archives, sans vidéo ni grosses images */
+.codex-vfx{
+ opacity:.78!important;
+}
+.codex-vfx:before{
+ filter:saturate(1.35) blur(2px)!important;
+ animation:vfx-clouds 16s ease-in-out infinite alternate!important;
+}
+.codex-vfx:after{
+ opacity:.42!important;
+ animation:vfx-rays 110s linear infinite!important;
+}
+body[data-view="presentation"] .codex-vfx{
+ opacity:.7!important;
+}
+body[data-view="presentation"] .codex-vfx:before{
+ --vfx-a:#8bb8d755;--vfx-b:#d6b77c55;--vfx-c:#a8cbe833;
+}
+body[data-view="power"] .codex-vfx{
+ opacity:.82!important;
+}
+body[data-power="eclair"] .codex-vfx:before{animation-duration:4.5s!important}
+body[data-power="flamme"] .codex-vfx:before{animation-duration:7s!important}
+
+/* Les portails ont maintenant un véritable effet de sceau */
+.portal-ring{
+ isolation:isolate;
+ transform:translateZ(0);
+ transition:transform .35s ease,filter .35s ease!important;
+}
+.portal-ring:before{
+ animation:codex-seal-turn 28s linear infinite!important;
+ border-width:2px!important;
+ box-shadow:0 0 15px var(--portal),inset 0 0 18px rgba(var(--portal-rgb),.25)!important;
+}
+.portal-ring:after{
+ animation:codex-seal-turn 42s linear infinite reverse!important;
+ border-style:dotted!important;
+ opacity:.7!important;
+}
+.portal-art{
+ animation:codex-art-breathe 5s ease-in-out infinite!important;
+ transition:transform .35s ease,filter .35s ease!important;
+}
+.portal-art svg{
+ filter:drop-shadow(0 0 10px rgba(var(--portal-rgb),.52))!important;
+}
+.portal-card:hover .portal-ring{
+ transform:scale(1.06);
+ filter:drop-shadow(0 0 20px rgba(var(--portal-rgb),.28))!important;
+}
+.portal-card:hover .portal-art{
+ transform:scale(1.1) rotate(-3deg)!important;
+ filter:drop-shadow(0 0 20px rgba(var(--portal-rgb),.88))!important;
+}
+.portal-card:focus-visible .portal-ring{
+ filter:drop-shadow(0 0 18px rgba(var(--portal-rgb),.65))!important;
+}
+@keyframes codex-seal-turn{to{transform:rotate(360deg)}}
+@keyframes codex-art-breathe{
+ 0%,100%{transform:translateY(0) scale(1)}
+ 50%{transform:translateY(-3px) scale(1.025)}
+}
+
+/* Une texture propre à chaque domaine, visible même sans survol */
+.portal-ronce{
+ background-image:
+  repeating-linear-gradient(128deg,transparent 0 25px,rgba(132,228,135,.08) 26px 27px,transparent 28px 54px),
+  radial-gradient(ellipse at 50% 35%,rgba(106,213,112,.18),transparent 58%)!important;
+}
+.portal-glace{
+ background-image:
+  linear-gradient(55deg,transparent 47%,rgba(166,231,255,.11) 48%,transparent 49%),
+  linear-gradient(125deg,transparent 47%,rgba(166,231,255,.09) 48%,transparent 49%),
+  radial-gradient(ellipse at 50% 35%,rgba(89,190,255,.18),transparent 62%)!important;
+}
+.portal-eclair{
+ background-image:
+  linear-gradient(116deg,transparent 0 43%,rgba(209,187,255,.12) 44%,transparent 46%),
+  linear-gradient(72deg,transparent 0 64%,rgba(174,142,255,.09) 65%,transparent 67%),
+  radial-gradient(ellipse at 50% 30%,rgba(155,113,255,.2),transparent 60%)!important;
+}
+.portal-acide{
+ background-image:
+  radial-gradient(circle at 22% 30%,rgba(213,255,124,.2) 0 3px,transparent 5px),
+  radial-gradient(circle at 72% 54%,rgba(177,247,88,.19) 0 6px,transparent 8px),
+  radial-gradient(circle at 45% 80%,rgba(205,255,119,.15) 0 4px,transparent 6px),
+  radial-gradient(ellipse at 50% 35%,rgba(145,207,54,.17),transparent 62%)!important;
+}
+.portal-resonance{
+ background-image:
+  repeating-radial-gradient(ellipse at 50% 42%,transparent 0 22px,rgba(215,177,255,.09) 23px 24px,transparent 25px 48px),
+  radial-gradient(ellipse at 50% 40%,rgba(177,114,232,.16),transparent 62%)!important;
+}
+.portal-flamme{
+ background-image:
+  radial-gradient(ellipse at 30% 82%,rgba(255,131,62,.17),transparent 45%),
+  radial-gradient(ellipse at 75% 22%,rgba(255,190,98,.13),transparent 45%),
+  radial-gradient(ellipse at 50% 40%,rgba(239,111,55,.15),transparent 62%)!important;
+}
+
+/* Reflet qui traverse la bordure, ralenti et déclenché au survol */
+.portal-card{
+ overflow:hidden;
+}
+.portal-card:after{
+ top:-95%!important;bottom:-95%!important;
+ width:24%!important;left:-75%!important;
+ opacity:0!important;
+ background:linear-gradient(90deg,transparent,#ffffff55,rgba(var(--portal-rgb),.22),transparent)!important;
+ transform:rotate(24deg)!important;
+ transition:left .85s ease,opacity .35s ease!important;
+}
+.portal-card:hover:after{
+ left:150%!important;opacity:.85!important;
+}
+
+/* Les trois cartes d’accueil ont une lueur de bordure au survol */
+.welcome-guide-card,.presentation-card{
+ transform:translateZ(0);
+}
+.welcome-guide-card:after,.presentation-card:after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(115deg,transparent 0 35%,#ffffff0d 48%,transparent 60%);
+ opacity:0;transition:opacity .3s ease;
+}
+.welcome-guide-card:hover:after,.presentation-card:hover:after{opacity:1}
+.guide-number{position:relative}
+.guide-number:after{
+ content:"";display:inline-block;width:22px;height:1px;margin:0 0 3px 8px;
+ background:linear-gradient(90deg,#d9bd83,transparent);
+}
+
+/* Fiches : bandeau, relief et contraste des blocs */
+body[data-view="power"] .power.selected{
+ box-shadow:0 24px 70px #0009,0 0 0 1px var(--power-line),0 0 38px var(--power-glow)!important;
+}
+body[data-view="power"] .power.selected summary{
+ background:
+  radial-gradient(ellipse at 0% 50%,var(--power-glow),transparent 55%),
+  linear-gradient(100deg,rgba(8,15,23,.95),rgba(17,29,42,.86))!important;
+}
+body[data-view="power"] .power.selected .power-icon{
+ box-shadow:0 0 0 5px var(--power-glow),0 0 26px var(--power-line),inset 0 0 18px var(--power-glow)!important;
+}
+body[data-view="power"] .power.selected .rubrique{
+ box-shadow:inset 0 1px #ffffff10,0 12px 25px #0004!important;
+}
+body[data-view="power"] .power.selected .rubrique-aura{
+ transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease!important;
+}
+body[data-view="power"] .power.selected .rubrique-aura:hover{
+ transform:translateY(-2px);
+ border-color:var(--power-title)!important;
+ box-shadow:inset 0 1px #ffffff15,0 14px 30px #0006,0 0 18px var(--power-glow)!important;
+}
+body[data-view="power"] .power.selected .document-link a{
+ box-shadow:inset 0 1px #ffffff14,0 5px 16px #0003;
+}
+body[data-view="power"] .power.selected .document-link a:hover{
+ box-shadow:0 0 20px var(--power-glow),inset 0 1px #ffffff20!important;
+}
+
+/* Un liseré de lumière sur les titres et les encadrements */
+.section-head h2,.portal-heading h2,.intro-bottom h3{
+ text-shadow:0 3px 22px #0008,0 0 22px #a5c9e01a!important;
+}
+.presentation-purpose .purpose-mark{
+ box-shadow:0 0 18px #e1c98a18,inset 0 0 12px #e1c98a12;
+}
+.portal-foot{
+ position:relative;
+}
+.portal-foot:before,.portal-foot:after{
+ content:"";width:clamp(12px,4vw,48px);height:1px;
+ background:linear-gradient(90deg,transparent,#d8c18d99,transparent);
+}
+@media(max-width:760px){
+ .portal-ring:before{animation-duration:38s!important}
+ .portal-ring:after{animation-duration:55s!important}
+ .portal-art{animation-duration:7s!important}
+ .portal-card:hover{transform:translateY(-2px)!important}
+ body[data-view="power"] .power.selected .rubrique-aura:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .portal-ring:before,.portal-ring:after,.portal-art,.portal-card:after,
+ .welcome-guide-card:after,.presentation-card:after{animation:none!important;transition:none!important}
+ .portal-card:hover,.portal-card:hover .portal-art{transform:none!important}
+}
+
 </style>
 </head>
 <body>
