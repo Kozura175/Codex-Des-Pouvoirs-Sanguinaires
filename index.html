@@ -2038,6 +2038,29 @@ body[data-view="power"] .power.selected .aura-heading{
   body[data-view="power"] .codex-vfx:after{animation:none!important}
 }
 
+
+/* --- Accueil solennel : bienvenue dans le Codex --- */
+.hero{min-height:680px;padding:105px 22px 115px;background:
+ radial-gradient(ellipse at 50% 42%,#b9955528 0,transparent 28%),
+ radial-gradient(ellipse at 50% 100%,#263d5a55,transparent 52%),
+ linear-gradient(145deg,#172638 0%,#0b111c 54%,#171d29 100%)}
+.hero-inner{max-width:930px}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:12px;padding:8px 17px;border:1px solid #d8b87855;border-radius:99px;background:#0a111c99;box-shadow:0 0 30px #d8b87813}
+.hero .eyebrow:before,.hero .eyebrow:after{content:"✦";font-size:10px;color:#f0d9a7}
+.hero h1{font-size:clamp(42px,7vw,82px);letter-spacing:.025em;margin:24px 0 18px}
+.hero-inner>p{font-size:clamp(15px,1.6vw,18px);line-height:1.9;color:#e0e3e7}
+.welcome-actions{margin:31px auto 0;display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}
+.welcome-enter{display:inline-flex;align-items:center;gap:25px;padding:14px 23px;border:1px solid #e6ca8b;border-radius:5px;background:linear-gradient(115deg,#c19a55,#8c6b39);color:#101722;text-decoration:none;font:800 11px Inter,sans-serif;letter-spacing:.16em;box-shadow:0 8px 32px #c19a5533,inset 0 1px #fff8;transition:transform .25s,box-shadow .25s,filter .25s}
+.welcome-enter span{font-size:18px}.welcome-enter:hover{transform:translateY(-4px);filter:brightness(1.13);box-shadow:0 13px 38px #c19a5566}
+.welcome-motto{font:italic 13px Cinzel,serif;color:#d9c9a7;letter-spacing:.06em}
+.welcome-index{display:flex;align-items:center;justify-content:center;gap:clamp(16px,4vw,48px);margin:43px auto 0;padding-top:22px;border-top:1px solid #d8b87836;max-width:760px}
+.welcome-index div{display:flex;align-items:center;gap:11px;text-align:left}
+.welcome-index b{font:700 29px Cinzel,serif;color:#e7ca8e;text-shadow:0 0 18px #d8b87855}
+.welcome-index span{max-width:110px;font:800 9px/1.6 Inter,sans-serif;letter-spacing:.12em;color:#aeb9c5}
+.welcome-index>i{height:28px;width:1px;background:#d8b87855}
+.portal-heading{padding-top:10px}
+@media(max-width:600px){.hero{min-height:650px;padding:85px 18px 90px}.welcome-index{gap:12px}.welcome-index div{gap:6px}.welcome-index b{font-size:23px}.welcome-index span{font-size:8px;max-width:82px}.welcome-index>i{height:24px}.welcome-motto{width:100%;text-align:center}}
+@media(prefers-reduced-motion:no-preference){.welcome-enter{animation:welcomePulse 4.5s ease-in-out infinite}@keyframes welcomePulse{0%,100%{box-shadow:0 8px 28px #c19a5528,inset 0 1px #fff8}50%{box-shadow:0 8px 42px #c19a5566,inset 0 1px #fff8}}}
 </style>
 </head>
 <body>
@@ -2050,7 +2073,9 @@ body[data-view="power"] .power.selected .aura-heading{
 <div class="clock-face"><div class="clock-roman">
 <span style="--a:0deg">XII</span><span style="--a:30deg">I</span><span style="--a:60deg">II</span><span style="--a:90deg">III</span><span style="--a:120deg">IV</span><span style="--a:150deg">V</span><span style="--a:180deg">VI</span><span style="--a:210deg">VII</span><span style="--a:240deg">VIII</span><span style="--a:270deg">IX</span><span style="--a:300deg">X</span><span style="--a:330deg">XI</span>
 </div><div class="clock-hands"><i class="clock-hub"></i></div></div></div>
-<div class="hero-inner"><div class="eyebrow">Archives et savoirs de l'Ordre</div><h1>Le Codex des<br>Pouvoirs Sanguinaires</h1><p>Bienvenue dans les archives des Pouvoirs Sanguinaires. Explore les six domaines, découvre leurs dons et leurs auras, puis prends le temps de trouver celui qui te correspond.</p><span class="seal">✦ SAVOIR · PUISSANCE · HÉRITAGE ✦</span><div class="author-credit"><span class="author-line"></span><span>Un projet imaginé et réalisé par <strong>Treizh</strong></span><span class="author-line"></span></div></div></section>
+<div class="hero-inner"><div class="eyebrow">Archives et savoirs de l'Ordre</div><h1>Le Codex des<br>Pouvoirs Sanguinaires</h1><p>Bienvenue dans les archives des Pouvoirs Sanguinaires. Explore les six domaines, découvre leurs dons et leurs auras, puis prends le temps de trouver celui qui te correspond.</p><span class="seal">✦ SAVOIR · PUISSANCE · HÉRITAGE ✦</span><div class="author-credit"><span class="author-line"></span><span>Un projet imaginé et réalisé par <strong>Treizh</strong></span><span class="author-line"></span></div>
+<div class="welcome-actions"><a class="welcome-enter" href="#portails">ENTRER DANS LE CODEX <span>↘</span></a><div class="welcome-motto">« La connaissance révèle le pouvoir. »</div></div>
+<div class="welcome-index"><div><b>06</b><span>POUVOIRS RÉPERTORIÉS</span></div><i></i><div><b>∞</b><span>SAVOIRS À TRANSMETTRE</span></div><i></i><div><b>01</b><span>CODEX DE RÉFÉRENCE</span></div></div></div></section>
 <main>
 
 
