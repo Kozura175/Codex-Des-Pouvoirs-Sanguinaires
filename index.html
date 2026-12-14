@@ -2129,17 +2129,14 @@ body.codex-entered .entry-screen{opacity:0;visibility:hidden;pointer-events:none
 
 
 /* Guide et avertissement intégrés à l'écran d'entrée du Codex */
-.entry-screen{overflow-y:auto!important;align-items:flex-start!important;padding:clamp(22px,5vh,54px) 18px!important}
-.entry-content{width:min(920px,100%)!important;max-width:920px!important;margin:auto!important}
+.entry-screen{overflow:hidden!important;align-items:center!important;padding:28px 20px!important}
+.entry-content{width:min(920px,100%)!important;max-width:920px!important;margin:auto!important;max-height:100%;overflow-y:auto;padding:12px 8px}
 .entry-content>p{max-width:700px;margin:12px auto 16px!important}
 .entry-briefing{width:100%;margin:16px auto 18px;padding:17px;border:1px solid #d8b87855;border-radius:16px;background:linear-gradient(145deg,#172536eF,#0b1421f2);box-shadow:0 12px 35px #0007,inset 0 1px #ffffff12;text-align:left}
 .entry-briefing .welcome-guide{margin:0;gap:10px}
 .entry-briefing .welcome-guide-card{padding:14px;background:linear-gradient(145deg,#ffffff0c,#8ab4d00d)}
 .entry-briefing .welcome-guide-card h3{font-size:14px}
 .entry-briefing .welcome-guide-card p{font-size:11px;line-height:1.6}
-.entry-briefing .codex-seal-warning{margin:12px 0 0;padding:15px 18px;max-width:none}
-.entry-briefing .codex-seal-warning h3{font-size:16px}
-.entry-briefing .codex-seal-warning p{font-size:12px;line-height:1.65}
 .entry-content .entry-button{margin-top:8px}
 .entry-content .entry-foot{margin-top:14px}
 @media(max-width:760px){
@@ -2148,9 +2145,14 @@ body.codex-entered .entry-screen{opacity:0;visibility:hidden;pointer-events:none
  .entry-briefing .welcome-guide{grid-template-columns:1fr}
  .entry-briefing .welcome-guide-card{padding:11px 13px}
  .entry-briefing .welcome-guide-card p{font-size:11px}
- .entry-briefing .codex-seal-warning{padding:13px}
 }
 
+
+/* Interface du Codex : avertissement rétabli et défilement désactivé */
+body.codex-entered{height:100vh;overflow:hidden}
+body.codex-entered main{height:calc(100vh - 60px);overflow:hidden}
+body.codex-entered .codex-portal,
+body.codex-entered .codex-powers{max-height:100%;overflow:hidden}
 </style>
 </head>
 <body class="codex-locked">
@@ -2180,12 +2182,7 @@ body.codex-entered .entry-screen{opacity:0;visibility:hidden;pointer-events:none
       <p>Les fiches rassemblent la direction, les dons innés, les auras et les documents associés pour faciliter la consultation et la transmission du savoir.</p>
     </article>
   </div>
-  <aside class="codex-seal-warning">
-    <span class="seal-warning-symbol" aria-hidden="true">✧</span>
-    <div><span class="guide-number">AVERTISSEMENT · SCEAU DU CODEX</span>
-    <h3>Un savoir réservé à ceux qui doivent le recevoir</h3>
-    <p>Le Codex ne se révèle qu’aux personnes auxquelles sa lecture est destinée. Quiconque n’est pas autorisé à en prendre connaissance oubliera aussitôt tout ce qu’il aura lu, comme si ces pages n’avaient jamais été ouvertes.</p></div>
-  </aside>
+
 
     </div>
     <button class="entry-button" id="enter-codex" type="button"><span>ENTRER</span><b>↗</b></button>
@@ -2254,6 +2251,12 @@ body.codex-entered .entry-screen{opacity:0;visibility:hidden;pointer-events:none
       </article>
     </div>
   </div>
+  <aside class="codex-seal-warning">
+    <span class="seal-warning-symbol" aria-hidden="true">✧</span>
+    <div><span class="guide-number">AVERTISSEMENT · SCEAU DU CODEX</span>
+    <h3>Un savoir réservé à ceux qui doivent le recevoir</h3>
+    <p>Le Codex ne se révèle qu’aux personnes auxquelles sa lecture est destinée. Quiconque n’est pas autorisé à en prendre connaissance oubliera aussitôt tout ce qu’il aura lu, comme si ces pages n’avaient jamais été ouvertes.</p></div>
+  </aside>
   <div class="grid">
     <details class="power" id="pouvoir-ronce" open>
       <summary><span class="power-title"><span class="power-icon"><svg viewBox="0 0 32 32" class="icon-ronce" aria-hidden="true"><path d="M5 27C12 21 17 14 26 5M10 22l-1-8 7 3M17 14l-1-8 7 3M13 21l8 1-3-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 14l-3-3 5-1M16 6l-1-4 5 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span><span class="power-num">Fiche 01</span><br><span class="power-name">Ronce</span></span></span></summary>
