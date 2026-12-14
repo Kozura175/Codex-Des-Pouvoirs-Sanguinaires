@@ -974,6 +974,403 @@ body[data-view="power"][data-power="flamme"] .power.selected::after{
 @keyframes embers-rise{from{background-position:0 260px,0 0,40px 300px}to{background-position:35px -20px,0 0,0 -10px}}
 @media(prefers-reduced-motion:reduce){.power.selected::after{animation:none!important}}
 
+
+/* ==========================================================
+   NOUVELLE PRÉSENTATION — accueil accueillant & Codex lisible
+   ========================================================== */
+:root{
+ --codex-ink:#eaf0f6;
+ --codex-muted:#b8c5d1;
+ --codex-gold:#e5c88e;
+ --codex-blue:#91c9df;
+ --codex-panel:rgba(15,25,38,.88);
+ --codex-border:rgba(185,205,224,.22);
+}
+html,body{
+ width:100%;height:auto!important;min-height:100%;
+ overflow-x:hidden!important;overflow-y:auto!important;
+ scroll-behavior:smooth;
+}
+body{
+ display:block!important;min-height:100vh;
+ color:var(--codex-ink);
+ background:
+  radial-gradient(ellipse at 12% 10%,#24445d66,transparent 35%),
+  radial-gradient(ellipse at 88% 55%,#5f4b2d26,transparent 32%),
+  linear-gradient(160deg,#0d1825,#080e17 70%,#0a111b)!important;
+}
+header{
+ position:sticky!important;top:0;z-index:60;
+ background:rgba(8,15,24,.92)!important;
+ border-bottom:1px solid rgba(209,190,151,.22)!important;
+ box-shadow:0 10px 35px #0006!important;
+ backdrop-filter:blur(16px)!important;
+}
+header .nav{
+ min-height:62px;max-width:1320px;margin:auto;
+ padding:12px 24px;justify-content:center!important;
+}
+.brand{
+ font-size:12px!important;letter-spacing:.2em!important;
+ color:#f0d9ad!important;text-shadow:0 0 18px #d5b87933;
+}
+.hero{
+ height:auto!important;min-height:clamp(490px,72vh,720px)!important;
+ padding:95px 22px 82px!important;
+ display:grid;place-items:center;overflow:hidden;
+ background:
+  radial-gradient(ellipse at 50% 45%,#29435b7a,transparent 45%),
+  linear-gradient(145deg,#17283a,#0b1420 72%,#101927)!important;
+ border-bottom:1px solid #d6bd8640;
+}
+.hero:before{
+ width:min(620px,82vw)!important;height:auto!important;aspect-ratio:1;
+ border:1px solid #d8c49a38!important;
+ box-shadow:0 0 0 22px #d8c49a08,0 0 0 56px #d8c49a05,
+  0 0 85px #9dc8e51c,inset 0 0 70px #9dc8e51c!important;
+}
+.hero:after{
+ width:min(490px,68vw)!important;height:auto!important;aspect-ratio:1;
+ border:1px dashed #b9d1df42!important;
+}
+.clock-scene{opacity:.42;filter:saturate(.72)}
+.clock-face{box-shadow:0 0 0 10px #090e1880,inset 0 0 26px #a8c9ff1a!important}
+.hero-inner{
+ width:min(900px,100%);padding:30px 24px;z-index:2;
+ border:1px solid #d9c69b28;border-radius:26px;
+ background:linear-gradient(145deg,rgba(10,18,29,.68),rgba(10,17,27,.28));
+ box-shadow:0 24px 70px #0004,inset 0 1px #ffffff12;
+ backdrop-filter:blur(5px);
+}
+.hero .eyebrow{
+ display:inline-flex;align-items:center;justify-content:center;
+ padding:8px 14px;border:1px solid #a9c5d344;border-radius:999px;
+ background:#a9c5d311;color:#b8d9e8;
+ font-size:10px;letter-spacing:.22em;
+}
+.hero h1{
+ margin:22px 0 17px!important;
+ font-size:clamp(36px,6.6vw,72px)!important;
+ line-height:1.13!important;letter-spacing:.015em!important;
+ color:#f5ead4!important;
+ background:none!important;-webkit-text-fill-color:currentColor!important;
+ text-shadow:0 5px 35px #0008,0 0 28px #d9bb7b35!important;
+}
+.hero p{
+ max-width:700px!important;margin:0 auto!important;
+ color:#d5dce3!important;font-size:clamp(14px,1.7vw,17px)!important;
+ line-height:1.85!important;
+}
+.seal{
+ margin-top:28px!important;padding:10px 17px!important;
+ border-color:#d8bd8377!important;background:#d8bd8312;
+ color:#f2dcae!important;font-size:10px;letter-spacing:.18em;
+}
+.author-credit{margin-top:22px!important;color:#c5d0d9!important}
+.author-credit strong{color:#f3d9a7!important}
+.codex-portal{
+ width:min(1250px,calc(100% - 36px));max-width:1250px;
+ margin:44px auto 28px!important;padding:clamp(24px,4vw,48px)!important;
+ border:1px solid rgba(170,198,219,.2)!important;border-radius:26px!important;
+ background:
+  radial-gradient(ellipse at 50% 0%,#8ebbd51c,transparent 44%),
+  linear-gradient(150deg,rgba(19,34,49,.97),rgba(9,17,27,.97))!important;
+ box-shadow:0 25px 70px #0007,inset 0 1px #ffffff10!important;
+}
+.portal-heading{margin:0 auto 34px!important;max-width:800px;text-align:center}
+.portal-kicker{
+ display:inline-block;margin-bottom:12px;color:#d7bf8e;
+ font-size:10px;font-weight:800;letter-spacing:.24em;
+}
+.portal-heading h2{
+ margin:0!important;color:#f0e5d0!important;
+ font:700 clamp(27px,4.6vw,42px)/1.2 Cinzel,serif!important;
+ text-shadow:0 3px 22px #0008!important;
+}
+.portal-heading p{
+ max-width:650px;margin:12px auto 0!important;
+ color:#becbd5!important;font-size:14px;line-height:1.8;
+}
+.portal-grid{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:18px!important;align-items:stretch;
+}
+.portal-card{
+ --portal-rgb:170,198,219;
+ min-width:0;min-height:270px!important;padding:22px 16px!important;
+ display:flex!important;flex-direction:column;align-items:center;justify-content:center;
+ border:1px solid rgba(var(--portal-rgb),.38)!important;
+ border-radius:20px!important;
+ background:
+  radial-gradient(ellipse at 50% 38%,rgba(var(--portal-rgb),.16),transparent 62%),
+  linear-gradient(145deg,rgba(28,43,59,.96),rgba(9,17,26,.98))!important;
+ box-shadow:0 12px 28px #0004,inset 0 1px #ffffff12!important;
+ transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease!important;
+}
+.portal-card:hover{
+ transform:translateY(-5px)!important;
+ border-color:rgba(var(--portal-rgb),.82)!important;
+ box-shadow:0 20px 38px #0007,0 0 22px rgba(var(--portal-rgb),.12)!important;
+}
+.portal-card:focus-visible{outline:3px solid #f1d59d!important;outline-offset:4px}
+.portal-ronce{--portal-rgb:125,194,133}
+.portal-glace{--portal-rgb:128,205,235}
+.portal-eclair{--portal-rgb:171,151,226}
+.portal-acide{--portal-rgb:164,208,99}
+.portal-resonance{--portal-rgb:196,157,221}
+.portal-flamme{--portal-rgb:229,151,103}
+.portal-ring{width:128px!important;max-width:70%;margin:0 auto 12px!important}
+.portal-art{color:rgb(var(--portal-rgb))!important;filter:drop-shadow(0 0 12px rgba(var(--portal-rgb),.45))!important}
+.portal-label{
+ margin-top:4px;color:#f4ead8!important;
+ font:700 clamp(17px,2vw,22px)/1.3 Cinzel,serif!important;
+ text-align:center;
+}
+.portal-sub{margin-top:6px;color:#b9c6d0!important;font-size:11px!important;letter-spacing:.05em}
+.portal-open{
+ margin-top:14px!important;padding:8px 13px!important;
+ border-color:rgba(var(--portal-rgb),.5)!important;
+ background:rgba(var(--portal-rgb),.07)!important;
+ color:#e4ebef!important;font-size:9px!important;letter-spacing:.13em!important;
+}
+.portal-card:hover .portal-open{
+ background:rgba(var(--portal-rgb),.16)!important;
+ box-shadow:0 0 16px rgba(var(--portal-rgb),.18)!important;
+}
+.portal-foot{
+ margin-top:22px!important;color:#b6c5cf!important;
+ font-size:10px!important;letter-spacing:.12em!important;
+}
+.portal-foot span{color:#e4c98f}
+.welcome-guide{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:14px;margin:28px 0 0;
+}
+.welcome-guide-card{
+ min-width:0;padding:20px 19px 21px;
+ border:1px solid #a8c3d52c;border-radius:17px;
+ background:linear-gradient(145deg,#ffffff0b,#8ab4d00a);
+ box-shadow:inset 0 1px #ffffff0a;
+}
+.welcome-guide-card .guide-number{
+ display:block;margin-bottom:11px;color:#d9bd83;
+ font-size:9px;font-weight:900;letter-spacing:.18em;
+}
+.welcome-guide-card h3{
+ margin:0 0 8px;color:#f0e5d3;
+ font:700 16px/1.35 Cinzel,serif;
+}
+.welcome-guide-card p{
+ margin:0;color:#bdc9d2;font-size:12px;line-height:1.75;
+}
+.guide-excellence{
+ border-color:#d5bd8055;
+ background:linear-gradient(145deg,#d5bd8014,#8ab4d009);
+}
+.guide-excellence .guide-number{color:#f1d69b}
+.intro-bottom{
+ width:min(1120px,calc(100% - 36px))!important;
+ margin:36px auto 60px!important;
+ padding:clamp(24px,4vw,44px)!important;
+ border:1px solid #b5c8d333!important;border-radius:24px!important;
+ background:linear-gradient(145deg,rgba(23,37,53,.97),rgba(10,18,29,.98))!important;
+ box-shadow:0 20px 60px #0006,inset 0 1px #ffffff10!important;
+}
+.presentation-kicker{color:#d9bd83!important;letter-spacing:.2em!important}
+.intro-bottom h3{
+ color:#f4e8d0!important;font:700 clamp(24px,3.8vw,34px)/1.25 Cinzel,serif!important;
+}
+.presentation-lead{
+ max-width:850px;margin:14px auto 24px!important;
+ color:#d2dbe2!important;font-size:15px!important;line-height:1.9!important;
+}
+.presentation-rule{
+ width:100px;height:2px;margin:22px auto 28px;
+ background:linear-gradient(90deg,transparent,#dfc38d,transparent);
+}
+.presentation-grid{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:14px!important;
+}
+.presentation-card{
+ min-width:0;padding:22px!important;border-radius:17px!important;
+ border:1px solid #b9c9d52b!important;
+ background:linear-gradient(145deg,#ffffff0b,#9dbbd00a)!important;
+ box-shadow:0 9px 22px #0003!important;
+}
+.presentation-card:hover{
+ transform:translateY(-2px);
+ border-color:#ddc58c77!important;
+}
+.presentation-number{
+ width:32px;height:32px;display:grid;place-items:center;
+ border:1px solid #d9bd8377;border-radius:50%;
+ color:#f0d69f!important;font:700 13px Cinzel,serif;
+}
+.presentation-card h4{
+ margin:14px 0 9px!important;color:#efdfc2!important;
+ font:700 16px/1.4 Cinzel,serif!important;
+}
+.presentation-card p{
+ margin:0!important;color:#c1ccd5!important;font-size:12px!important;line-height:1.8!important;
+}
+.presentation-purpose{
+ display:flex;align-items:center;gap:17px;margin-top:22px!important;
+ padding:18px 20px;border:1px solid #d9bd8352;border-radius:16px;
+ background:linear-gradient(110deg,#d9bd8315,#ffffff05);
+}
+.presentation-purpose .purpose-mark{
+ flex:0 0 40px;width:40px;height:40px;display:grid;place-items:center;
+ border:1px solid #d9bd8366;border-radius:50%;color:#f1d79f;font-size:21px;
+}
+.presentation-purpose strong{color:#f2dfb9!important;font:700 15px Cinzel,serif}
+.presentation-purpose p{margin:5px 0 0;color:#c8d2da!important;font-size:12px;line-height:1.75}
+.presentation-signature{
+ margin-top:24px!important;color:#b9c5cf!important;
+ font-size:10px!important;letter-spacing:.16em!important;
+}
+.presentation-signature strong{color:#f0d49a!important}
+body[data-view="presentation"]{
+ display:block!important;min-height:100vh;height:auto!important;overflow-x:hidden!important;overflow-y:auto!important;
+}
+body[data-view="presentation"] .hero{
+ display:grid!important;flex:none!important;
+ min-height:clamp(490px,72vh,720px)!important;height:auto!important;
+}
+body[data-view="presentation"] main{
+ display:block!important;flex:none!important;min-height:0!important;
+ width:100%!important;max-width:none!important;height:auto!important;
+ margin:0!important;padding:1px 0 10px!important;overflow:visible!important;
+}
+body[data-view="presentation"] .codex-portal{display:block!important}
+body[data-view="presentation"] .codex-powers{display:none!important}
+body[data-view="presentation"] #presentation{display:block!important}
+body[data-view="power"]{
+ display:block!important;min-height:100vh!important;height:auto!important;
+ overflow-x:hidden!important;overflow-y:auto!important;
+}
+body[data-view="power"] header{position:sticky!important;top:0!important}
+body[data-view="power"] main{
+ display:block!important;width:100%!important;max-width:none!important;
+ height:auto!important;min-height:0!important;overflow:visible!important;
+ padding:18px clamp(12px,3vw,42px) 55px!important;
+}
+body[data-view="power"] .hero,
+body[data-view="power"] .codex-portal,
+body[data-view="power"] #presentation{display:none!important}
+body[data-view="power"] #pouvoirs{
+ display:block!important;height:auto!important;min-height:0!important;overflow:visible!important;padding:0!important;
+}
+body[data-view="power"] #pouvoirs .grid{
+ display:grid!important;grid-template-columns:minmax(0,1080px)!important;
+ justify-content:center!important;align-content:start!important;
+ height:auto!important;min-height:0!important;overflow:visible!important;gap:0!important;
+}
+body[data-view="power"] .power{display:none!important}
+body[data-view="power"] .power.selected{
+ display:block!important;width:100%!important;height:auto!important;max-height:none!important;
+ min-height:0!important;overflow:visible!important;border-radius:22px!important;
+ background:rgba(8,16,24,.72)!important;backdrop-filter:blur(5px);
+ border:1px solid var(--power-line,#d4bd86)!important;
+ box-shadow:0 20px 65px #0008,0 0 34px var(--power-glow,#d8b87822)!important;
+}
+body[data-view="power"] .power.selected summary{
+ position:relative;padding:22px 25px!important;
+ border-bottom:1px solid var(--power-line)!important;
+ background:linear-gradient(90deg,var(--power-glow),rgba(8,15,23,.82))!important;
+}
+body[data-view="power"] .power.selected .power-body{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:15px!important;min-height:0!important;height:auto!important;max-height:none!important;
+ overflow:visible!important;padding:20px!important;
+ background:linear-gradient(180deg,rgba(4,9,15,.16),rgba(4,9,15,.62))!important;
+}
+body[data-view="power"] .power.selected .rubrique{
+ min-width:0;padding:19px!important;border-radius:15px!important;
+ background:linear-gradient(145deg,rgba(18,30,43,.93),rgba(8,16,25,.95))!important;
+ border:1px solid var(--power-line)!important;
+ box-shadow:inset 0 1px #ffffff0b,0 8px 22px #0004!important;
+}
+body[data-view="power"] .power.selected .rubrique-direction,
+body[data-view="power"] .power.selected .rubrique-base{grid-column:1/-1!important}
+body[data-view="power"] .power.selected .rubrique-label{
+ color:var(--power-title)!important;font-size:10px!important;letter-spacing:.18em!important;
+}
+body[data-view="power"] .power.selected .aura-heading{
+ color:var(--power-title)!important;font:700 21px/1.35 Cinzel,serif!important;
+}
+body[data-view="power"] .power.selected .rubrique p{
+ color:#e0e6ea!important;line-height:1.8!important;
+}
+body[data-view="power"] .power.selected .leadership{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important;
+}
+body[data-view="power"] .power.selected .leadership p{
+ min-height:105px!important;margin:0!important;padding:14px!important;
+ border:1px solid var(--power-line)!important;border-radius:12px!important;
+ background:linear-gradient(145deg,var(--power-glow),rgba(5,12,19,.76))!important;
+ color:#f3eee1!important;
+}
+body[data-view="power"] .power.selected .leadership strong{
+ color:#b9c8d2!important;font-size:10px!important;letter-spacing:.13em!important;
+}
+body[data-view="power"] .power.selected .leader-name{
+ color:#fff0d0!important;font:700 19px/1.35 Cinzel,serif!important;
+}
+body[data-view="power"] .power.selected .leader-rank{
+ border-color:var(--power-line)!important;background:var(--power-glow)!important;color:var(--power-title)!important;
+}
+body[data-view="power"] .power.selected .bonus{
+ border-color:var(--power-line)!important;background:var(--power-glow)!important;color:var(--power-title)!important;
+}
+body[data-view="power"] .power.selected .document-link a{
+ color:var(--power-title)!important;border-color:var(--power-line)!important;
+ background:var(--power-glow)!important;
+}
+body[data-view="power"] .power.selected .power-illustration{
+ display:none!important;
+}
+.back-to-portals{
+ top:12px!important;left:16px!important;
+ border:1px solid #d9bd8377!important;
+ background:rgba(10,19,29,.94)!important;
+ color:#f1ddb5!important;box-shadow:0 8px 24px #0006!important;
+}
+@media(max-width:850px){
+ .portal-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .welcome-guide{grid-template-columns:1fr!important}
+ .presentation-grid{grid-template-columns:1fr!important}
+}
+@media(max-width:760px){
+ header .nav{min-height:55px;padding:10px 14px}
+ .brand{font-size:10px!important;letter-spacing:.14em!important}
+ .hero{min-height:480px!important;padding:70px 14px!important}
+ .hero-inner{padding:24px 15px;border-radius:20px}
+ .hero h1{font-size:clamp(34px,10vw,50px)!important}
+ .hero p{font-size:13px!important}
+ .codex-portal{width:calc(100% - 20px);margin:18px auto!important;padding:23px 13px!important}
+ .portal-grid{gap:11px!important}
+ .portal-card{min-height:220px!important;padding:14px 8px!important;border-radius:15px!important}
+ .portal-ring{width:100px!important}
+ .portal-label{font-size:16px!important}
+ .portal-sub{font-size:9px!important;text-align:center}
+ .portal-open{font-size:8px!important;letter-spacing:.08em!important;padding:7px 9px!important}
+ .portal-foot{font-size:8px!important;letter-spacing:.04em!important}
+ .welcome-guide-card{padding:16px!important}
+ .intro-bottom{width:calc(100% - 20px)!important;margin:18px auto 28px!important;padding:22px 15px!important}
+ .presentation-card{padding:17px!important}
+ body[data-view="power"] main{padding:12px 9px 38px!important}
+ body[data-view="power"] .power.selected summary{padding:17px 15px!important}
+ body[data-view="power"] .power.selected .power-body{grid-template-columns:1fr!important;padding:13px!important;gap:11px!important}
+ body[data-view="power"] .power.selected .rubrique{padding:16px!important}
+ body[data-view="power"] .power.selected .rubrique-direction,
+ body[data-view="power"] .power.selected .rubrique-base{grid-column:auto!important}
+ body[data-view="power"] .power.selected .leadership{grid-template-columns:1fr!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .portal-card,.portal-card:hover{transition:none!important;transform:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -986,7 +1383,7 @@ body[data-view="power"][data-power="flamme"] .power.selected::after{
 <div class="clock-face"><div class="clock-roman">
 <span style="--a:0deg">XII</span><span style="--a:30deg">I</span><span style="--a:60deg">II</span><span style="--a:90deg">III</span><span style="--a:120deg">IV</span><span style="--a:150deg">V</span><span style="--a:180deg">VI</span><span style="--a:210deg">VII</span><span style="--a:240deg">VIII</span><span style="--a:270deg">IX</span><span style="--a:300deg">X</span><span style="--a:330deg">XI</span>
 </div><div class="clock-hands"><i class="clock-hub"></i></div></div></div>
-<div class="hero-inner"><div class="eyebrow">Archives et savoirs de l'Ordre</div><h1>Le Codex des<br>Pouvoirs Sanguinaires</h1><p>Un répertoire consacré aux pouvoirs sanguinaires connus au sein de l'Ordre démoniaque.</p><span class="seal">✦ SAVOIR · PUISSANCE · HÉRITAGE ✦</span><div class="author-credit"><span class="author-line"></span><span>Un projet imaginé et réalisé par <strong>Treizh</strong></span><span class="author-line"></span></div></div></section>
+<div class="hero-inner"><div class="eyebrow">Archives et savoirs de l'Ordre</div><h1>Le Codex des<br>Pouvoirs Sanguinaires</h1><p>Bienvenue dans les archives des Pouvoirs Sanguinaires. Explore les six domaines, découvre leurs dons et leurs auras, puis prends le temps de trouver celui qui te correspond.</p><span class="seal">✦ SAVOIR · PUISSANCE · HÉRITAGE ✦</span><div class="author-credit"><span class="author-line"></span><span>Un projet imaginé et réalisé par <strong>Treizh</strong></span><span class="author-line"></span></div></div></section>
 <main>
 
 
@@ -1002,6 +1399,23 @@ body[data-view="power"][data-power="flamme"] .power.selected::after{
     <button class="portal-card portal-flamme" type="button" data-portal="pouvoir-flamme" aria-label="Ouvrir la fiche Flamme Spectrale"><span class="portal-ring"><span class="portal-art"><svg viewBox="0 0 160 160" aria-hidden="true"><path d="M85 12c12 33-18 40-9 66 6-14 20-21 27-36 32 35 42 63 21 91-22 29-72 23-91-7C14 94 52 59 85 12Z" fill="currentColor" fill-opacity=".28" stroke="currentColor" stroke-width="5"/><path d="M81 82c17 17 18 31 5 49-18 0-30-13-24-30Z" fill="currentColor"/></svg></span></span><span class="portal-label">Flamme Spectrale</span><span class="portal-sub">Le domaine des flammes</span><span class="portal-open">OUVRIR LA FICHE <b>↗</b></span></button>
   </div>
   <div class="portal-foot"><span>✦</span> Chaque passage révèle une fiche et une atmosphère uniques <span>✦</span></div>
+  <div class="welcome-guide" aria-label="Guide de consultation du Codex">
+    <article class="welcome-guide-card">
+      <span class="guide-number">01 · DÉCOUVRIR</span>
+      <h3>Tu arrives dans l’Ordre ?</h3>
+      <p>Ouvre les portails, découvre les six Pouvoirs Sanguinaires et lis tranquillement les particularités de chacun.</p>
+    </article>
+    <article class="welcome-guide-card">
+      <span class="guide-number">02 · COMPRENDRE</span>
+      <h3>Compare avant de choisir</h3>
+      <p>Observe le don inné, les auras et leurs effets. Prends le temps de comprendre ce que chaque pouvoir apporte.</p>
+    </article>
+    <article class="welcome-guide-card guide-excellence">
+      <span class="guide-number">03 · CONSULTER</span>
+      <h3>Un repère pour les Excellences</h3>
+      <p>Les fiches rassemblent la direction, les dons innés, les auras et les documents associés pour faciliter la consultation et la transmission du savoir.</p>
+    </article>
+  </div>
 </section>
 
 <section id="pouvoirs" class="codex-powers">
