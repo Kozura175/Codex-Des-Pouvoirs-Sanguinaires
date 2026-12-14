@@ -2338,3 +2338,77 @@ body.codex-locked .entry-content{overflow:visible!important}
 })();
 </script>
 </body></html>
+
+/* Fiches de pouvoir — vue complète, compacte et sans défilement */
+@media(min-width:761px){
+ body[data-view="power"]{
+  height:100dvh!important;min-height:0!important;overflow:hidden!important;
+ }
+ body[data-view="power"] header{height:54px;min-height:54px}
+ body[data-view="power"] main{
+  height:calc(100dvh - 54px)!important;min-height:0!important;
+  padding:8px 22px 10px!important;overflow:hidden!important;
+ }
+ body[data-view="power"] #pouvoirs{
+  height:100%!important;min-height:0!important;overflow:hidden!important;
+ }
+ body[data-view="power"] #pouvoirs .grid{
+  height:100%!important;min-height:0!important;overflow:hidden!important;
+ }
+ body[data-view="power"] .power.selected{
+  height:100%!important;max-height:100%!important;min-height:0!important;
+  display:flex!important;flex-direction:column!important;overflow:hidden!important;
+ }
+ body[data-view="power"] .power.selected summary{
+  flex:0 0 64px!important;min-height:64px!important;padding:9px 22px!important;
+ }
+ body[data-view="power"] .power.selected .power-body{
+  flex:1 1 auto!important;min-height:0!important;height:auto!important;max-height:none!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-template-rows:repeat(2,minmax(0,1fr))!important;
+  gap:10px!important;padding:10px!important;overflow:hidden!important;
+ }
+ body[data-view="power"] .power.selected .rubrique{
+  min-height:0!important;overflow:hidden!important;padding:12px 15px!important;
+  display:flex!important;flex-direction:column!important;justify-content:center!important;
+ }
+ body[data-view="power"] .power.selected .rubrique-direction,
+ body[data-view="power"] .power.selected .rubrique-base{grid-column:auto!important}
+ body[data-view="power"] .power.selected .rubrique-label{font-size:9px!important;margin-bottom:6px!important}
+ body[data-view="power"] .power.selected .aura-heading{font-size:clamp(15px,1.35vw,20px)!important;margin:5px 0!important}
+ body[data-view="power"] .power.selected .rubrique p{font-size:clamp(11px,.95vw,13px)!important;line-height:1.45!important;margin:4px 0!important}
+ body[data-view="power"] .power.selected .rubrique h4{font-size:13px!important;margin:4px 0!important}
+ body[data-view="power"] .power.selected .leadership{gap:7px!important}
+ body[data-view="power"] .power.selected .leadership p{min-height:0!important;padding:8px!important}
+ body[data-view="power"] .power.selected .leader-name{font-size:clamp(13px,1.2vw,17px)!important}
+ body[data-view="power"] .power.selected .document-link{margin:4px 0!important}
+ body[data-view="power"] .power.selected .document-link a{padding:6px 9px!important;font-size:10px!important}
+}
+@media(max-width:760px){
+ body[data-view="power"]{height:100dvh!important;min-height:0!important;overflow:hidden!important}
+ body[data-view="power"] header{height:48px;min-height:48px}
+ body[data-view="power"] main{height:calc(100dvh - 48px)!important;min-height:0!important;padding:8px!important;overflow:hidden!important}
+ body[data-view="power"] #pouvoirs,body[data-view="power"] #pouvoirs .grid{height:100%!important;min-height:0!important;overflow:hidden!important}
+ body[data-view="power"] .power.selected{height:100%!important;max-height:100%!important;min-height:0!important;display:flex!important;flex-direction:column!important;overflow:hidden!important}
+ body[data-view="power"] .power.selected summary{flex:0 0 56px!important;min-height:56px!important;padding:7px 12px!important}
+ body[data-view="power"] .power.selected .power-body{
+  flex:1 1 auto!important;min-height:0!important;height:auto!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-template-rows:repeat(2,minmax(0,1fr))!important;
+  gap:6px!important;padding:6px!important;overflow:hidden!important;
+ }
+ body[data-view="power"] .power.selected .rubrique{min-height:0!important;overflow:hidden!important;padding:8px!important;justify-content:center!important}
+ body[data-view="power"] .power.selected .rubrique-direction,
+ body[data-view="power"] .power.selected .rubrique-base{grid-column:auto!important}
+ body[data-view="power"] .power.selected .rubrique-label{font-size:8px!important;margin-bottom:4px!important}
+ body[data-view="power"] .power.selected .aura-heading{font-size:clamp(12px,3vw,16px)!important;margin:3px 0!important}
+ body[data-view="power"] .power.selected .rubrique p{font-size:clamp(9px,2.1vw,11px)!important;line-height:1.35!important;margin:3px 0!important}
+ body[data-view="power"] .power.selected .rubrique h4{font-size:10px!important;margin:3px 0!important}
+ body[data-view="power"] .power.selected .leadership{grid-template-columns:1fr!important;gap:3px!important}
+ body[data-view="power"] .power.selected .leadership p{padding:4px!important;min-height:0!important}
+ body[data-view="power"] .power.selected .leadership strong{font-size:8px!important}
+ body[data-view="power"] .power.selected .leader-name{font-size:11px!important}
+ body[data-view="power"] .power.selected .leader-rank{font-size:10px!important}
+ body[data-view="power"] .power.selected .document-link{margin:2px 0!important}
+ body[data-view="power"] .power.selected .document-link a{font-size:8px!important;padding:4px 6px!important}
+}
