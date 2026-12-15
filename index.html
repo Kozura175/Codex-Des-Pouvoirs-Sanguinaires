@@ -2952,6 +2952,97 @@ body[data-power="flamme"][data-view="power"] .power.selected .power-illustration
  body[data-view="power"] .power.selected .power-illustration svg{animation:none!important}
 }
 
+
+
+/* MANIFESTATION TOTALE — le pouvoir envahit tout l'écran derrière la fiche */
+body[data-view="power"] .codex-vfx{
+  z-index:0;
+  opacity:1;
+  mix-blend-mode:screen;
+  background:
+    radial-gradient(ellipse at 50% 50%,var(--vfx-c) 0%,transparent 48%),
+    radial-gradient(ellipse at 0% 100%,var(--vfx-a) 0%,transparent 48%),
+    radial-gradient(ellipse at 100% 0%,var(--vfx-b) 0%,transparent 50%);
+  background-size:150% 150%;
+  animation:power-world 8s ease-in-out infinite alternate;
+}
+body[data-view="power"] .codex-vfx:before{
+  inset:-35%;
+  background:
+    radial-gradient(ellipse at 12% 18%,var(--vfx-a),transparent 30%),
+    radial-gradient(ellipse at 88% 78%,var(--vfx-b),transparent 32%),
+    radial-gradient(ellipse at 50% 50%,var(--vfx-c),transparent 48%),
+    radial-gradient(ellipse at 50% 0%,var(--vfx-a),transparent 42%),
+    radial-gradient(ellipse at 0% 55%,var(--vfx-b),transparent 38%);
+  filter:blur(8px) saturate(2);
+  opacity:.95;
+  animation:power-world-clouds 5.5s ease-in-out infinite alternate;
+}
+body[data-view="power"] .codex-vfx:after{
+  inset:-70%;
+  background:
+    repeating-conic-gradient(from 0deg at 50% 50%,transparent 0deg 9deg,var(--vfx-ray) 10deg 11deg,transparent 12deg 24deg),
+    radial-gradient(circle at 50% 50%,transparent 0 24%,var(--vfx-b) 25%,transparent 28%,var(--vfx-a) 45%,transparent 67%);
+  -webkit-mask-image:radial-gradient(ellipse,black 0 34%,transparent 76%);
+  mask-image:radial-gradient(ellipse,black 0 34%,transparent 76%);
+  opacity:.9;
+  animation:power-world-rings 24s linear infinite;
+}
+@keyframes power-world{
+  0%{background-position:0% 30%}
+  100%{background-position:100% 70%}
+}
+@keyframes power-world-clouds{
+  0%{transform:translate3d(-5%,-3%,0) scale(.92) rotate(-3deg);filter:blur(8px) saturate(1.6)}
+  100%{transform:translate3d(5%,4%,0) scale(1.16) rotate(3deg);filter:blur(2px) saturate(2.3)}
+}
+@keyframes power-world-rings{
+  from{transform:rotate(0deg) scale(.94)}
+  to{transform:rotate(360deg) scale(1.08)}
+}
+/* Chaque pouvoir donne une signature d'ambiance différente à toute la page */
+body[data-power="ronce"][data-view="power"] .codex-vfx:after{
+  background:
+    repeating-conic-gradient(from 0deg at 50% 50%,transparent 0deg 13deg,#a8ff9b30 14deg 15deg,transparent 16deg 29deg),
+    radial-gradient(ellipse at 50% 50%,transparent 0 23%,#39c65c44 25%,transparent 29%,#8bdc4b35 48%,transparent 68%);
+  animation-duration:38s;
+}
+body[data-power="glace"][data-view="power"] .codex-vfx:after{
+  background:
+    repeating-conic-gradient(from 0deg at 50% 50%,transparent 0deg 5deg,#d7f7ff35 6deg 6.5deg,transparent 7deg 18deg),
+    radial-gradient(circle at 50% 50%,transparent 0 22%,#b8f1ff55 24%,transparent 29%,#39bfff33 48%,transparent 68%);
+  animation-duration:65s;
+}
+body[data-power="eclair"][data-view="power"] .codex-vfx:after{
+  background:
+    repeating-conic-gradient(from 0deg at 50% 50%,transparent 0deg 3deg,#d8caff45 4deg 5deg,transparent 6deg 22deg),
+    radial-gradient(ellipse at 50% 50%,transparent 0 20%,#916aff55 23%,transparent 30%,#d8c2ff44 48%,transparent 68%);
+  animation-duration:8s;
+}
+body[data-power="acide"][data-view="power"] .codex-vfx:after{
+  background:
+    repeating-conic-gradient(from 0deg at 50% 50%,transparent 0deg 11deg,#c9ff6b40 12deg 14deg,transparent 15deg 27deg),
+    radial-gradient(ellipse at 50% 50%,transparent 0 20%,#d6ff5960 24%,transparent 30%,#9ad52e44 49%,transparent 68%);
+  animation-duration:19s;
+}
+body[data-power="resonance"][data-view="power"] .codex-vfx:after{
+  background:
+    repeating-radial-gradient(circle at 50% 50%,transparent 0 35px,#e4b7ff35 37px 39px,transparent 42px 68px),
+    repeating-conic-gradient(from 0deg at 50% 50%,transparent 0deg 17deg,#f0b5ff25 18deg 19deg,transparent 20deg 36deg);
+  animation-duration:32s;
+}
+body[data-power="flamme"][data-view="power"] .codex-vfx:after{
+  background:
+    repeating-conic-gradient(from 0deg at 50% 50%,transparent 0deg 7deg,#ffc07845 8deg 10deg,transparent 11deg 23deg),
+    radial-gradient(ellipse at 50% 50%,transparent 0 18%,#ff6b2666 24%,transparent 31%,#ffc05f44 50%,transparent 69%);
+  animation-duration:13s;
+}
+@media(prefers-reduced-motion:reduce){
+ body[data-view="power"] .codex-vfx,
+ body[data-view="power"] .codex-vfx:before,
+ body[data-view="power"] .codex-vfx:after{animation:none!important}
+}
+
 </style>
 </head>
 <body class="codex-locked">
