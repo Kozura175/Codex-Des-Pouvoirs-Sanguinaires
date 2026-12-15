@@ -2865,6 +2865,93 @@ body[data-view="power"] #pouvoir-flamme.selected .power-name{color:#ffc18a}
 }
 @media(prefers-reduced-motion:reduce){.power-wheel .wheel-power:after{animation:none!important}}
 
+
+
+/* ÉVEIL DES ÉLÉMENTS — animation visible à l'ouverture de chaque fiche */
+body[data-view="power"] .power.selected{
+  animation:codex-awaken-card .95s cubic-bezier(.2,.8,.2,1) both;
+}
+body[data-view="power"] .power.selected summary{
+  animation:codex-awaken-heading 1.15s ease-out both;
+}
+body[data-view="power"] .power.selected .power-illustration{
+  transform-origin:center;
+  animation-duration:1.55s;
+  animation-timing-function:cubic-bezier(.2,.8,.2,1);
+  animation-fill-mode:both;
+}
+body[data-view="power"] .power.selected .power-illustration svg{
+  transform-origin:center;
+  animation-duration:1.55s;
+  animation-timing-function:ease-out;
+  animation-fill-mode:both;
+}
+body[data-power="ronce"][data-view="power"] .power.selected .power-illustration{animation-name:awaken-ronce}
+body[data-power="ronce"][data-view="power"] .power.selected .power-illustration svg{animation-name:awaken-ronce-art}
+body[data-power="glace"][data-view="power"] .power.selected .power-illustration{animation-name:awaken-glace}
+body[data-power="glace"][data-view="power"] .power.selected .power-illustration svg{animation-name:awaken-glace-art}
+body[data-power="eclair"][data-view="power"] .power.selected .power-illustration{animation-name:awaken-eclair}
+body[data-power="eclair"][data-view="power"] .power.selected .power-illustration svg{animation-name:awaken-eclair-art}
+body[data-power="acide"][data-view="power"] .power.selected .power-illustration{animation-name:awaken-acide}
+body[data-power="acide"][data-view="power"] .power.selected .power-illustration svg{animation-name:awaken-acide-art}
+body[data-power="resonance"][data-view="power"] .power.selected .power-illustration{animation-name:awaken-resonance}
+body[data-power="resonance"][data-view="power"] .power.selected .power-illustration svg{animation-name:awaken-resonance-art}
+body[data-power="flamme"][data-view="power"] .power.selected .power-illustration{animation-name:awaken-flamme}
+body[data-power="flamme"][data-view="power"] .power.selected .power-illustration svg{animation-name:awaken-flamme-art}
+
+@keyframes codex-awaken-card{
+  0%{filter:brightness(.72);box-shadow:0 0 0 transparent}
+  38%{filter:brightness(1.2);box-shadow:0 0 55px var(--power-glow),0 0 0 2px var(--power-line)}
+  100%{filter:brightness(1);box-shadow:0 18px 55px #0008,0 0 45px var(--power-glow)}
+}
+@keyframes codex-awaken-heading{
+  0%{background-position:-140% 0;filter:brightness(.7)}
+  45%{filter:brightness(1.45)}
+  100%{background-position:140% 0;filter:brightness(1)}
+}
+@keyframes awaken-ronce{
+  0%{filter:brightness(.65) saturate(.7);box-shadow:inset 0 0 0 transparent}
+  55%{filter:brightness(1.5) saturate(1.45);box-shadow:inset 0 0 65px #56e87955,0 0 35px #56e87955}
+  100%{filter:brightness(1);box-shadow:inset 0 0 35px #56e87918,0 8px 25px #0005}
+}
+@keyframes awaken-ronce-art{0%{transform:scale(.82) rotate(-5deg);filter:drop-shadow(0 0 0 #7fffa0)}65%{transform:scale(1.06) rotate(2deg);filter:drop-shadow(0 0 24px #7fffa0)}100%{transform:scale(1);filter:drop-shadow(0 0 9px currentColor)}}
+@keyframes awaken-glace{
+  0%{filter:brightness(.65);box-shadow:inset 0 0 0 transparent}
+  35%{filter:brightness(1.65);box-shadow:inset 0 0 70px #8ce8ff66,0 0 40px #8ce8ff66}
+  100%{filter:brightness(1);box-shadow:inset 0 0 35px #8ce8ff20,0 8px 25px #0005}
+}
+@keyframes awaken-glace-art{0%{transform:scale(.86);filter:drop-shadow(0 0 0 #b9f4ff)}40%{transform:scale(1.08);filter:drop-shadow(0 0 28px #b9f4ff) brightness(1.5)}100%{transform:scale(1);filter:drop-shadow(0 0 9px currentColor)}}
+@keyframes awaken-eclair{
+  0%,100%{filter:brightness(1);box-shadow:inset 0 0 35px #a88cff20,0 8px 25px #0005}
+  18%,32%,48%{filter:brightness(1.8);box-shadow:inset 0 0 75px #b7a0ff77,0 0 48px #b7a0ff88}
+  25%,40%{filter:brightness(.8)}
+}
+@keyframes awaken-eclair-art{0%,100%{transform:translateX(0);filter:drop-shadow(0 0 9px currentColor)}20%,45%{transform:translateX(3px);filter:drop-shadow(0 0 30px #cbbaff) brightness(1.8)}30%,55%{transform:translateX(-2px)}}
+@keyframes awaken-acide{
+  0%{filter:brightness(.65) saturate(.7);box-shadow:inset 0 0 0 transparent}
+  50%{filter:brightness(1.55) saturate(1.6);box-shadow:inset 0 0 75px #caff5c66,0 0 42px #caff5c66}
+  100%{filter:brightness(1);box-shadow:inset 0 0 35px #caff5c20,0 8px 25px #0005}
+}
+@keyframes awaken-acide-art{0%{transform:scale(.84);filter:drop-shadow(0 0 0 #d7ff83)}55%{transform:scale(1.07);filter:drop-shadow(0 0 26px #d7ff83) brightness(1.4)}100%{transform:scale(1);filter:drop-shadow(0 0 9px currentColor)}}
+@keyframes awaken-resonance{
+  0%{filter:brightness(.7);box-shadow:inset 0 0 0 transparent}
+  45%{filter:brightness(1.45);box-shadow:inset 0 0 0 5px #e5b7ff35,0 0 55px #e5b7ff66}
+  100%{filter:brightness(1);box-shadow:inset 0 0 35px #e5b7ff20,0 8px 25px #0005}
+}
+@keyframes awaken-resonance-art{0%{transform:scale(.88);filter:drop-shadow(0 0 0 #e5b7ff)}50%{transform:scale(1.08);filter:drop-shadow(0 0 26px #e5b7ff)}100%{transform:scale(1);filter:drop-shadow(0 0 9px currentColor)}}
+@keyframes awaken-flamme{
+  0%{filter:brightness(.65);box-shadow:inset 0 0 0 transparent}
+  48%{filter:brightness(1.6);box-shadow:inset 0 0 75px #ff9a5c66,0 0 45px #ff9a5c77}
+  100%{filter:brightness(1);box-shadow:inset 0 0 35px #ff9a5c20,0 8px 25px #0005}
+}
+@keyframes awaken-flamme-art{0%{transform:scale(.82) translateY(8px);filter:drop-shadow(0 0 0 #ffad70)}55%{transform:scale(1.08) translateY(-3px);filter:drop-shadow(0 0 28px #ffad70) brightness(1.5)}100%{transform:scale(1);filter:drop-shadow(0 0 9px currentColor)}}
+@media(prefers-reduced-motion:reduce){
+ body[data-view="power"] .power.selected,
+ body[data-view="power"] .power.selected summary,
+ body[data-view="power"] .power.selected .power-illustration,
+ body[data-view="power"] .power.selected .power-illustration svg{animation:none!important}
+}
+
 </style>
 </head>
 <body class="codex-locked">
