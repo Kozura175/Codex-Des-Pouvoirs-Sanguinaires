@@ -2708,6 +2708,67 @@ body.codex-entered .entry-screen{display:none!important}
  .power.selected:after,.power-wheel .wheel-art.power-illustration{animation:none!important}
 }
 
+
+/* Chaînes anciennes et titres légendaires des six pouvoirs */
+body[data-view="power"] .power.selected{
+  background-image:
+    repeating-linear-gradient(90deg,transparent 0 7px,#b8c2ce22 7px 9px,transparent 9px 16px),
+    linear-gradient(145deg,#202f40,#121c29);
+  background-size:100% 5px,100% 100%;
+  background-repeat:repeat-x,no-repeat;
+  background-position:top left,center;
+  box-shadow:inset 0 0 0 1px #d8b87855,0 18px 55px #0009,0 0 28px #d8b87818;
+}
+body[data-view="power"] .power.selected summary{
+  position:relative;
+  overflow:hidden;
+  border-bottom:1px solid #d8b87855;
+  background:
+    repeating-linear-gradient(90deg,transparent 0 13px,#aeb9c722 13px 16px,transparent 16px 27px),
+    linear-gradient(90deg,#0b1421,#24364b 50%,#0b1421);
+  background-size:100% 4px,100% 100%;
+  background-repeat:no-repeat;
+  background-position:center bottom,center;
+}
+body[data-view="power"] .power.selected summary:before{
+  content:"";
+  position:absolute;left:18px;right:18px;top:7px;height:5px;
+  opacity:.72;pointer-events:none;
+  background:repeating-linear-gradient(90deg,#b9c3cf 0 3px,transparent 3px 8px,#657487 8px 11px,transparent 11px 17px);
+  filter:drop-shadow(0 0 5px #b8c9df88);
+  animation:codex-chain-shift 12s linear infinite;
+}
+body[data-view="power"] .power.selected summary .power-name{
+  display:inline-block;
+  position:relative;
+  padding-bottom:23px;
+  text-shadow:0 0 18px currentColor,0 2px 3px #000;
+}
+body[data-view="power"] .power.selected summary .power-name:after{
+  content:"✦  " attr(data-legend) "  ✦";
+  display:block;
+  margin-top:7px;
+  color:var(--gold2);
+  font:700 10px/1.5 Cinzel,serif;
+  letter-spacing:.19em;
+  text-transform:uppercase;
+  text-shadow:0 0 12px #d8b87866;
+  white-space:normal;
+}
+body[data-view="power"] #pouvoir-ronce.selected .power-name{color:#b5e3ad}
+body[data-view="power"] #pouvoir-glace.selected .power-name{color:#bceaff}
+body[data-view="power"] #pouvoir-eclair.selected .power-name{color:#d8c8ff}
+body[data-view="power"] #pouvoir-acide.selected .power-name{color:#c4ef91}
+body[data-view="power"] #pouvoir-resonance.selected .power-name{color:#e6c6ff}
+body[data-view="power"] #pouvoir-flamme.selected .power-name{color:#ffc18a}
+@keyframes codex-chain-shift{
+  from{background-position:0 0}
+  to{background-position:170px 0}
+}
+@media(prefers-reduced-motion:reduce){
+  body[data-view="power"] .power.selected summary:before{animation:none}
+}
+
 </style>
 </head>
 <body class="codex-locked">
