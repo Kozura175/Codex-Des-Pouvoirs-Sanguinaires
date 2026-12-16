@@ -3062,6 +3062,34 @@ body[data-power="resonance"] .living-particle:nth-child(3n){color:#fff0ff}
 body[data-power="flamme"] .living-particle:nth-child(3n){color:#ffd17a}
 @keyframes particle-rise{0%{transform:translate3d(0,35px,0) rotate(-18deg) scale(.65);opacity:0}18%{opacity:.62}55%{transform:translate3d(var(--drift),-48vh,0) rotate(95deg) scale(1.12);opacity:.48}85%{opacity:.35}100%{transform:translate3d(calc(var(--drift)*-.55),-105vh,0) rotate(190deg) scale(.75);opacity:0}}
 @media(prefers-reduced-motion:reduce){.living-particle{animation:none;opacity:.22}}
+
+/* Présentation du Codex placée en colonne à côté de la roue des pouvoirs */
+@media(min-width:1050px){
+  .codex-portal{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(340px,.92fr);column-gap:clamp(22px,3vw,48px);align-items:center}
+  .codex-portal>.portal-heading,.codex-portal>.codex-seal-warning,.codex-portal>.portal-foot{grid-column:1/-1}
+  .codex-portal>.power-wheel{grid-column:1;grid-row:3;margin:10px auto 22px;width:min(100%,690px)}
+  .codex-portal>#presentation{grid-column:2;grid-row:3;display:block!important;align-self:stretch;margin:10px 0 22px;padding:24px 22px;max-width:none;overflow:visible}
+  .codex-portal #presentation .presentation-kicker{font-size:9px;letter-spacing:.16em}
+  .codex-portal #presentation h3{font-size:clamp(22px,2vw,30px);margin-bottom:10px}
+  .codex-portal #presentation .presentation-lead{font-size:14px;line-height:1.65}
+  .codex-portal #presentation .presentation-rule{margin:15px auto}
+  .codex-portal #presentation .presentation-grid{grid-template-columns:1fr;gap:9px;margin-top:12px}
+  .codex-portal #presentation .presentation-card{padding:12px 14px;border-radius:12px}
+  .codex-portal #presentation .presentation-number{width:24px;height:24px;font-size:10px;margin-bottom:6px}
+  .codex-portal #presentation .presentation-card h4{font-size:13px;margin-bottom:5px}
+  .codex-portal #presentation .presentation-card p{font-size:11px;line-height:1.55}
+  .codex-portal #presentation .presentation-purpose{margin-top:12px;padding:13px;gap:10px}
+  .codex-portal #presentation .presentation-purpose p{font-size:11px;line-height:1.55}
+  .codex-portal #presentation .presentation-signature{margin-top:14px;font-size:9px}
+}
+@media(min-width:701px) and (max-width:1049px){
+  .codex-portal>#presentation{display:block!important;margin:24px auto;max-width:760px}
+}
+@media(max-width:700px){
+  .codex-portal>#presentation{display:block!important;margin:20px auto;padding:20px 15px}
+  .codex-portal #presentation .presentation-grid{grid-template-columns:1fr}
+}
+
 </style>
 </head>
 <body class="codex-locked">
@@ -3077,20 +3105,7 @@ body[data-power="flamme"] .living-particle:nth-child(3n){color:#ffd17a}
 
     <button class="entry-button" id="enter-codex" type="button"><span>ENTRER</span><b>↗</b></button>
     <div class="entry-foot">UN PROJET IMAGINÉ ET RÉALISÉ PAR TREIZH</div>
-<section id="presentation" class="intro intro-bottom entry-about">
-  <div class="presentation-kicker">✦ DOCUMENT DE RÉFÉRENCE · ORDRE DÉMONIAQUE ✦</div>
-  <h3>À propos du Codex</h3>
-  <p class="presentation-lead">Créé par Treizh, ce Codex a pour but d'aider les jeunes démons à découvrir les Pouvoirs Sanguinaires, à comprendre leurs particularités et à choisir celui qui leur correspond.</p>
-  <div class="presentation-rule"></div>
-  <div class="presentation-grid">
-    <article class="presentation-card"><span class="presentation-number">I</span><h4>Au service du Maître</h4><p>Ce Codex a vocation à servir le Maître Gloire à son nom. Il rassemble le savoir sur les pouvoirs afin que les connaissances soient conservées, organisées et puissent contribuer aux desseins de l'Ordre.</p></article>
-    <article class="presentation-card"><span class="presentation-number">II</span><h4>Un appui pour les Excellences</h4><p>Les Excellences disposent d'un support clair pour consulter les dons innés, les auras et les particularités des différents pouvoirs. Le Codex facilite la transmission des informations et leur consultation.</p></article>
-    <article class="presentation-card"><span class="presentation-number">III</span><h4>Une ressource pour l'Ordre démoniaque</h4><p>Les membres de l'Ordre peuvent découvrir les spécificités des pouvoirs et mieux comprendre les informations qui leur sont associées. Chacun peut ainsi s'appuyer sur une référence commune.</p></article>
-    <article class="presentation-card"><span class="presentation-number">IV</span><h4>Au service de la Sphère formatrice</h4><p>Le Codex accompagne la Sphère formatrice en mettant à disposition une base de connaissances claire sur les pouvoirs sanguinaires. Il peut servir de support pour transmettre et approfondir les connaissances des membres.</p></article>
-  </div>
-  <div class="presentation-purpose"><span class="purpose-mark">✧</span><div><strong>La vocation du Codex</strong><p>Guider chaque jeune démon dans le choix de son Pouvoir Sanguinaire en lui présentant les différentes possibilités et leurs particularités.</p></div></div>
-  <div class="presentation-signature">Un projet imaginé et réalisé par <strong>Treizh</strong></div>
-</section>
+
   </div>
 
 </div>
@@ -3122,6 +3137,21 @@ body[data-power="flamme"] .living-particle:nth-child(3n){color:#ffd17a}
     <h3>Un savoir réservé à ceux qui doivent le recevoir</h3>
     <p>Dès l’instant où une personne franchit le seuil de ce Codex, elle est liée à son existence par le sang démoniaque qui l’habite. Une marque invisible imprègne son âme et fait d’elle une témoin de ce savoir. Quiconque n’est pas autorisé à en prendre connaissance sera frappé par le sceau du sang : les souvenirs de ce qu’il aura lu s’effaceront, comme si le Codex n’avait jamais été ouvert.</p></div>
   </aside>
+<section id="presentation" class="intro intro-bottom entry-about">
+  <div class="presentation-kicker">✦ DOCUMENT DE RÉFÉRENCE · ORDRE DÉMONIAQUE ✦</div>
+  <h3>À propos du Codex</h3>
+  <p class="presentation-lead">Créé par Treizh, ce Codex a pour but d'aider les jeunes démons à découvrir les Pouvoirs Sanguinaires, à comprendre leurs particularités et à choisir celui qui leur correspond.</p>
+  <div class="presentation-rule"></div>
+  <div class="presentation-grid">
+    <article class="presentation-card"><span class="presentation-number">I</span><h4>Au service du Maître</h4><p>Ce Codex a vocation à servir le Maître Gloire à son nom. Il rassemble le savoir sur les pouvoirs afin que les connaissances soient conservées, organisées et puissent contribuer aux desseins de l'Ordre.</p></article>
+    <article class="presentation-card"><span class="presentation-number">II</span><h4>Un appui pour les Excellences</h4><p>Les Excellences disposent d'un support clair pour consulter les dons innés, les auras et les particularités des différents pouvoirs. Le Codex facilite la transmission des informations et leur consultation.</p></article>
+    <article class="presentation-card"><span class="presentation-number">III</span><h4>Une ressource pour l'Ordre démoniaque</h4><p>Les membres de l'Ordre peuvent découvrir les spécificités des pouvoirs et mieux comprendre les informations qui leur sont associées. Chacun peut ainsi s'appuyer sur une référence commune.</p></article>
+    <article class="presentation-card"><span class="presentation-number">IV</span><h4>Au service de la Sphère formatrice</h4><p>Le Codex accompagne la Sphère formatrice en mettant à disposition une base de connaissances claire sur les pouvoirs sanguinaires. Il peut servir de support pour transmettre et approfondir les connaissances des membres.</p></article>
+  </div>
+  <div class="presentation-purpose"><span class="purpose-mark">✧</span><div><strong>La vocation du Codex</strong><p>Guider chaque jeune démon dans le choix de son Pouvoir Sanguinaire en lui présentant les différentes possibilités et leurs particularités.</p></div></div>
+  <div class="presentation-signature">Un projet imaginé et réalisé par <strong>Treizh</strong></div>
+</section>
+
   <div class="power-wheel" aria-label="Les six pouvoirs en orbite"><div class="wheel-halo"></div><div class="wheel-track"><button class="wheel-power portal-ronce" type="button" data-portal="pouvoir-ronce" aria-label="Ouvrir la fiche Ronce" style="--angle:0deg"><span class="wheel-content"><div class="wheel-art power-illustration ronce" aria-hidden="true"><div class="illustration-caption">Lianes épineuses</div><svg viewBox="0 0 640 190" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M75 180C170 145 200 70 320 95S470 150 570 15" stroke-width="9"/><path d="M155 140l-70-48 12 78 58-30M230 95l-12-72 65 45-53 27M350 104l-10-75 65 45-55 30M455 137l15-70 55 48-70 22M525 70l-12-58 58 26-46 32" stroke-width="7"/><path d="M150 140l-25-37 35 18M230 95l-3-39 29 24M350 104l-2-42 31 26M455 137l23-40 9 35" stroke-width="4"/></g></svg></div><span class="portal-label">Ronce</span><span class="wheel-hint">OUVRIR LA FICHE ↗</span></span></button>
 <button class="wheel-power portal-glace" type="button" data-portal="pouvoir-glace" aria-label="Ouvrir la fiche Glace" style="--angle:60deg"><span class="wheel-content"><div class="wheel-art power-illustration glace" aria-hidden="true"><div class="illustration-caption">Cristaux de glace</div><svg viewBox="0 0 640 190" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="5"><path d="M320 12l74 48-9 78-65 42-65-42-9-78zM320 12v168M246 60l139 78M394 60l-139 78M320 12l-74 48M320 12l74 48M255 138l65 42 65-42"/><path d="M115 35l60 60-20 62-55-62zM525 35l-60 60 20 62 55-62z" opacity=".6"/></g></svg></div><span class="portal-label">Glace</span><span class="wheel-hint">OUVRIR LA FICHE ↗</span></span></button>
 <button class="wheel-power portal-eclair" type="button" data-portal="pouvoir-eclair" aria-label="Ouvrir la fiche Sombre Éclair" style="--angle:120deg"><span class="wheel-content"><div class="wheel-art power-illustration eclair" aria-hidden="true"><div class="illustration-caption">Décharge fulgurante</div><svg viewBox="0 0 640 190" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M350 5l-92 82 66 8-88 91 35-77-62-4z" stroke-width="9"/><path d="M258 87l-112-48 49 75-95 34M324 95l105-62-42 82 120 33M236 186l-100-12 57-45" stroke-width="6"/></g></svg></div><span class="portal-label">Sombre Éclair</span><span class="wheel-hint">OUVRIR LA FICHE ↗</span></span></button>
