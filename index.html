@@ -3043,6 +3043,25 @@ body[data-power="flamme"][data-view="power"] .codex-vfx:after{
  body[data-view="power"] .codex-vfx:after{animation:none!important}
 }
 
+
+/* Particules élémentaires vivantes — ambiance propre à chaque pouvoir */
+.living-particles{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .7s ease}
+body[data-view="power"] .living-particles{opacity:1}
+.living-particle{position:absolute;left:var(--x);top:var(--y);font-size:var(--size);color:var(--particle);opacity:0;text-shadow:0 0 9px currentColor,0 0 22px currentColor;filter:drop-shadow(0 0 5px currentColor);animation:particle-rise var(--duration) var(--delay) ease-in-out infinite;will-change:transform,opacity}
+body[data-power="ronce"]{--particle:#8fe0a0}
+body[data-power="glace"]{--particle:#a9eaff}
+body[data-power="eclair"]{--particle:#c8a9ff}
+body[data-power="acide"]{--particle:#c7ff62}
+body[data-power="resonance"]{--particle:#e3c2ff}
+body[data-power="flamme"]{--particle:#ff9b55}
+body[data-power="ronce"] .living-particle:nth-child(3n){color:#b4ed9a}
+body[data-power="glace"] .living-particle:nth-child(3n){color:#e4faff}
+body[data-power="eclair"] .living-particle:nth-child(3n){color:#f0e2ff}
+body[data-power="acide"] .living-particle:nth-child(3n){color:#efff91}
+body[data-power="resonance"] .living-particle:nth-child(3n){color:#fff0ff}
+body[data-power="flamme"] .living-particle:nth-child(3n){color:#ffd17a}
+@keyframes particle-rise{0%{transform:translate3d(0,35px,0) rotate(-18deg) scale(.65);opacity:0}18%{opacity:.62}55%{transform:translate3d(var(--drift),-48vh,0) rotate(95deg) scale(1.12);opacity:.48}85%{opacity:.35}100%{transform:translate3d(calc(var(--drift)*-.55),-105vh,0) rotate(190deg) scale(.75);opacity:0}}
+@media(prefers-reduced-motion:reduce){.living-particle{animation:none;opacity:.22}}
 </style>
 </head>
 <body class="codex-locked">
@@ -3230,6 +3249,35 @@ body[data-power="flamme"][data-view="power"] .codex-vfx:after{
     if(href==='#presentation'||href==='#accueil'){event.preventDefault();showPresentation()}
     else if(keyById[href.slice(1)]){event.preventDefault();showPower(href.slice(1))}
   }));
+  const particleLayer=document.createElement('div');
+  particleLayer.className='living-particles';
+  particleLayer.setAttribute('aria-hidden','true');
+  document.body.appendChild(particleLayer);
+  const particleGlyphs={
+    ronce:['❧','✦','❋','❧','✧'],
+    glace:['❄','✧','❅','✦','❆'],
+    eclair:['ϟ','✦','ϟ','✧','⚡'],
+    acide:['◈','✧','●','◉','✦'],
+    resonance:['◎','◌','✧','◉','〰'],
+    flamme:['✦','✧','♨','✺','✹']
+  };
+  for(let i=0;i<34;i++){
+    const mote=document.createElement('span');
+    mote.className='living-particle';
+    mote.textContent='✦';
+    mote.style.setProperty('--x',(3+((i*37)%94))+'%');
+    mote.style.setProperty('--y',(12+((i*53)%82))+'%');
+    mote.style.setProperty('--size',(11+(i%5)*5)+'px');
+    mote.style.setProperty('--duration',(13+(i%9)*2)+'s');
+    mote.style.setProperty('--delay',(-((i*7)%29))+'s');
+    mote.style.setProperty('--drift',(((i%7)-3)*23)+'px');
+    particleLayer.appendChild(mote);
+  }
+  const particleObserver=new MutationObserver(()=>{
+    const glyphs=particleGlyphs[body.dataset.power]||[];
+    [...particleLayer.children].forEach((mote,i)=>{mote.textContent=glyphs[i%glyphs.length]||'✦'});
+  });
+  particleObserver.observe(body,{attributes:true,attributeFilter:['data-power']});
   showPresentation();
 })();
 </script>
